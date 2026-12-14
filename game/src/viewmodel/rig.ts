@@ -7,6 +7,7 @@ import { gaussianBlur } from 'three/addons/tsl/display/GaussianBlurNode.js';
 import { createModelLoader, disposeDeep, type RendererHost } from 'kiln-engine/render';
 import type { GameContext } from 'kiln-engine';
 import { MotionAtlas,type MotionManifest,type MotionDeck } from './motion';
+import { canFit, PlaySwitch } from './play';
 import { handGate } from './optics';
 import { dressViewmodel } from '../vfx/wet-metal';
 
@@ -196,6 +197,8 @@ export class FirstPerson {
   private emission=1;
   private readonly passes: Array<{dispose:()=>void}>=[];
   private handTriangles=0;
+  private sourceLooks?:Map<string,T.MeshStandardMaterial>;
+  play?:PlaySwitch;
   private propTriangles=0;
   private assemblyJointCount=0;
   private gripDrift=0;
@@ -235,8 +238,23 @@ export class FirstPerson {
       wear.anisotropy=8;
       wear.needsUpdate=true;
       if (room) buildLab(world,sky,room.scene);
-      return new FirstPerson(arms.scene,prop.scene,sky,wear,alignment,new MotionAtlas(motion,stream),
+      const vm=new FirstPerson(arms.scene,prop.scene,sky,wear,alignment,new MotionAtlas(motion,stream),
         lab,host.renderer.reversedDepthBuffer,world);
+      try {
+        if(canFit(host,lab)){
+          vm.play=await PlaySwitch.bind(ctx,vm.root,vm.sourceLooks!,(input,region)=>{
+            if(region==='braid')return outside(input,world,'hilt');
+            const skin=carbon(input,wear);
+            dressViewmodel(skin,world,'gauntlet');
+            return skin;
+          });
+        }
+      }catch {
+        // Nothing has swapped yet. The original scanned materials and
+        // complete geometry remain independent of the optional index.
+        ctx.log.warn('render','Fitted foreground unavailable. Using the full model.');
+      }finally {vm.sourceLooks=undefined;}
+      return vm;
     } finally {
       modelLoader.dispose();
     }
@@ -293,6 +311,7 @@ export class FirstPerson {
     });
     // Material.dispose does not dispose shared maps. Each of those is
     // owned by the replacement material and released with the scene.
+    this.sourceLooks=surfaces;
     for (const original of skins.keys()) original.dispose();
     if (!gauntlet || this.rig.size!==64 || !this.rig.has('VMRightGrip')) {
       throw new Error('Incomplete first-person skeleton or gauntlet');
@@ -378,6 +397,7 @@ export class FirstPerson {
   animate(deck:MotionDeck,alpha=1,energyScale=1):void {
     const atlas=deck.atlas;
     const row=deck.draw(this.sample,alpha);
+    this.play?.advance(deck,alpha);
     this.poseKey=deck.name;
     for (let i=0;i<this.roots.length;i++) this.roots[i].position.fromArray(row,i*3);
     for (let i=0;i<this.channels.length;i++) this.channels[i].quaternion.fromArray(row,atlas.qStart+i*4);
@@ -500,7 +520,8 @@ export class FirstPerson {
 
   state() {
     this.contact.copy(this.bladeTip).project(this.camera);
-    return { pose:this.poseKey, bones:this.assemblyJointCount, arms:this.handTriangles, prop:this.propTriangles,
+    return { pose:this.poseKey,play:this.play?.stats(),bones:this.assemblyJointCount,
+      arms:this.handTriangles,prop:this.propTriangles,
       hdrEdge:this.edge.emissiveIntensity, edgeGain:this.emission, fov:this.camera.fov,
       bindError:this.gripDrift, calibrationPixelError:this.projectionError,
       sampledGripError:this.sampleError,interpolationCorrection:this.socketCorrection,
@@ -513,6 +534,7 @@ export class FirstPerson {
 
   dispose():void {
     for (const pass of this.passes) pass.dispose();
+    this.play?.dispose();
     disposeDeep(this.scene);
     this.probe.dispose();
     (this.wear.image as ImageBitmap | undefined)?.close?.();

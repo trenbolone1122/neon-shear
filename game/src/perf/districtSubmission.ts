@@ -21,22 +21,29 @@ import {
 import {releaseAfterUpload} from 'kiln-engine/render';
 import {entries,InstanceBands} from './instanceBands';
 import {InstanceWindow,scissorFrustum} from './passBounds';
+import {PoseWindow} from './poseWindow';
 import {StaticRanges} from './staticRanges';
+import {SectionRows,type SectionDriver} from './sectionRows';
 import {mirrorGeometry} from './mirrorSelection';
 import {picture,submissionPolicy} from './picture';
 import {packFinishes} from './finishAtlas';
+import {packSurfaceWords} from './surfaceWords';
+import {StableMaps} from './stableMaps';
+import {CompleteDepth} from './completeDepth';
+import {uniformPages,type GpuDriver} from './uniformPages';
 
 type Push=Parameters<StandardDrawingPipeline['pushRenderItem']>;
 type Mesh=InstancedMesh<BufferGeometry,Material>;
-type DrawItem={
+export type DrawItem={
   id:number;object:Object3D;geometry:BufferGeometry;material:Material;
   groupOrder:number;renderOrder:number;z:number;group:unknown;clippingContext:unknown;
 };
-type CameraList={
+export type CameraList={
   opaque:DrawItem[];camera:Camera;
+  scene?:{overrideMaterial?:Material|null};
   sort(opaque?:undefined,transparent?:undefined):void;
 };
-type Slice={
+export type Slice={
   start:0;count:number;materialIndex:0;
   offsets:number[];
 };
@@ -52,6 +59,8 @@ type Slot={
   matrixVersion:number;coverageVersion:number;
   readonly page:Page;
   readonly bands?:InstanceBands;
+  readonly window?:InstanceWindow;
+  readonly check:Mesh['intersectsFrustum'];
 };
 type Offsets=number|number[];
 const vertexNames=['position','normal','uv','pigment','alloy'] as const;
@@ -127,6 +136,10 @@ function upload(target:BufferAttribute,range:BufferSpan,first:number,end:number)
   if (first>=end) return;
   const pending=target.updateRanges;
   if (pending.length) {
+    // sync() and each compact bank have independent reusable range objects.
+    // If the previous call's upload is still pending, mutate that actual
+    // queued range, not the otherwise-unused scratch for this caller.
+    range=pending[0];
     first=Math.min(first,pending[0].start);
     end=Math.max(end,pending[0].start+pending[0].count);
   } else pending.push(range);
@@ -143,7 +156,7 @@ export interface PagePlan {
  * The default path on WebGL, unsupported WebGPU adapters, changed materials,
  * storage-attribute pressure or non-identity transforms is the original
  * instancing code. Never half-pack a production scene. */
-export function planPages(sources:readonly Mesh[],maxBufferSize:number):PagePlan[] {
+export function planPages(sources:readonly Mesh[],maxBufferSize:number,banks:1|3=1):PagePlan[] {
   if (!sources.length||!Number.isFinite(maxBufferSize)||maxBufferSize<=0) return [];
   const plans:PagePlan[]=[];
   const active:(PagePlan|undefined)[]=[];
@@ -175,10 +188,10 @@ export function planPages(sources:readonly Mesh[],maxBufferSize:number):PagePlan
     }
     const short=idx.array instanceof Uint16Array,bytes=short?2:4,key=+short;
     if (vertices*16>maxBufferSize||idx.count*bytes>maxBufferSize||
-        capacity*64>maxBufferSize) return [];
+        capacity*64*banks>maxBufferSize) return [];
     let page=active[key];
     if (!page||(page.vertices+vertices)*16>maxBufferSize||
-        (page.indices+idx.count)*bytes>maxBufferSize||(page.capacity+capacity)*64>maxBufferSize) {
+        (page.indices+idx.count)*bytes>maxBufferSize||(page.capacity+capacity)*64*banks>maxBufferSize) {
       page={sources:[],vertices:0,indices:0,capacity:0,short};
       plans.push(page);
       active[key]=page;
@@ -191,6 +204,91 @@ export function planPages(sources:readonly Mesh[],maxBufferSize:number):PagePlan
   return plans;
 }
 
+// One immutable command shape and one original instance bank for shadow,
+// warm-up and unknown cameras. Each real colour camera owns a separate
+// command pair and a separate scratch bank, never modified by its peer.
+// Banks are selected by the view that is being projected, not by the
+// last active camera, which can be a different nested encoder.
+class CompactView {
+  private readonly indices:Uint32Array;
+  private readonly owners:Int32Array;
+  private readonly versions:Float64Array;
+  private readonly capacity:number;
+  private readonly matrixRange={start:0,count:0};
+  private readonly weightRange={start:0,count:0};
+  private readonly commandRange={start:0,count:0};
+  private m0=Infinity;private m1=0;
+  private w0=Infinity;private w1=0;
+  private c0=Infinity;private c1=0;
+  private view=0;
+  constructor(private readonly page:Page) {
+    const {slots,words,draw}=page;
+    const capacity=this.capacity=draw.instanceMatrix.count/3;
+    const length=slots.length*commandWords;
+    if(!Number.isInteger(capacity)||words.length!==length*3)throw Error('Invalid compact banks');
+    this.indices=new Uint32Array(capacity);
+    this.owners=new Int32Array(capacity*2).fill(-1);
+    this.versions=new Float64Array(capacity*2).fill(-1);
+    // firstIndex, baseVertex and count are immutable for every command;
+    // only firstInstance and instanceCount can change between projections.
+    words.copyWithin(length,0,length);
+    words.copyWithin(length*2,0,length);
+  }
+  use(view:1|2):void {this.view=view;}
+  select(slot:Slot,frustum:Frustum):number {
+    const {page,view}=this,draw=slot.source,n=draw.count;
+    if(!view||!page.draw.frustumCulled||!draw.frustumCulled||n<2)return slot.byteOffset;
+    const window=slot.window;
+    if(!window||window.draw!==draw||slot.check!==draw.intersectsFrustum||n>draw.instanceMatrix.count)return slot.byteOffset;
+    const indices=this.indices;
+    let kept=0;
+    for(let i=0;i<n;i++)if(window.admits(frustum,i))indices[kept++]=i;
+    // The enclosing instance predicate was positive: a contradictory or
+    // missing bound must fail open. This also covers unrevealed warm-up.
+    if(!kept||kept===n)return slot.byteOffset;
+    const p=(slot.byteOffset>>>2)+view*page.slots.length*commandWords;
+    const base=slot.matrixBase;
+    let first=base+indices[0];
+    if(indices[kept-1]-indices[0]+1!==kept) {
+      // Noncontiguous YES/NO/YES cannot be sent as one sub-draw. Compact
+      // in *original* source order; preserve weights by exact bit copy.
+      first=base+view*this.capacity;
+      const m=page.draw.instanceMatrix.array,w=page.weights.array;
+      const version=slot.matrixVersion;
+      for(let j=0;j<kept;j++){
+        const from=base+indices[j],to=first+j,identity=to-this.capacity;
+        if(this.owners[identity]!==from||this.versions[identity]!==version){
+          const start=to*16;
+          m.copyWithin(start,from*16,from*16+16);
+          this.owners[identity]=from;this.versions[identity]=version;
+          if(start<this.m0)this.m0=start;
+          if(start+16>this.m1)this.m1=start+16;
+        }
+        if(w[to]!==w[from]){
+          w[to]=w[from];
+          if(to<this.w0)this.w0=to;
+          if(to+1>this.w1)this.w1=to+1;
+        }
+      }
+    }
+    const commands=page.words;
+    if(commands[p+1]!==kept||commands[p+4]!==first){
+      commands[p+1]=kept;commands[p+4]=first;
+      if(p+1<this.c0)this.c0=p+1;
+      if(p+5>this.c1)this.c1=p+5;
+    }
+    return p*4;
+  }
+  commit():void {
+    const p=this.page;
+    if(this.m1)upload(p.draw.instanceMatrix,this.matrixRange,this.m0,this.m1);
+    if(this.w1)upload(p.weights,this.weightRange,this.w0,this.w1);
+    if(this.c1)upload(p.indirect,this.commandRange,this.c0,this.c1);
+    this.m0=this.w0=this.c0=Infinity;
+    this.m1=this.w1=this.c1=this.view=0;
+  }
+}
+
 /**
  * One shared index buffer, one set of vertex arrays, one pose stream and
  * one coverage stream. Each command's baseVertex leaves all source indices
@@ -200,6 +298,7 @@ export function planPages(sources:readonly Mesh[],maxBufferSize:number):PagePlan
  */
 export class Page {
   readonly draw:Mesh;
+  readonly compact?:CompactView;
   readonly slots:Slot[]=[];
   readonly indirect:IndirectStorageBufferAttribute;
   readonly words:Uint32Array;
@@ -208,7 +307,9 @@ export class Page {
   private readonly weightRange={start:0,count:0};
   private readonly commandRange={start:0,count:0};
   private readonly nested:Offsets[]=[];
-  constructor(plan:PagePlan,serial:number,trim=false) {
+  constructor(plan:PagePlan,serial:number,trim=false,compact=false) {
+    if(trim&&compact)throw Error('Cannot mix command-band and compact page layouts');
+    const banks=compact?3:1;
     const g=new BufferGeometry(),bounds=new Box3(),sphere=new Sphere();
     const {sources,capacity,vertices,indices,short}=plan;
     const material=sources[0].material;
@@ -228,11 +329,11 @@ export class Page {
     }
     const index=short?new Uint16Array(indices):new Uint32Array(indices);
     g.setIndex(new BufferAttribute(index,1));
-    this.weights=new InstancedBufferAttribute(new Float32Array(capacity),1);
+    this.weights=new InstancedBufferAttribute(new Float32Array(capacity*banks),1);
     this.weights.setUsage(StreamDrawUsage);
     g.setAttribute('districtWeight',this.weights);
     const cells=trim?sources.reduce((sum,m)=>sum+entries(m.instanceMatrix.count),0):0;
-    this.words=new Uint32Array((sources.length+cells)*commandWords);
+    this.words=new Uint32Array((sources.length*banks+cells)*commandWords);
     this.indirect=new IndirectStorageBufferAttribute(this.words,commandWords);
     this.indirect.setUsage(StreamDrawUsage);
     g.setIndirect(this.indirect,[]);
@@ -256,6 +357,7 @@ export class Page {
         new InstanceBands(source,this.words,subrange,j*commandBytes):undefined;
       if (bands) subrange+=entries(source.instanceMatrix.count);
       this.slots.push({source,coverage,page:this,byteOffset:j*commandBytes,bands,
+        window:InstanceWindow.of(source),check:source.intersectsFrustum,
         matrixBase:base,matrixVersion:-1,coverageVersion:-1});
       base+=source.instanceMatrix.count;
       // Remove the superseded CPU-release request. The unparented records
@@ -265,7 +367,7 @@ export class Page {
     }
     g.boundingBox=bounds;
     g.boundingSphere=bounds.getBoundingSphere(sphere);
-    const draw=this.draw=new InstancedMesh(g,material,capacity);
+    const draw=this.draw=new InstancedMesh(g,material,capacity*banks);
     draw.name='District range page '+serial+' / u'+(short?16:32);
     draw.userData.districtPage=true;
     draw.instanceMatrix.setUsage(StreamDrawUsage);
@@ -275,6 +377,7 @@ export class Page {
     draw.intersectsFrustum=()=>true; // each source gets its original test
     draw.layers.mask=sources[0].layers.mask;
     this.sync();
+    if(compact)this.compact=new CompactView(this);
     draw.onBeforeRender=(_r,_s,_c,_g,_m,group)=>{
       const range=group as unknown as Slice;
       if (!range?.offsets) throw Error('District submission lost its command range');
@@ -361,7 +464,7 @@ class RunPool {
           items[keep++]=item;
         }
         if (slot.bands&&slot.page.draw.frustumCulled) slot.bands.append(offsets!,frustum);
-        else offsets!.push(slot.byteOffset);
+        else offsets!.push(slot.page.compact?.select(slot,frustum)??slot.byteOffset);
       } else {
         items[keep++]=item;
       }
@@ -385,7 +488,11 @@ export class DistrictPipeline extends StandardDrawingPipeline {
   private readonly byList=new WeakMap<CameraList,RunPool>();
   private readonly projected=new Vector4();
   private shadow?:LightEpoch;
+  primary?:Camera;
   private expanded=false;
+  history?:StableMaps;
+  full?:CompleteDepth;
+  rows?:SectionRows;
   constructor(shadows:Camera[],registered:Object3D[],readonly pages:Page[],readonly memoize:boolean) {
     super();
     for (const cam of shadows) this.cameras.set(cam,new LightEpoch(this.cameras.size));
@@ -473,18 +580,53 @@ export class DistrictPipeline extends StandardDrawingPipeline {
   }
   override finishRenderList(input:unknown):void {
     super.finishRenderList(input);
-    if (!this.expanded) return;
     const list=input as CameraList;
+    if(this.history&&this.renderer?.shadowMap.type===PCFShadowMap&&list.scene===this.history.scene)
+      this.history.prepare(list.camera,!!list.scene.overrideMaterial);
+    // The outer render list can be consumed after both the mirror and
+    // active shadows. Never reuse a scratch bank across those encoders.
+    // Unknown cameras, array cameras, pre-warm and shadow overrides use
+    // the original geometry in its original order.
+    const lane=this.pages.length&&this.history&&list.scene===this.history.scene&&
+      !list.scene.overrideMaterial&&!(list.camera as Camera&{isArrayCamera?:boolean}).isArrayCamera?
+      list.camera===this.primary?1:this.reflected?2:0:0;
+    const frustum=this.cropped?this.crop:this._frustum;
+    if(lane) {
+      const a=list.opaque;
+      let end=0;
+      for(let i=0;i<a.length;i++){
+        const row=a[i];
+        const window=PoseWindow.of(row.object);
+        if(window&&!row.group&&window.mesh.geometry===row.geometry){
+          const range=window.select(frustum,lane);
+          if(range===false)continue;
+          if(range)row.group=range;
+        }
+        a[end++]=row;
+      }
+      a.length=end;
+    }
+    if (!this.expanded) {
+      this.full?.prepare(list);
+      this.rows?.combine(list,this.renderer?.sortObjects===true);
+      return;
+    }
     if (this.renderer?.sortObjects) list.sort();
     let pool=this.byList.get(list);
     if (!pool) {
       pool=new RunPool(this.bySource.size);
       this.byList.set(list,pool);
     }
-    pool.combine(list.opaque,this.bySource,this._frustum);
+    if(lane)for(let i=0;i<this.pages.length;i++)this.pages[i].compact?.use(lane);
+    pool.combine(list.opaque,this.bySource,frustum);
+    if(lane)for(let i=0;i<this.pages.length;i++)this.pages[i].compact?.commit();
     this.expanded=false;
+    this.full?.prepare(list);
+    this.rows?.combine(list,this.renderer?.sortObjects===true);
   }
   override dispose():void {
+    this.rows?.dispose();
+    this.full?.dispose();
     this.sections.clear();
     this.cameras.clear();
     this.cache.clear();
@@ -498,7 +640,7 @@ function cameraArray(list:Push[0]):boolean {
   return ((list as CameraList).camera as Camera&{isArrayCamera?:boolean}).isArrayCamera===true;
 }
 
-export type Options={pages:boolean;memoize:boolean;trim?:boolean};
+export type Options={pages:boolean;memoize:boolean;trim?:boolean;primary?:Camera};
 export function districtSubmission(renderer:WebGPURenderer,scene:Scene,root:Group,sources:Mesh[],options:Options) {
   const backend=renderer.backend as DeviceView;
   const previous=renderer.drawingPipeline;
@@ -518,12 +660,13 @@ export function districtSubmission(renderer:WebGPURenderer,scene:Scene,root:Grou
       lights.push(caster.shadow.camera);
   });
   if (supported&&options.pages) {
-    const plans=planPages(sources,backend.device!.limits.maxBufferSize);
+    const compact=!!options.primary&&!options.trim;
+    const plans=planPages(sources,backend.device!.limits.maxBufferSize,compact?3:1);
     for (let i=0;i<plans.length;i++) {
       const plan=plans[i];
       const slots=plan.sources.reduce((n,m)=>n+entries(m.instanceMatrix.count),plan.sources.length);
       const trim=!!options.trim&&slots*commandBytes<=backend.device!.limits.maxBufferSize;
-      const page=new Page(plan,i,trim);
+      const page=new Page(plan,i,trim,compact);
       for (const slot of page.slots) root.remove(slot.source);
       root.add(page.draw);
       releaseAfterUpload(page.draw.geometry);
@@ -533,19 +676,34 @@ export function districtSubmission(renderer:WebGPURenderer,scene:Scene,root:Grou
   let pipeline:DistrictPipeline|undefined;
   if (eligible&&(options.memoize||pages.length)) {
     pipeline=new DistrictPipeline(lights,registered,pages,options.memoize);
+    pipeline.primary=options.primary;
+    if(pages.length&&backend.isWebGPUBackend) {
+      if(options.primary)pipeline.history=new StableMaps(scene,options.primary,root,registered,pages);
+      pipeline.full=new CompleteDepth(root,pages);
+    }
     renderer.drawingPipeline=pipeline;
   }
   // The district's emissive survey, bounds, run windows, page builder
   // and static range probes all consumed the original seven floats above.
   // Intern the exact words only now, before any GPU upload and warm-up.
+  // Survey coverage and section ranges first, then replace only addresses.
+  // Position, index, basis and every source float are bit-preserved.
   const finishStorage=packFinishes(root);
+  const surfaceWords=finishStorage&&eligible?packSurfaceWords(root,renderer):undefined;
+  if(surfaceWords&&pipeline?.full)
+    pipeline.rows=SectionRows.create(root,renderer.backend as unknown as SectionDriver);
+  const uploader=eligible?uniformPages(renderer.backend as unknown as GpuDriver):undefined;
   return {
     sync() {for (let i=0;i<pages.length;i++) pages[i].sync();},
     stats:()=>({supported,pages:pages.length,packed:pages.length?sources.length:0,
       optics:picture(),selection:{...submissionPolicy},pipeline:!!pipeline,finishStorage,
-      lights:lights.length,memoized:!!pipeline?.memoize}),
+      surfaceWords:surfaceWords?.stats,uniformPages:uploader?.stats,sectionRows:pipeline?.rows?.stats,
+      transfers:uploader?.packets,
+      lights:lights.length,memoized:!!pipeline?.memoize,
+      shadowReuse:pipeline?.history?.stats,fullDepth:pipeline?.full?.stats}),
     dispose() {
       if (pipeline&&renderer.drawingPipeline===pipeline) renderer.drawingPipeline=previous;
+      surfaceWords?.dispose();
       pipeline?.dispose();
     }
   };

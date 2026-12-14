@@ -3,6 +3,7 @@ import {CompressedArrayTexture,LinearFilter,LinearMipmapLinearFilter,LoadingMana
 import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
 import type {Context,Laminates,Pass} from '../enemies/data';
 import {basisBoot} from './basisBoot';
+import {beginBasis} from './basisHandoff';
 
 export type SurfaceSize=1024|2048|4096;
 type Channel={pass:Pass;size:SurfaceSize;format:number;wire:number;bytes:number;layers:number;mips:number};
@@ -83,7 +84,8 @@ function bind(map:CompressedArrayTexture,pass:Pass,size:SurfaceSize):number {
 export async function compressedLaminates(ctx:Context,renderer:WebGPURenderer,
   size:SurfaceSize):Promise<Laminates> {
   const decoder=basisBoot(()=>new KTX2Loader(new LoadingManager())
-    .setTranscoderPath('').setWorkerLimit(2).detectSupport(renderer));
+    .setTranscoderPath('').setWorkerLimit(2).detectSupport(renderer),undefined,
+    client=>beginBasis(renderer,client));
   const paths=channels.map(pass=>root+pass+'.'+size+'.ktx2');
   ctx.assets.expect(paths);
   const maps={} as Laminates;

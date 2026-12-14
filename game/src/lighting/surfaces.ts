@@ -26,12 +26,84 @@ import wordSheet from './cjk/neon.png?url';
 // No app state, physics or geometry contracts use dynamically typed math.
 type Node=any;
 const ts=nodes as Node;
-const {vec2,vec3,vec4,float,texture,uv,uniform,positionWorld,normalWorldGeometry,
+const {Fn,If,vec2,vec3,vec4,float,texture,uv,uniform,positionWorld,normalWorldGeometry,
   screenUV,normalMap,cameraPosition,floor,sin,abs,dot,fract,normalize,mix,min,max,step,
   smoothstep,clamp,pow,length,sqrt}=ts;
 const saturate=(x:Node)=>clamp(x,0,1);
 const oneMinus=(x:Node)=>float(1).sub(x);
 const tri=(x:Node)=>abs(fract(x).sub(.5)).mul(2);
+
+/**
+ * The woody skin has an axial coordinate (arc length, metres) and a
+ * transported transverse coordinate (developed distance around the
+ * stem). Each discontinuous course of lenticels goes AROUND, never
+ * along the stem and never along a global projection direction.
+ *
+ * x: diffuse gain relative to the satin periderm, y: porous area,
+ * zw: tangent slopes. Two raised lips share a dark open seam, with a
+ * less distinct, undercut contact below. Compute all derivatives and
+ * texture accesses before the fragment-local branch. Only the few
+ * pixels of mature, in-focus wood need the individual islands.
+ */
+function lenticels(active:Node,st:Node,seed:Node,cork:Node,fine:Node,speckle:Node,dist:Node) {
+  return Fn(()=>{
+    const profile=vec4(0).toVar();
+    const stepSize=abs(st.y.dFdx()).add(abs(st.y.dFdy())).toVar();
+    const noise=vec3(cork,fine,speckle).sub(.5).toVar();
+    const visible=oneMinus(smoothstep(.0027,.0094,stepSize))
+      .mul(oneMinus(smoothstep(5.81,12.43,dist))).toVar();
+    If(active.and(visible.greaterThan(.001)),()=>{
+      // Courses are only a guide: perturb both the row as a whole
+      // and the height of each pore. The centre stays inside its own
+      // cell, avoiding a visible cut where two cells meet.
+      const band=st.y.mul(47.633).add(seed.mul(.328))
+        .add(noise.x.mul(.146)).add(noise.y.mul(.079));
+      const row=floor(band);
+      const shift=sin(row.mul(57.967).add(seed.mul(.647)));
+      const around=st.x.mul(shift.mul(6.44).add(20.281)).add(shift.mul(14.073));
+      const col=floor(around);
+
+      // Hash integer cell addresses only. No world-space floating
+      // point phase enters this hash as the observer passes the trunk.
+      const input=vec3(col,row,seed).mul(vec3(.1031,.1030,.0973));
+      const key=fract(input);
+      const folded=key.add(dot(key,key.yxz.add(33.33)));
+      const r=fract(folded.xxy.add(folded.yzz).mul(folded.zyx));
+      const aspect=fract(r.x.mul(7.197).add(r.y.mul(.882)));
+      const tilt=fract(r.y.mul(5.839).add(r.z.mul(.525))).sub(.5);
+      const halfLength=r.z.mul(r.z).mul(.272).add(.093);
+      const jitter=fract(r.y.mul(8.346).add(r.x)).sub(.5);
+      const centre=fract(around).sub(.5).add(jitter.mul(float(.58).sub(halfLength)));
+      const u=centre.div(halfLength);
+      const u2=min(1,u.mul(u));
+      const y=fract(band).sub(.5).add(shift.mul(.074)).add(r.y.sub(.5).mul(.357))
+        .add(tilt.mul(centre).mul(.261)).add(noise.z.mul(.051))
+        .add(u2.mul(tilt).mul(.081));
+      const radius=aspect.mul(.086).add(.069).mul(oneMinus(u2.mul(.269)));
+      const v=y.div(radius);
+      // Integrate the sub-millimetre split before its two sides
+      // collapse onto the same sample. The course melts away rather
+      // than becoming a zebra fringe or a hard LOD threshold.
+      const footprint=min(.62,stepSize.mul(18.119).div(radius));
+      const density=smoothstep(.127,.38,r.x).mul(visible);
+      const crumb=noise.y.mul(.156).add(noise.z.mul(.271));
+      const end=oneMinus(smoothstep(.657,1.027,abs(u).add(crumb)));
+      const weight=density.mul(end);
+      const crest=oneMinus(smoothstep(float(.618).sub(footprint),float(1.054).add(footprint),
+        abs(v).add(crumb))).mul(weight);
+      const lip=smoothstep(.063,.418,abs(v.add(crumb)));
+      const seam=oneMinus(lip).mul(crest).mul(oneMinus(footprint));
+      const under=oneMinus(smoothstep(.091,.582,abs(v.add(1.096)))).mul(weight);
+      const rough=crest.mul(.821).add(under.mul(.394));
+      const lift=crest.mul(r.y.mul(.745).add(.769)).mul(noise.y.mul(1.132).add(1))
+        .sub(seam.mul(1.454)).sub(under.mul(.639));
+      const slope=clamp(v.mul(1.529),-1,1).mul(crest).mul(lip.mul(.511).sub(.206))
+        .sub(under.mul(.139)).mul(oneMinus(footprint.mul(.634)));
+      profile.assign(vec4(lift,rough,u.mul(crest).mul(.105),slope));
+    });
+    return profile;
+  })();
+}
 
 function tile(tex:T.Texture,id:Node,st:Node,x:number,y:number,enabled:Node) {
   // Canvas textures carry a bottom left origin in the graph. Flip the page
@@ -73,7 +145,7 @@ function railDisplay(st:Node,W:Node,id:Node,noise:Node,metro:Node,drops:Node,liq
 
 
 type Alloys=ReturnType<typeof bakeAlloys>;
-type Ink={ letters:T.CanvasTexture; interiors:T.CanvasTexture; type:T.Texture; flowers:T.CanvasTexture };
+type Ink={ letters:T.CanvasTexture; interiors:T.CanvasTexture; type:T.Texture; flowers:T.Texture };
 function graph(pack:Alloys,ink:Ink,time:Node,plane:Node|null,rain?:RainState,ribbons?:RibbonField,
   footprint?:ReturnType<typeof wetMirror>['footprint']) {
   const mat=new FilmMaterial();
@@ -95,27 +167,28 @@ function graph(pack:Alloys,ink:Ink,time:Node,plane:Node|null,rain?:RainState,rib
   const decal=test(Skin.Decal);
   const cluster=test(Skin.Floret),petal=test(Skin.Petal).or(cluster),bark=test(Skin.Bark);
   const bank=test(Skin.Bank),runoff=test(Skin.Runoff),oil=test(Skin.Streak);
-  const pigmentFamily=asphalt.select(2,alloy.select(1,rubber.select(3,0)));
+  const pigmentFamily=asphalt.or(bark).select(2,alloy.select(1,rubber.select(3,0)));
   const edge=step(1.5,a.w);
   const occ=a.w.sub(edge.mul(2));
   const wallUv=vec2(W.x.add(W.z),W.y);
   const ground=W.xz;
   const coord=mix(wallUv,ground,smoothstep(.59,.92,abs(N.y)));
   const macro=texture(pack.fields,coord.mul(.061).add(vec2(.74,.43)));
-  // The same two weather samples used by the walls become fibre bundles
-  // on the tree. Address them by the parallel-transported branch UVs,
-  // not by the building's Y-up projection. Rotate the fine field 90°:
-  // the cork tears transversely to the much longer strips of sapwood.
-  // This shares a full mip pyramid with the city, with no new texture
-  // binding or derivative inside a divergent sample branch.
+  // The bark is untwisted and measured on the curved stem. Register
+  // two levels of the existing isotropic noise on that surface. Span
+  // the longer axis around the stem to keep the fibres horizontal.
+  // There is no projection along the viewing ray, added map or sample.
   const metroSite=coord.mul(vec2(.29,.32));
   const plateSite=coord.mul(vec2(.815,.813)).add(vec2(.4,.3));
+  const corkSite=st.mul(vec2(1.542,3.628)).add(a.z.mul(.139)).add(vec2(.149,.833));
+  const grainSite=st.mul(vec2(4.237,7.128)).add(a.z.mul(.295)).add(vec2(.439,.327));
   const metro=texture(pack.fields,plane?metroSite:
-    bark.select(st.mul(vec2(1.649,1.231)).add(vec2(.432,.219)),metroSite));
+    bark.select(corkSite,metroSite));
   const structure=texture(pack.fields,plane?plateSite:
-    bark.select(st.yx.mul(vec2(2.487,2.681)).add(metro.rb.mul(.061)),plateSite));
+    bark.select(grainSite,plateSite));
   const textureKey=plane?id:a.z;
-  const stBase=asphalt.select(ground.mul(.345),bark.select(st.mul(vec2(4.11,.847)),st.add(textureKey.mul(.0983))));
+  const stBase=asphalt.select(ground.mul(.345),bark.select(st.mul(vec2(1.331,1.159)),
+    st.add(textureKey.mul(.0983))));
   const color=texture(pack.colors,stBase).depth(pigmentFamily);
   const finish=texture(pack.surface,stBase).depth(pigmentFamily);
   const detail=texture(pack.surface,stBase.mul(5.822).add(vec2(.11,.23))).depth(pigmentFamily);
@@ -133,7 +206,34 @@ function graph(pack:Alloys,ink:Ink,time:Node,plane:Node|null,rain?:RainState,rib
   // Backlighting is a soft, directionally wrapped scatter on the petals,
   // not additive blending, a glass pane or another point lamp.
   const spray=plane?vec4(1):tile(ink.flowers,id,st,2,2,cluster);
-  const flowerInk=cluster.select(spray.rgb.mul(pigment),pigment);
+  // The mip filter integrates *covered area*, not transparent black.
+  // Restore tangent normal and tissue profile only after filtering.
+  // B traces the same reflectance ramp as the physical petal mesh:
+  // spur -> calyx -> rose disc -> half-open pink -> open pale lip.
+  const relief=spray.rgb.div(max(.309,spray.a));
+  const tissue=relief.b;
+  const petaloid=smoothstep(.164,.318,tissue);
+  const opening=smoothstep(.271,.717,tissue);
+  const warm=mix(vec3(.741,.306,.369),vec3(1),opening);
+  const tint=mix(warm,vec3(1.052,.842,.349),smoothstep(.954,.993,tissue));
+  const fibre=mix(vec3(.167,.127,.086),tint,petaloid).mul(tissue.mul(.868).add(.291));
+  // Fine, branching veins on the *real* petal. The u coordinate follows
+  // the petal's transverse direction, not world-up or the building UVs.
+  const sheet=test(Skin.Petal).and(id.equal(1));
+  const petalV=st.y.mul(.793).add(.249);
+  const rib=st.x.sub(.5).div(max(.19,petalV)).mul(7.37).add(sin(st.y.mul(7.41)).mul(.119));
+  const leaning=rib.mul(2.4).add(sin(st.y.mul(16.17).add(rib.mul(1.323))).mul(.128));
+  const close=oneMinus(smoothstep(.274,1.846,length(eye)));
+  const fine=oneMinus(smoothstep(.013,.198,tri(leaning)));
+  const veins=oneMinus(smoothstep(.019,.223,tri(rib))).add(fine.mul(.518))
+    .mul(oneMinus(smoothstep(.31,.967,st.y))).mul(close);
+  const rippled=sin(rib.mul(5.61).add(sin(leaning.mul(3.024)).mul(.218)));
+  const silk=rippled.mul(.024).mul(close).add(1).mul(finish.b.mul(.108).add(.958));
+  const capillary=vec3(1).sub(vec3(.046,.204,.141).mul(veins));
+  const pearl=pigment.mul(silk).mul(capillary);
+  const flowerInk=plane?pigment:cluster.select(fibre.mul(pigment),sheet.select(pearl,pigment));
+  const thin=plane?undefined:petal.select(cluster.select(petaloid.mul(opening.mul(.659).add(.325)),
+    sheet.select(.988,id.equal(2).select(.35,.456))),0);
 
   // Broad waves, eroded margins, pore-level breakup. A puddle can continue
   // over several separately manufactured slabs with unrelated UV scales.
@@ -143,10 +243,16 @@ function graph(pack:Alloys,ink:Ink,time:Node,plane:Node|null,rain?:RainState,rib
   const flooded=runoff.select(float(.99),asphalt.select(smoothstep(.471,.607,noise),test(Skin.Pavement).select(pool,bank.select(pool.mul(.78).add(.142),pool.mul(.46)))));
   // Inner bark is porous. Water beads collect on the ridges rather
   // than coating the tree like polished metal or an asphalt puddle.
-  const wet=bark.select(pool.mul(.114).add(.087),flooded);
+  const rainFilm=bark.select(pool.mul(.069).add(.024),flooded);
+  const wet=plane?rainFilm:petal.select(pool.mul(.048).add(.05),rainFilm);
   const glossy=glass.or(screen).or(printedFace).or(test(Skin.Tube));
   const alloyRough=glossy.select(float(.093).add(dirt.mul(.19)),max(.119,finish.b.add(dirt.mul(.09)).sub(scuff.mul(.17))));
-  const rough=bark.select(structure.r.mul(.309).add(metro.b.mul(.136)).add(.451),alloyRough);
+  const islands=plane?vec4(0):lenticels(bark.and(id.greaterThan(8)),st,id,
+    metro.b,structure.b,detail.b,length(eye));
+  const satin=structure.b.mul(.099).add(metro.b.mul(.047)).add(.493)
+    .add(islands.y.mul(.218));
+  const rough=plane?alloyRough:petal.select(metro.b.mul(.14).add(.633),
+    bark.select(satin,alloyRough));
   const metal=glass.select(.37,screen.select(.27,mix(finish.a,.96,scratch)));
   const grip=test(Skin.Caution);
   const hazard=step(.485,fract(st.x.mul(3).add(st.y.mul(2))));
@@ -157,11 +263,15 @@ function graph(pack:Alloys,ink:Ink,time:Node,plane:Node|null,rain?:RainState,rib
   const facade=raw.mul(mix(vec3(1),wash,scour.mul(.674)));
   const wall=room.select(vec3(.017,.035,.056).mul(variation),
     test(Skin.Facade).select(facade,grip.select(raw.mul(mix(.034,1,hazard)),raw)));
-  const fissure=smoothstep(.476,.711,metro.g.mul(.733).add(structure.b.mul(.206)));
-  const scale=smoothstep(.218,.636,structure.g.mul(.863).add(metro.b.mul(.273)));
-  const cork=pigment.mul(metro.a.mul(.816).add(.693)).mul(color.r.mul(.879).add(.653))
-    .mul(mix(vec3(.269,.169,.234),vec3(1.743,1.983,1.836),scale))
-    .mul(oneMinus(fissure.mul(.674)));
+  // Muted ash-grey islands in the outer skin. A slightly warmer cork
+  // lip and its tiny occluded seam carry far more contrast than the
+  // fine grain. No red or pink glaze to imitate the garden lanterns.
+  const lichen=smoothstep(.591,.742,metro.r.mul(.621).add(structure.b.mul(.329))
+    .add(finish.b.mul(.159)));
+  const grain=structure.b.mul(.316).add(color.r.mul(.389)).add(detail.b.mul(.498)).add(.442);
+  const cork=pigment.mul(mix(vec3(.907,.897,.887),vec3(1.548,1.612,1.471),lichen))
+    .mul(grain).mul(max(.21,islands.x.add(1)))
+    .mul(mix(vec3(1),vec3(1.157,1.027,.879),islands.y));
   const paint=plane?wall:bark.select(cork,wall);
   const printedInk=screen.or(decal).or(test(Skin.Poster));
   const emissions=tile(ink.letters,test(Skin.Blade).select(float(13),id),st,4,8,printedInk);
@@ -186,16 +296,24 @@ function graph(pack:Alloys,ink:Ink,time:Node,plane:Node|null,rain?:RainState,rib
   // pits and drips use the global field and local gradient together.
   const fringe=tri(st.x).mul(.26).add(tri(st.y).mul(.371));
   const oilMask=structure.r.mul(.21).add(metro.g.mul(.39)).add(macro.b.mul(.32)).sub(fringe);
+  // At an oblique angle the near petals of an umbel obscure the back
+  // row. Reduce the area continuously from the outside in. A vanishing
+  // projected area can no longer produce a needle hundreds of texels
+  // long. No ordered blending, moving vertices or extra sampling.
+  const patchUV=id.equal(3).select(fract(st.mul(2)),st);
+  const span=patchUV.sub(.5).mul(2);
+  const aperture=plane?float(1):smoothstep(.184,.369,abs(dot(N,view)).sub(dot(span,span).mul(.278)));
+  const area=plane?spray.a:spray.a.mul(aperture);
   mat.maskNode=decal.not().or(emissions.a.mul(color.a).sub(scuff.mul(.65)).sub(dirt.mul(.68)).greaterThan(.36))
     .and(oil.not().or(oilMask.greaterThan(.103)))
-    .and(cluster.not().or(spray.a.greaterThan(.309)));
+    .and(cluster.not().or(area.greaterThan(.309)));
   mat.maskShadowNode=casterStencil(pack,ink.letters,a,st,coord,plane?undefined:ink.flowers);
 
-  const beads=drops.rg.sub(.5).mul(fade).mul(rubber.select(.19,.39));
+  const beads=drops.rg.sub(.5).mul(fade).mul(bark.select(.071,rubber.select(.19,.39)));
   const base=finish.xy.sub(.5).add(detail.xy.sub(.5).mul(.43).mul(fade));
   const stone=base.mul(glossy.select(.24,asphalt.select(.84,.73)));
-  const ridges=vec2(metro.g,structure.g).sub(.5).mul(vec2(.659,.493));
-  const coarse=plane?stone:bark.select(base.mul(.834).add(ridges).add(structure.rb.sub(.5).mul(.183)),stone);
+  const ridges=vec2(metro.b,structure.b).sub(.5).mul(vec2(.056,.119)).add(islands.zw);
+  const coarse=plane?stone:bark.select(base.mul(.538).add(ridges),stone);
   const ripples=impact.xy;
   // Gravity supplies a steady material coordinate on every bend,
   // including those that reverse the world's X/Z axes. A sliding phase
@@ -232,7 +350,11 @@ function graph(pack:Alloys,ink:Ink,time:Node,plane:Node|null,rain?:RainState,rib
   const current=stream.mul(plane?.174:.198).add(skimmer.mul(plane?.069:.137));
   const rill=plane?current.mul(lane):runoff.select(current,bank.select(current.mul(.123),vec2(0)));
   const water=vec2(structure.r,metro.b).sub(.5).mul(.028).add(ripples).add(rill);
-  const slopes=petal.select(coarse.mul(.12).add(beads.mul(.314)),
+  const specimen=plane?coarse.mul(.12).add(beads.mul(.314)):
+    cluster.select(relief.rg.sub(.5).mul(.984).add(beads.mul(.043)),
+      coarse.mul(.044).add(beads.mul(.155)).add(sheet.select(
+        vec2(rippled.mul(.041),fine.mul(.027)).mul(close),vec2(0))));
+  const slopes=petal.select(specimen,
     mix(coarse.add(beads).add(ripples.mul(.497)),water,wet.mul(.947)));
   mat.normalNode=normalMap(vec3(slopes.add(.5),1),vec2(1));
   const continuity=smoothstep(.336,.714,structure.g.mul(.42).add(metro.b.mul(.197))
@@ -248,7 +370,7 @@ function graph(pack:Alloys,ink:Ink,time:Node,plane:Node|null,rain?:RainState,rib
     .select(wet.mul(.842).add(.728),glossy.select(.565,wet.mul(.501).add(.973))));
   const sheen=track.select(.00396,glass.select(.00338,paved.select(.00063,
     alloy.select(.00139,test(Skin.Panel).or(test(Skin.Facade)).select(.00084,0)))));
-  mat.weathering(wet,broken,false,soak,sheen.mul(wet.mul(.656).add(.672)));
+  mat.weathering(wet,broken,false,soak,sheen.mul(wet.mul(.656).add(.672)),thin);
 
   const pulse=sin(time.mul(15.7).add(W.x)).mul(sin(time.mul(24.17).add(a.z))).mul(.024).add(.963);
   const scan=oneMinus(smoothstep(.959,.999,fract(st.y.add(time.mul(.19)).add(a.z.mul(.27)))).mul(.143));
@@ -260,9 +382,9 @@ function graph(pack:Alloys,ink:Ink,time:Node,plane:Node|null,rain?:RainState,rib
   const trace=(liquid:Node)=>railDisplay(st,W,id,structure,metro,drops,liquid,time,length(eye));
   const interior=plane?vec3(1):softInterior(st,a.z,test(Skin.Indoor),time);
   const front=abs(dot(N,view));
-  const skylight=clamp(N.y.mul(.417).add(.688),.239,1.119);
-  const scatterLight=flowerInk.mul(oneMinus(front).mul(.429).add(.817)).mul(macro.g.mul(.387).add(.729))
-    .mul(cluster.select(skylight,1));
+  const skylight=clamp(N.y.mul(.25).add(.759),.511,1.018);
+  const scatterLight=flowerInk.mul(oneMinus(front).mul(.237).add(.884)).mul(macro.g.mul(.218).add(.854))
+    .mul(petal.select(skylight.mul(occ),1));
   // Hot stock uses the same two advected runoff samples as the wet
   // normal. Its front-facing core is hotter than the angular edges.
   // Detail 53 is reserved for flowing metal; other liquid fragments,

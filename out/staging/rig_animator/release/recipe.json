@@ -1,8 +1,7 @@
 {
   "kind": "recipe",
-  "files": 426,
-  "bytes": 6282686,
-  "digest": "9c3979ce824bec90901787b19423e329deaf5bb90977c082b6163ea34d867c85",
+  "files": 447,
+  "bytes": 6481380,
   "items": [
     {
       "file": "game/index.html",
@@ -311,8 +310,8 @@
     },
     {
       "file": "game/src/enemies/armour.ts",
-      "bytes": 22841,
-      "sha256": "b039eefc7a4729ba2abc10d69078706cf05992fe28c0a25ad834c3dc4eeff5a1"
+      "bytes": 23154,
+      "sha256": "014d315ddeb6d14c6ea58a5f79e37141a998cb0d1cd0bb7c9d7a5574cf667ebe"
     },
     {
       "file": "game/src/enemies/attack.ts",
@@ -476,8 +475,8 @@
     },
     {
       "file": "game/src/lighting/florets.ts",
-      "bytes": 5365,
-      "sha256": "f7c58e0a02e4978714033e2faa0398d880b01fb730266d53e9d247ce2a4c637d"
+      "bytes": 9515,
+      "sha256": "92139c78cfe9cbab200ae667823070f8dccfb1bdba4e6b84efd4659378fb8ead"
     },
     {
       "file": "game/src/lighting/foundry.ts",
@@ -571,8 +570,8 @@
     },
     {
       "file": "game/src/lighting/surfaces.ts",
-      "bytes": 23698,
-      "sha256": "04f2e7cf65937c62af9a03b4e20dab043188f081a513e4f638253a996ebf0ba7"
+      "bytes": 30663,
+      "sha256": "93e91bf08a64c188f340cb48be72e14c49a8ea643264e4e6ced4613335c47bc7"
     },
     {
       "file": "game/src/lighting/tenement.ts",
@@ -581,8 +580,8 @@
     },
     {
       "file": "game/src/lighting/water-film.ts",
-      "bytes": 12224,
-      "sha256": "f909e1998796dc19be368d2b125256b3113059e6c8da34937b236506e2c036ba"
+      "bytes": 13374,
+      "sha256": "e1c88e1487c5efbae94f5b7301218aa8b8b5087de5936472297ec0e46f477ef1"
     },
     {
       "file": "game/src/lighting/weather.ts",
@@ -601,8 +600,13 @@
     },
     {
       "file": "game/src/perf/basisBoot.ts",
-      "bytes": 3541,
-      "sha256": "9bcd6f84b8c66d78f1db5ed06af3cc72cf73e69ce1481d2234e9b0a5bc8afc45"
+      "bytes": 3864,
+      "sha256": "50dfc9b78bac1d388c93471fa6bb497a637b2786a39bce1389997cdf1bcc3699"
+    },
+    {
+      "file": "game/src/perf/basisHandoff.ts",
+      "bytes": 3007,
+      "sha256": "99b682aaf1e9fa88a206348112bcd2b4b2b47235dcf29f44b30f0e07ea31ea9a"
     },
     {
       "file": "game/src/perf/bitmap.ts",
@@ -638,6 +642,11 @@
       "file": "game/src/perf/compactSurfaces.ts",
       "bytes": 11921,
       "sha256": "405e4bbaae4f3640c14ed2b37a6b13b159faa92cdd9fcd3e9e22d4c310ec36ac"
+    },
+    {
+      "file": "game/src/perf/completeDepth.ts",
+      "bytes": 7964,
+      "sha256": "5c76aab76ae3f60466d4104f13e7a54c8a4c5494f98a1bd1f689c6872c35b8d1"
     },
     {
       "file": "game/src/perf/contentDigest.ts",
@@ -676,8 +685,8 @@
     },
     {
       "file": "game/src/perf/districtSubmission.ts",
-      "bytes": 24746,
-      "sha256": "89071b53408fdb6edc16fc6a7e59acaa208d57bd4413afa22bfcff9182ddbb2e"
+      "bytes": 32290,
+      "sha256": "d7cc238986b3ef627a9c6bba2a54bccf2f687a00c2ba713856b7a17ebe5618ff"
     },
     {
       "file": "game/src/perf/districtWorker.ts",
@@ -731,8 +740,8 @@
     },
     {
       "file": "game/src/perf/laminates.ts",
-      "bytes": 6077,
-      "sha256": "2f344072c4762eab977e9353ebc38612b4b9f7a2fd0ece9379b82215125772c8"
+      "bytes": 6171,
+      "sha256": "98f76033b7be063b96ea86982c0d3929f354c6fdd7a186ab99c776ef0e6e8e8b"
     },
     {
       "file": "game/src/perf/load.ts",
@@ -785,6 +794,11 @@
       "sha256": "95ed239008e045352d5f96cd7da6aa8b38e541c7a6db4c77cd97c7375522db22"
     },
     {
+      "file": "game/src/perf/poseWindow.ts",
+      "bytes": 6415,
+      "sha256": "c335dff3e3b3b941cab7aed19f6323360efb31535c753142196d1696b20a0b30"
+    },
+    {
       "file": "game/src/perf/profile.ts",
       "bytes": 12256,
       "sha256": "63abe6b600deb4571f06ffb2db13f5f652c5cfe580c5a4315aa328bf8a127c76"
@@ -830,9 +844,24 @@
       "sha256": "18cd42bd872bbf1331dfdc7202490538fdd9cfc11b59273a7f16030224f21b00"
     },
     {
+      "file": "game/src/perf/sectionRows.ts",
+      "bytes": 11848,
+      "sha256": "c6accd23dfcc2c0becabc953e8e647bab95569e4e748f826180dbf03e59a787a"
+    },
+    {
+      "file": "game/src/perf/stableMaps.ts",
+      "bytes": 7234,
+      "sha256": "a515e5ee944788b12ae682a796e34e2db0c7e902a7189c51c2e9990af58a9f7a"
+    },
+    {
       "file": "game/src/perf/staticRanges.ts",
       "bytes": 6097,
       "sha256": "68209d055aa26bb11895d4861118a66c9edc40d3dd36e60dcda37c24f0115a74"
+    },
+    {
+      "file": "game/src/perf/surfaceWords.ts",
+      "bytes": 9652,
+      "sha256": "b4fa8e8ec4131d167c17bfa1b702e0d2a39ed4b3e71992ebaf55119638e9f94d"
     },
     {
       "file": "game/src/perf/textureSource.ts",
@@ -848,6 +877,16 @@
       "file": "game/src/perf/uniformEnvelope.ts",
       "bytes": 3311,
       "sha256": "d421291dd72398a4c23527bdbdc13ba17614ec0c742815cfa216be15728cc10e"
+    },
+    {
+      "file": "game/src/perf/uniformPages.ts",
+      "bytes": 9836,
+      "sha256": "2e598fefee6647e119daaddddf3c42eabc1dfa644e4ae8405ce3f9f095d8c872"
+    },
+    {
+      "file": "game/src/perf/uploadPackets.ts",
+      "bytes": 9003,
+      "sha256": "a5a035d354421090a80a3a379e3080cf885f89e90ad8981afb533519774230e5"
     },
     {
       "file": "game/src/perf/uploads.ts",
@@ -1011,8 +1050,8 @@
     },
     {
       "file": "game/src/vfx/brushes.ts",
-      "bytes": 14876,
-      "sha256": "6d985683409fc4ce28eabfcb51391847b5131804013e9e31c51bcee482736042"
+      "bytes": 14898,
+      "sha256": "984861c358a856ac58999b0b42f02045a35f4bd0f38daf371f256091b67966ac"
     },
     {
       "file": "game/src/vfx/cues.ts",
@@ -1046,8 +1085,8 @@
     },
     {
       "file": "game/src/vfx/petals.ts",
-      "bytes": 20691,
-      "sha256": "e876bd580fc7043c1f1e5394ad4aba9a9738c1f0bbd62c38bb6e1f83250b36c7"
+      "bytes": 24020,
+      "sha256": "2589b426a92ab0dc24c1880f605b474c949843f9db712e937435815bda39d5fa"
     },
     {
       "file": "game/src/vfx/receivers.ts",
@@ -1101,8 +1140,8 @@
     },
     {
       "file": "game/src/viewmodel/motion.ts",
-      "bytes": 13200,
-      "sha256": "35f685acb3de0480a2cb2660f0f075978772cecfafb661757dc6b8e33ee73275"
+      "bytes": 14243,
+      "sha256": "968805b661ad58821cc8633070185d2eda632273295c0a1fb0f053dc2e8579ab"
     },
     {
       "file": "game/src/viewmodel/optics.ts",
@@ -1110,14 +1149,24 @@
       "sha256": "2eb4c443d18002ff5e24231df782c2ba14b3fd0fbbb5897782c5007142cab6ef"
     },
     {
+      "file": "game/src/viewmodel/play.ts",
+      "bytes": 13413,
+      "sha256": "e050af8e66bbe0d68b083a8fd79e0dfe2bf6f508e718d5cf75d67c5a1f2ad424"
+    },
+    {
+      "file": "game/src/viewmodel/playGate.ts",
+      "bytes": 936,
+      "sha256": "0baf5b3323a977e95644bae619d13915499dac858c08b6e7ba885bf26207334d"
+    },
+    {
       "file": "game/src/viewmodel/render.ts",
-      "bytes": 7562,
-      "sha256": "ac0d11c49963446b025b370b21a693551bdc815a4d8452dc45abb2514e007816"
+      "bytes": 8155,
+      "sha256": "e2e74f6c7b67503c1f609bf405d0c9f2e6340e16cdd75012e6d65aa3ec410845"
     },
     {
       "file": "game/src/viewmodel/rig.ts",
-      "bytes": 24510,
-      "sha256": "e470cc10d29f3690340a1d959cab098fde80915976db0805313850c462ee87ed"
+      "bytes": 25400,
+      "sha256": "7ea306e53edb8b6416c9d5203397ee7d6463c527a1a5b553272e1e8c3545fcb7"
     },
     {
       "file": "game/src/world/airwell.ts",
@@ -1136,8 +1185,8 @@
     },
     {
       "file": "game/src/world/blossoms.ts",
-      "bytes": 18845,
-      "sha256": "5e1a7b9df63aae9f03eefa0fc54b0b5a3d416cd29ab1b3c8a4c69e24c7cd5fa9"
+      "bytes": 27419,
+      "sha256": "02e584662ac5646aff9892b6fda31167dddb76285502b07181c83b1f34854d56"
     },
     {
       "file": "game/src/world/blueprint.ts",
@@ -1201,8 +1250,8 @@
     },
     {
       "file": "game/src/world/fabricator.ts",
-      "bytes": 22354,
-      "sha256": "718a5dc7bbcc5d1121a891a7835348c3053808a1424a238d4c100498d242e1a0"
+      "bytes": 23589,
+      "sha256": "84fd953ee08b909bfd26ab76174a653814834dbaec5b43069b0e7e400cc77a27"
     },
     {
       "file": "game/src/world/fixtures.ts",
@@ -1226,8 +1275,8 @@
     },
     {
       "file": "game/src/world/gardens.ts",
-      "bytes": 7040,
-      "sha256": "4dcae5d8123419019750af888d061dcf5e869848087fb4fc9250e93e8cba6422"
+      "bytes": 8006,
+      "sha256": "b0475f0949fbc346d98090b205be58493e4afdc6276876637f9135a00766de32"
     },
     {
       "file": "game/src/world/gate-kit.ts",
@@ -1341,8 +1390,8 @@
     },
     {
       "file": "game/src/world/repertoire.ts",
-      "bytes": 12716,
-      "sha256": "7572dbf74916486ea53c9af32523682554b6610916e886cf72f1e2a1e6b38496"
+      "bytes": 14647,
+      "sha256": "f57149f87761f7b430dd5d0029ceb202d419e2ce5871252f9efef3174ad0ff70"
     },
     {
       "file": "game/src/world/resonator.ts",
@@ -1451,8 +1500,8 @@
     },
     {
       "file": "game/src/world/view.ts",
-      "bytes": 6933,
-      "sha256": "5d57e96e07954f139615605e3804803ed6d2af4867e95ea3a82ded0a537d291d"
+      "bytes": 6948,
+      "sha256": "f8a9f93494881c0d8232b6f5d4105f870665683c7b7bbe543eefe1f4d4b0a72a"
     },
     {
       "file": "game/src/world/wall-plant.ts",
@@ -1468,6 +1517,11 @@
       "file": "game/src/world/worklights.ts",
       "bytes": 28093,
       "sha256": "4cd8dd7aaf72ff61711b20386a1301f142214e78224b3245884751f0d3784e92"
+    },
+    {
+      "file": "game/src/world/yoshino.ts",
+      "bytes": 15458,
+      "sha256": "5937c008055ebb7169fe79269c5bf45994ca74d2b27814e3f7b16d4087d96f89"
     },
     {
       "file": "game/test/enemies/director.test.ts",
@@ -1510,9 +1564,24 @@
       "sha256": "98956173d23d8144460f61ff631af771f971199e47a760f56c70d2f41527398c"
     },
     {
+      "file": "game/test/perf/basisHandoff.test.ts",
+      "bytes": 3456,
+      "sha256": "ba7319f34559ed79a25e3a2edd1fc1c5833388062105be63505587b0d1f2ca6a"
+    },
+    {
       "file": "game/test/perf/compactSurfaces.test.ts",
       "bytes": 5971,
       "sha256": "9e0aa2c5c24a706f364d69f89b2b5a70a9fb1c1a1a01b7bd10009252671607c7"
+    },
+    {
+      "file": "game/test/perf/compactViews.test.ts",
+      "bytes": 9745,
+      "sha256": "052a42842c38ff790805f7b931d3b5a374074cd0fe6da942abd82934bb5a2f33"
+    },
+    {
+      "file": "game/test/perf/completeDepth.test.ts",
+      "bytes": 6408,
+      "sha256": "56cab84b0a2f98588f05500f44cd5c8f0e4e2700d6ef13b0cbdde8204672a4f9"
     },
     {
       "file": "game/test/perf/continuity.test.ts",
@@ -1610,6 +1679,16 @@
       "sha256": "ce1538168ff345f78d881ffcf37023c8ab82cc36426f0199b0686c1dee2a9f21"
     },
     {
+      "file": "game/test/perf/sectionRows.test.ts",
+      "bytes": 4275,
+      "sha256": "b9b57a58b4934a53996bf59f651afb0163e94426da3a4b88a3b64c241a67458a"
+    },
+    {
+      "file": "game/test/perf/stableMaps.test.ts",
+      "bytes": 3188,
+      "sha256": "32011a6ab7a5e70950f794b42605b39b124ced0cbd21523d4bba4a60edf03b86"
+    },
+    {
       "file": "game/test/perf/startup.test.ts",
       "bytes": 7649,
       "sha256": "cad40b5bbc968dd2adaa18df457198f1c6cabae53ff46e802d5abf3997712fc0"
@@ -1618,6 +1697,11 @@
       "file": "game/test/perf/staticRanges.test.ts",
       "bytes": 7692,
       "sha256": "76e37701df43174d3064485178edd7ea0632b933bc27f044e55434e56a8f2e84"
+    },
+    {
+      "file": "game/test/perf/surfaceWords.test.ts",
+      "bytes": 5701,
+      "sha256": "e2a324042ad12c9d88fad6d89ae1bb642018963e8c630c8cd38f50c9849f5db9"
     },
     {
       "file": "game/test/perf/tierProfiles.test.ts",
@@ -1633,6 +1717,16 @@
       "file": "game/test/perf/uniformEnvelope.test.ts",
       "bytes": 3164,
       "sha256": "bb3ecb1254d6bf590c1cee419217faee7b655be7c57fece4666f09011061ea80"
+    },
+    {
+      "file": "game/test/perf/uniformPages.test.ts",
+      "bytes": 5658,
+      "sha256": "126b45c79894d68e8cbf346a06bb921326d9bf38bf62940208d04687e307e195"
+    },
+    {
+      "file": "game/test/perf/uploadPackets.test.ts",
+      "bytes": 5036,
+      "sha256": "5e98194ad73df010306fda516cefc21008a346f1561f5d7d9b720c669d26bc95"
     },
     {
       "file": "game/test/player/atlas.ts",
@@ -1693,6 +1787,11 @@
       "file": "game/test/player/pilot.test.ts",
       "bytes": 46003,
       "sha256": "dc736f38ca7b6276ad9c68c1281ce09a9ff7de5c96f25759dbf194dba6213bb6"
+    },
+    {
+      "file": "game/test/player/playGate.test.ts",
+      "bytes": 3683,
+      "sha256": "4d0f8624843f1f1978e248345dd1095319d3132101de7c91704565138c5f7667"
     },
     {
       "file": "game/test/player/routes.test.ts",
@@ -1803,6 +1902,11 @@
       "file": "game/test/world/weather.test.ts",
       "bytes": 13232,
       "sha256": "762c625805ffbb1feeec90b34fbc8c03d46ba7a218d8b48b721cbca350db4c49"
+    },
+    {
+      "file": "game/test/world/yoshino.test.ts",
+      "bytes": 17641,
+      "sha256": "212f334d9371b3d81b62c5f042cf1df8e17ac808c708ca0d1c8571de4b8b7dad"
     },
     {
       "file": "game/tsconfig.json",
@@ -2134,5 +2238,6 @@
       "bytes": 5931,
       "sha256": "bd27d257f4459eb70887ea5abc2532e5619d5b7422ed39c42e9fb5d1d6942d97"
     }
-  ]
+  ],
+  "digest": "60b30becaac727b630f1d0fff2736241131ffd6cc532104ac4ad7047759edd78"
 }

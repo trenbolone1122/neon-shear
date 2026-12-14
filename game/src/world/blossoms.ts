@@ -6,19 +6,23 @@
  * from a named substream, independent of bark and root tessellation.
  */
 import { Rng } from 'kiln-engine/core';
-import { Press,Skin,type Point } from './fabricator';
+import { Press,Skin,type Point,type PatchVertex } from './fabricator';
 import { limbs,type Knot,type Stem } from './gardens';
+import { move,shoot,tween,umbel,petalRim,type Emitter,type Tissue } from './yoshino';
 import { Print } from '../lighting/letterpress';
-import { bolt,black,coal,iron,steel,oxide,copper,zinc,wax,quarter,turn,pi,pair } from './hardware';
+import { bolt,black,coal,iron,steel,oxide,copper,zinc,wax,turn } from './hardware';
 
-const warmWood=0x6b3426,dryWood=0xb37244,innerWood=0xf0ae6c;
-const roots=[0x53363a,0x684239,0x623533];
+// 07/08: wet old periderm has a charcoal core, at most a few levels
+// of warm chroma. The yard lamp, not the wood, can be red. Only the
+// cut end and tender young growth expose a warmer layer.
+const warmWood=0x443e39,dryWood=0x806f5d,innerWood=0xdeae82;
+const roots=[0x3b3b37,0x41403b,0x3b3936];
 const ceramic=[0x454f55,0xc7b7a1,0x6e5146];
-const blooms=[[0xff789e,0xff95ae,0xffbbc4,0xffccce,0xffdee2],
-  [0xff86a5,0xffbbc5,0xffdbd2,0xffe4de,0xffefe8],
-  [0xbb3d6c,0xe9628c,0xf577a4,0xff90b1,0xffc0ca]];
-const flowerTint=[[0xffadc9,0xffc4cd,0xffe7ec,0xffdcec],[0xffeae5,0xfffaef,0xffe9e4,0xffe8db],
-  [0xff8cb9,0xffa4d4,0xffbbcf,0xffa2c1]];
+// Same open-petal range as the modelled flowers, with a few fresher
+// and a few darker groups. All three tiers read these same swatches.
+const blooms=[[0xf8d1e0,0xf5c6d9,0xf7ccdb,0xf7cade,0xfbd2e0],
+  [0xf7cdda,0xf5c7d8,0xf7cad6,0xfbd2e0,0xf8cedb],
+  [0xf5c6d8,0xf5c7db,0xf7c8d9,0xfbd1dd,0xfacbd9]];
 const p=(a:Knot):Point=>[a[0],a[1],a[2]];
 const norm=(x:number,y:number,z:number):Point=>{
   const h=Math.max(1e-8,Math.hypot(x,y,z));
@@ -46,10 +50,11 @@ function subdivide(path:Stem,steps:number) {
   return knots;
 }
 
-/** One continuous periderm. Longitudinal fluting, stretched lenticels,
- * narrow curls of peeling bark and lighter abrasion at the root flare
- * break up the low-angle highlights. A freshly cut branch receives a
- * different end grain from an old sealed pruning scar. */
+/** One continuous periderm. The surface coordinate follows the actual
+ * arclength between neighbouring knots. It does not vary with the
+ * number of longitudinal subdivisions or the length of the first span.
+ * Lenticels are tiny, interrupted, slightly raised islands, not deep
+ * contrasting rings. A fresh cut has its own end grain. */
 function bark(b:Press,stem:Stem,seed:number,paint:number,kind=0,cut=false) {
   const leader=kind===0,large=kind<=1;
   const n=b.lod===2?(leader?9:5):b.lod?(leader?16:large?9:6):(leader?46:large?19:8);
@@ -68,16 +73,40 @@ function bark(b:Press,stem:Stem,seed:number,paint:number,kind=0,cut=false) {
   function contour(i:number,j:number,lift=0):Point {
     const [x,y,z,r]=path[j],distance=len[j],theta=turn*(i/n)+distance*.26;
     const growth=distance*1.17+.41*Math.sin(distance*1.731+seed);
-    const fold=Math.sin(theta*5+growth+seed)*.059+Math.sin(theta*3-growth*.68)*.037;
-    const under=Math.sin(theta*11-3*growth)*.027+Math.sin(theta*19+growth*5)*.014;
+    const fold=Math.sin(theta*5+growth+seed)*.047+Math.sin(theta*3-growth*.68)*.027;
+    const under=Math.sin(theta*11-3*growth)*.016+Math.sin(theta*19+growth*5)*.008;
     const radius=r*(1+fold+under)+lift;
     const u=Math.cos(theta)*radius,v=Math.sin(theta)*radius;
     return [x+u*f[j][0]+v*g[j][0],y+u*f[j][1]+v*g[j][1],z+u*f[j][2]+v*g[j][2]];
   }
-  b.coat(paint,Skin.Bark,.006,seed*.11);
-  b.cloth(n,last,contour,turn*path[0][3],len[last]);
+  const skin:PatchVertex[]=[],cells:number[]=[];
+  // A cylinder with its seam duplicated in UV only. Central differences
+  // around the seam see BOTH neighbours. Use a transported frame for
+  // the angular scale and the true path distance for the axial scale.
+  // The two fine grain fields use this same arc in surfaces.ts.
+  // Do not project a world-space streak down the side of a fork.
+  const radius=leader?.286:large?.124:.065;
+  for(let j=0;j<=last;j++) {
+    const span=path[j][3];
+    for(let i=0;i<=n;i++) {
+      const u=heading(contour(i-1,j),contour(i+1,j));
+      const v=heading(contour(i,Math.max(0,j-1)),contour(i,Math.min(last,j+1)));
+      const h=spin(u,v);
+      const sx=turn*radius*i/n;
+      const sy=len[j];
+      const flute=.5+.5*Math.sin(i*turn*7/n+sy*1.468+seed);
+      const fade=Math.min(1,span/.041);
+      const cavity=.921-.049*Math.pow(flute,3)*fade;
+      skin.push({p:contour(i,j),n:h,u:sx,v:sy,paint,ao:Math.round(24*cavity)/24});
+      if(i&&j) {
+        const c=skin.length-1,a=c-n-2;
+        cells.push(a,a+1,c,a,c,c-1);
+      }
+    }
+  }
+  b.coat(paint,Skin.Bark,0,seed*.11).indexedPatch(skin,cells);
   const cap=p(path[last]);
-  b.coat(cut?innerWood:oxide,Skin.Bark,.013);
+  b.coat(cut?innerWood:kind===3?warmWood:oxide,Skin.Bark,.013);
   for(let i=0;i<n;i++)b.tri(cap,contour(i,last),contour(i+1,last));
   if(b.lod||!large)return;
   const rng=new Rng(seed+413);
@@ -94,193 +123,362 @@ function bark(b:Press,stem:Stem,seed:number,paint:number,kind=0,cut=false) {
     return [A[0]*s+B[0]*t+C[0]*w,A[1]*s+B[1]*t+C[1]*w,A[2]*s+B[2]*t+C[2]*w];
   };
   for(let j=1;j<last-1;j++) {
-    const major=path[j][3]>.139;
-    if(!major&&!rng.chance(.141))continue;
-    for(let k=0;k<(leader?10:3);k++) {
-      const i=rng.range(0,n),s=leader?rng.range(.439,2.786):rng.range(.465,1.454);
-      const w=rng.range(.048,.174),y=j+rng.range(.119,.803);
-      const length=Math.max(2,Math.ceil(s*1.573)),shear=rng.range(-.09,.123);
-      const curl=rng.range(.0027,.0091);
-      const gold=rng.pick([0x936651,0xac7c5b,0x845341,0x80605b,dryWood]);
-      const shade=rng.pick([0x361b21,0x1b0d11,0x3b2228]);
+    const r=path[j][3],axial=Math.max(.01,len[j+1]-len[j]),pitch=n/(turn*r);
+    if(r<.051||r<.125&&!rng.chance(.258))continue;
+    const rows=leader?rng.int(4,10):rng.int(1,3);
+    for(let k=0;k<rows;k++) {
+      const i=rng.range(0,n),s=pitch*Math.min(r*.309,.0061+.0269*rng.next()**1.43);
+      const w=rng.range(.0027,.0053)/axial,y=j+rng.range(.073,.911);
+      const length=Math.max(2,Math.ceil(s*1.56)),shear=rng.range(-.0015,.0016)/axial;
+      const curl=rng.range(.00026,.00087),warp=rng.range(-.00092,.00099)/axial;
+      const cork=rng.pick([0x504d43,0x5b554b,0x554f4b,0x56524b,0x5b554a]);
+      const shadow=rng.pick([0x34332e,0x343230,0x363533]);
       const strip=(t:number):[Point,Point,Point]=>{
-        const arc=.139+.861*4*t*(1-t);
-        const a=i+t*s,v=y+shear*t+arc*.024;
-        return [mark(a,v-w*arc*.449,.0021),mark(a,v,curl*arc+.0017),mark(a,v+w*arc*.701,.0023)];
+        const arc=.41+.59*4*t*(1-t);
+        const a=i+t*s,v=y+shear*t+arc*warp;
+        return [mark(a,v-w*arc*.56,.00096),mark(a,v,curl*arc+.00103),mark(a,v+w*arc*.44,.00112)];
       };
       let left=strip(0);
       for(let h=1;h<=length;h++) {
         const right=strip(h/length);
-        b.coat(gold,Skin.Bark,.011).quad(left[0],right[0],right[1],left[1]);
-        b.coat(shade,Skin.Bark,.001).quad(left[1],right[1],right[2],left[2]);
+        if(length<4||h===1||h===length||!rng.chance(.302)) {
+          b.coat(cork,Skin.Bark).quad(left[0],right[0],right[1],left[1]);
+          b.coat(shadow,Skin.Bark).quad(left[1],right[1],right[2],left[2]);
+        }
         left=right;
       }
     }
   }
-  if(!leader)return;
-  for(let i=0;i<n;i+=2) {
-    const end=rng.int(8,28),thick=rng.range(.271,.949);
-    const edge=rng.pick([0x68463b,0x6e4035,0x8c6453,0x81574c]);
-    const strip=(v:number):[Point,Point,Point]=>{
-      const x=i+.419*Math.sin(v*.61+i*2.43);
-      const q=thick*(1-v/(end+.91));
-      return [mark(x,v,.0027),mark(x+q*.593,v,.006+.016*q),mark(x+q,v,.0021)];
-    };
-    let prev=strip(0);
-    for(let j=1;j<=end;j++) {
-      const cur=strip(j);
-      b.coat(edge,Skin.Bark,.004).quad(prev[0],prev[1],cur[1],cur[0]);
-      b.coat(0x23171b,Skin.Bark,.003).quad(prev[1],prev[2],cur[2],cur[1]);
-      prev=cur;
-    }
+}
+
+/**
+ * The terminal mesh press and the atlas sensor consume the SAME small
+ * surfaces. Every triangle is part of the existing indexed draw. Bark
+ * never owns a cut-out; the only mask owner is Skin.Floret.
+ */
+function modelling(b:Press,exposure=1):Emitter {
+  return (tissue:Tissue,v,idx,both)=>{
+    const wood=tissue==='twig'||tissue==='stalk';
+    const petal=tissue==='corolla',bud=tissue==='bud',anther=tissue==='pollen';
+    const shade=wood?.91:exposure;
+    const air=wood?.005:petal?.134:bud?.073:anther?.148:.061;
+    b.coat(0xffffff,wood?Skin.Bark:Skin.Petal,air,petal?1:bud?2:3,shade)
+      .indexedPatch(v,idx,both);
+  };
+}
+const heading=(a:Point,b:Point)=>norm(b[0]-a[0],b[1]-a[1],b[2]-a[2]);
+const sat=(a:number)=>Math.min(1,Math.max(0,a));
+const sides=[[-1,-1],[1,-1],[1,1],[-1,1]];
+const corners=[0,1,2,0,2,3];
+
+/** A spray is a fixed impression along a load-bearing twig, with the
+ * full projected penumbra of the other shoots baked onto the vertices.
+ * A pendant is the last, more open, pair of umbels on a new spur.
+ * All dimensions and phase values are generated BEFORE any tier test. */
+type Spray={
+  at:Point;axis:Point;phase:number;seed:number;sun:number;size:number;
+  pendant:boolean;outer:boolean;
+};
+const cellSize=.459;
+const cell=(x:number,y:number,z:number)=>x+64*y+4096*z;
+const grid=(v:number)=>Math.floor(v/cellSize);
+
+/** Find shade cast across a shoot by neighbouring clusters. The crown
+ * is not spherical: compare actual lateral and overhead distances to
+ * the other spurs, not distance to a fictitious centre. A small upper
+ * cone intercepts the skylight, a shell under the twig attenuates the
+ * uplight. Use the complete population for ALL detail tiers so the
+ * colour of a surviving cluster cannot flicker during a handoff. */
+class Crown {
+  readonly spurs:Spray[]=[];
+  readonly grid=new Map<number,Spray[]>();
+  add(q:Spray) {
+    this.spurs.push(q);
+    const id=cell(grid(q.at[0]),grid(q.at[1]),grid(q.at[2]));
+    let bin=this.grid.get(id);
+    if(!bin)this.grid.set(id,bin=[]);
+    bin.push(q);
   }
-}
-
-/** A modelled, folded five-petal corolla. The bough-level sprays carry
- * the hundreds of smaller flowers behind these ones; these projecting
- * edges sit in front of them, with their own depth and hard shadows. */
-function rosette(b:Press,at:Point,scale:number,k:number,rng:Rng,hero=false) {
-  const pink=blooms[k],edge=rng.pick(pink);
-  b.local(at[0],at[1],at[2],rng.range(-pi,pi),()=>{
-    for(let j=0;j<5;j++) {
-      const w=scale*rng.range(.439,.587),l=scale*rng.range(.832,1.097);
-      b.local(0,0,0,0,()=>{
-        const base:Point=[0,.019*l,0],left:Point=[-.914*w,.463*l,.158*l];
-        const chest:Point=[0,.667*l,.069*l],right:Point=[w,.591*l,.179*l];
-        const lobe:Point=[-.521*w,l,.331*l],neck:Point=[w*.071,l*.864,.207*l];
-        const upper:Point=[w*.747,l*.957,.311*l];
-        for(const dir of pair) {
-          const face=(a:Point,c:Point,d:Point)=>dir<0?b.tri(a,d,c):b.tri(a,c,d);
-          b.coat(pink[1],Skin.Petal,.133);
-          face(base,right,chest);face(base,chest,left);
-          b.coat(edge,Skin.Petal,.169);
-          face(left,chest,lobe);face(chest,neck,lobe);
-          face(chest,upper,neck);face(chest,right,upper);
-        }
-      },rng.range(-.17,.19),j*turn/5);
-    }
-    b.coat(0x881d3b,Skin.Petal,.127);
-    b.local(0,0,.001,0,()=>b.drum(0,0,0,.179*scale,.099*scale,8),quarter);
-    if(hero)for(let j=0;j<6;j++) {
-      const angle=turn*j/6,arm=scale*rng.range(.237,.332);
-      const tip:Point=[arm*Math.sin(angle),arm*Math.cos(angle),scale*.356];
-      b.coat(0xffd9b4,Skin.Petal,.224).tri([-.019*scale,0,0],[.019*scale,0,0],tip);
-      b.coat(0xffcf67,Skin.Petal,.374).panel(...tip,scale*.069,scale*.071);
-    }
-  },rng.range(-.29,1.22),rng.range(-pi,pi));
-}
-
-/** The new wood carries bronze leaves and unopened buds. A darker,
- * folded underside breaks up the even value of a blossom ball, including
- * from below the bough and in the mirror. A second stream keeps either
- * of these sprigs from perturbing the crown's main LOD correspondence. */
-function newWood(b:Press,pin:Point,yaw:number,k:number,rng:Rng) {
-  const n=rng.chance(.31)?3:2;
-  b.local(...pin,yaw,()=>{
-    for(let j=0;j<n;j++) {
-      const h=rng.range(.09,.165),w=h*rng.range(.184,.253),rise=rng.range(.021,.08);
-      b.local(0,0,0,turn*j/n+rng.range(-.27,.239),()=>{
-        const a:Point=[0,0,0],v:Point=[0,rise*.527+.017,h*.55],c:Point=[0,rise,h];
-        for(const s of pair) {
-          const edge:Point=[s*w,rise*.392,h*.401],end:Point=[s*w*.617,rise*.754,h*.741];
-          for(const f of pair) {
-            const face=(x:Point,y:Point,z:Point)=>s*f>0?b.tri(x,y,z):b.tri(x,z,y);
-            b.coat(f>0?(s<0?0x744f28:0x858344):0x502732,Skin.Petal,.021);
-            face(a,v,edge);face(edge,v,end);face(end,v,c);
-          }
-        }
-      });
-    }
-    const y=rng.range(.046,.103),tone=k===1?0xffbaa6:0xcc3157;
-    b.coat(warmWood,Skin.Bark).link([0,0,0],[.021,y,.016],.0067,.0067,0);
-    b.coat(0x742640,Skin.Petal,.06).drum(.021,y,.016,.013,.02,6,.003);
-    b.coat(tone,Skin.Petal,.123).drum(.021,y+.015,.016,.012,.016,7,.005);
-  },rng.range(-.28,.37),rng.range(-.23,.23));
-}
-
-/** The hierarchy is structural branch → lateral spray → terminal
- * petioles. Each node is keyed before tessellation, so LOD1 and LOD2
- * retain the full outline, opening and direction of EVERY umbel. */
-function cloud(b:Press,path:Stem,k:number,seed:number,low:boolean) {
-  const end=path.length-1,n=low?10:16;
-  const size=low?.67:1;
-  for(let j=0;j<n;j++) {
-    const rng=new Rng(seed+101*j);
-    const t=(end-1)*(1-.728*(j/(n-1))**1.27)+1;
-    const start=mix(path[Math.min(end-1,Math.floor(t))],path[Math.min(end,Math.floor(t)+1)],t%1);
-    if(!j)Object.assign(start,path[end]);
-    const root=p(start);
-    const phi=j*2.399963+rng.range(-.279,.279);
-    const dx=Math.sin(phi),dz=Math.cos(phi),arm=size*rng.range(.418,1.011);
-    const rise=low?rng.range(-.192,.411):rng.range(-.086,.914);
-    const droop=j%5===0||low&&j%2===1;
-    const tip:Point=[root[0]+dx*arm,root[1]+rise-(droop?.311:0),root[2]+dz*arm];
-    const node:Point=[root[0]+dx*arm*.553+dz*.123,root[1]+rise*.761+.04,root[2]+dz*arm*.553-dx*.123];
-    const bend:Point=[lerp(node[0],tip[0],.62),lerp(node[1],tip[1],.62)+.093,lerp(node[2],tip[2],.62)];
-    if(!b.lod) {
-      bark(b,[[...root,.021*size],[...node,.013*size],[...bend,.009*size],[...tip,.004]],seed+j,roots[k],2);
-    } else if(b.lod===1) {
-      b.coat(roots[k],Skin.Bark).link(root,node,.026,.026,0);
-      b.link(node,tip,.014,.014,0);
-    }
-    const count=low?7:9;
-    for(let i=0;i<count;i++) {
-      const f=i/(count-1),angle=phi+2.4*i;
-      const spread=size*rng.range(.146,.394);
-      const pin:Point=[lerp(node[0],tip[0],1-f),lerp(node[1],tip[1],1-f),
-        lerp(node[2],tip[2],1-f)];
-      const twig:Point=[pin[0]+Math.sin(angle)*spread,pin[1]+rng.range(-.177,.377)*size,
-        pin[2]+Math.cos(angle)*spread];
-      if(!b.lod)b.coat(warmWood,Skin.Bark).link(pin,twig,.008,.008,0);
-      const yaw=angle+rng.range(-.37,.37),pitch=rng.range(-.741,1.426),roll=rng.range(-pi,pi);
-      // The outer tips spread freely. Where one branch comes through
-      // another, leave dark wedges for the forks instead of filling them
-      // with uniformly-sized bouquets. A sparse shoot retains buds.
-      const run=1-j/(n-1);
-      const density=low?.854:.53+.33*run+.109*(1-f);
-      const width=rng.range(.413,.88)*size*density,h=width*rng.range(.724,1.064);
-      const index=rng.int(0,3),tier=rng.int(0,3);
-      const camber=width*rng.range(-.153,.21),curl=width*rng.range(-.154,.147);
-      const outTint=flowerTint[k][tier];
-      // Normalized amount of open sky above this individual spray.
-      // Record it on both sides, independent of the current shadow LOD.
-      // Top sprays receive pale light; the interior is wine and amber.
-      const sky=Math.min(1,Math.max(0,(twig[1]-2.341)/3.58));
-      const rim=Math.max(0,Math.min(1,(Math.hypot(twig[0],twig[2])-.819)/2.473));
-      const exposure=Math.min(1,.054+sky*.671+rim*.312+(1-f)*.174+Math.max(0,twig[1]-pin[1])*.389);
-      const separation=(j%4===1?.813:1)*(.338+.682*exposure);
-      const scatter=rng.range(.161,.348)*(.104+.933*exposure*exposure)*(droop?.696:1);
-      // Each spray has two distinct faces with the SAME photographic
-      // coverage. The far tier can share the inner pair of petals; do
-      // not collapse the edge of the canopy or replace it with a disc.
-      if(b.lod===2&&(i===3||i===5||i===7))continue;
-      const scale=b.lod===2?1.063:1;
-      b.local(...twig,yaw,()=>{
-        b.coat(outTint,Skin.Floret,scatter,index,separation)
-          .spray(width*scale,h*scale,camber,curl);
-      },pitch,roll);
-      if(!b.lod&&(i===3||(low&&i===1)))newWood(b,twig,yaw,k,new Rng(seed+j*5051+i*233));
-      if(!b.lod&&(i===0||low&&i%3===1)) {
-        const close=new Rng(seed+4217*j+719*i);
-        const head:Point=[twig[0]+.031*dx,twig[1]-.043,twig[2]+.033*dz];
-        rosette(b,head,close.range(.029,.046),k,close,low);
+  private openness(q:Spray) {
+    const [x,y,z]=q.at;
+    const X=grid(x),Y=grid(y),Z=grid(z);
+    let sky=0,around=0;
+    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++) {
+      const neighbors=this.grid.get(cell(X+i,Y+j,Z+k));
+      if(!neighbors)continue;
+      for(const other of neighbors) {
+        if(q===other)continue;
+        const dx=other.at[0]-x,dy=other.at[1]-y,dz=other.at[2]-z;
+        const d2=dx*dx+dy*dy+dz*dz;
+        if(d2>=cellSize*cellSize)continue;
+        // Only the solid angle of foliage matters, not the number of
+        // reserved cells. A pendant contains about a quarter as much.
+        const r=other.size*(other.pendant?.0687:.136);
+        const cover=(1-d2/(cellSize*cellSize))*r*r/(d2+r*r);
+        around+=cover;
+        if(dy>0)sky+=cover*(.363+.637*dy/Math.sqrt(d2));
       }
     }
+    return .182+.818/(1+.209*around+.476*sky);
+  }
+  finish(b:Press,k:number) {
+    for(const q of this.spurs) {
+      if(b.lod===2&&!q.outer)continue;
+      const ambient=this.openness(q);
+      const exposure=sat(q.sun)*ambient;
+      impression(b,k,q.at,q.axis,q.phase,new Rng(q.seed),exposure,
+        q.size*(b.lod===2?1.052:1),q.pendant);
+    }
   }
 }
 
-/** Wet petals lying on the lip and in the gravel. Windswept trails on
- * the paving are separate from the VFX layer's sliding and falling
- * particles. All vertices are centimetres above the actual walk, never
- * an unshaded square printed across the raised ring of the cistern. */
-function letter(b:Press,x:number,y:number,z:number,r:number,col:number,rng:Rng) {
-  const l=r*rng.range(1.09,1.6);
-  b.local(x,y,z,rng.next()*turn,()=>{
-    const neck:Point=[0,.0002,-l*.48],left:Point=[-r*.468,.0021,.12*l],right:Point=[.459*r,.003,.19*l];
-    const a:Point=[-.29*r,.002*l,.497*l],c:Point=[.293*r,.0032,.457*l],d:Point=[0,.001,.369*l];
-    b.coat(col,Skin.Petal,.073);b.tri(neck,left,right);
-    b.tri(left,a,d);b.tri(d,c,right);b.tri(left,d,right);
-  });
+/** A transported local frame, never a billboard. Foliage rolls around
+ * the projection of the twig, not a global XY line. Back faces share
+ * both the winding-reversed outline and the optical thickness. The four
+ * small windows of page 3 are real different pairs of young umbels.
+ * Mirroring, shallow saddle curvature and independent illumination
+ * break recurrence without changing a single projected petal outline. */
+function impression(b:Press,k:number,at:Point,axis:Point,spinAngle:number,rng:Rng,
+  exposure:number,size=1,pendant=false) {
+  const low=at[1]<2.62;
+  const horizontal=Math.sin(spinAngle),drop=Math.cos(spinAngle);
+  const nx=horizontal*(low?.813:1.203)+axis[0]*.284;
+  const ny=drop*(low?.773:.912)-(low?.153:.327)+.216*axis[1];
+  const nz=(low?.928:.781)+.332*axis[2]+.031*at[2]+rng.range(-.199,.239);
+  const front=norm(nx,ny,nz);
+  const f=spin([0,1,0],front),g=spin(front,f);
+  const a=axis[0]*f[0]+axis[1]*f[1]+axis[2]*f[2];
+  const d=axis[0]*g[0]+axis[1]*g[1]+axis[2]*g[2];
+  const rollAngle=Math.atan2(d,a)+rng.range(-.713,.749)+.29*drop;
+  const tangent=move(move([0,0,0],f,Math.cos(rollAngle)),g,Math.sin(rollAngle));
+  const up=spin(front,tangent);
+  const diameter=(pendant?.149:.298)*size;
+  const width=diameter*rng.range(.927,1.083);
+  const height=diameter*rng.range(.914,1.076);
+  const roll=rng.range(-.059,.071)*width;
+  const v:PatchVertex[]=[];
+  const paint=rng.pick(blooms[k]);
+  const id=pendant?3:rng.int(0,2);
+  const value=Math.round(24*sat(exposure))/24;
+  const flipX=rng.sign(),flipY=rng.sign();
+  const tu=pendant?(rng.chance(.5)?.25:.75):.5;
+  const tv=pendant?(rng.chance(.5)?.25:.75):.5;
+  const pitch=pendant?.25:.5;
+  // Minor differences in height of the two sides of the twig cast a
+  // soft shadow across the flower mass, not a single uniform colour.
+  const slope=rng.range(-.211,.231),lean=rng.range(-.192,.183);
+  for(const [x,y] of sides) {
+    const pos=move(move(move(at,tangent,.5*x*width),up,.5*y*height),front,roll*x*y);
+    const n=norm(...move(move(front,tangent,.247*x-.046*y),up,.238*y-.059*x));
+    const ao=Math.round(8*(.956+slope*x+lean*y))/8;
+    v.push({p:pos,n,u:tu+flipX*x*pitch,v:tv+flipY*y*pitch,ao,paint});
+  }
+  b.coat(paint,Skin.Floret,.014+.054*value,id,.138+.86*value)
+    .indexedPatch(v,corners,true);
+}
+
+/** Each lateral lifts off the parent, its younger growth narrowing and
+ * turning down. End growth hangs below the last flower-bearing shoulder.
+ * In every tier placements use the same parametric distance, not the
+ * sampling density of the particular tube manufactured for this view. */
+function lateral(b:Press,k:number,wood:Emitter,crown:Crown,from:Point,azimuth:number,
+  rng:Rng,low:boolean,weight:number,seed:number,pendulous:boolean) {
+  const outward=norm(Math.sin(azimuth),0,Math.cos(azimuth));
+  const across:Point=[outward[2],0,-outward[0]];
+  const reach=low?rng.range(.457,.811):rng.range(.701,1.199)*(pendulous?1.106:1);
+  const rise=low?rng.range(.189,.447):rng.range(.433,1.188)*(pendulous?.64:1);
+  const amount=low?rng.range(.292,.601):
+    pendulous?rise+rng.range(.189,.593):rise*rng.range(.331,1.117);
+  const sway=rng.range(-.226,.214);
+  const curve=(t:number):Point=>{
+    const z=move(move(from,outward,reach*t*(1.23-.23*t)),across,sway*Math.sin(t*2.414));
+    z[1]+=rise*t*(1.89-.89*t)-amount*t*t*t;
+    if(low) {
+      // Open sightline past the flower-bearing extension at the end of
+      // the cut bough. The rear-facing twigs form the sleeve behind it.
+      if(z[2]>2.329)z[2]=2.329+.109*(z[2]-2.329);
+      if(z[1]<1.455)z[1]=1.455+.224*(z[1]-1.455);
+    }
+    return z;
+  };
+  if(b.lod!==2) {
+    const nodes=b.lod?[0,.357,.709,1]:[0,.273,.518,.774,1];
+    let last=from;
+    const r0=low?.00561:.00943;
+    const radius=(t:number)=>r0*(1-.782*t);
+    for(let i=1;i<nodes.length;i++) {
+      const next=curve(nodes[i]);
+      shoot(wood,last,next,radius(nodes[i-1]),radius(nodes[i]),'twig',
+        b.lod?3:5,i===1?roots[k]:warmWood);
+      last=next;
+    }
+  }
+  const rotation=rng.range(-1.571,1.684);
+  const top=sat((from[1]-2.341)/3.47);
+  const exposure=low?.341+.456*weight:.329+.382*weight+.254*top;
+  function place(at:Point,x:Point,i:number,light:number,angle:number,young:boolean,outer:boolean) {
+    const variant=new Rng(seed+1327*i);
+    const shade=light+variant.range(-.211,.243);
+    const u=variant.range(-.223,.184);
+    const axis=norm(x[0]+u,x[1]+.681*u,x[2]*(low?.561:.791));
+    const phase=angle+variant.range(-.764,.771);
+    const size=variant.range(.881,1.146)*(low?.978:1.169);
+    crown.add({at,axis,phase,sun:shade,size,seed:variant.seed+81373,pendant:young,outer});
+  }
+  // A line of flowers along the full length, not a terminal pom-pom.
+  // The final spur often holds only two little groups on exposed wood.
+  const stops=[.978,.861,.714,.523,.335,.139];
+  for(let i=0;i<stops.length;i++) {
+    const t=stops[i]+rng.range(-.041,.019);
+    const p=curve(t),tangent=heading(curve(t-.044),curve(t+.031));
+    const angle=rotation+i*2.399963;
+    const pin=move(p,across,.014*Math.sin(angle));
+    pin[1]+=.014*Math.cos(angle);
+    const young=i===0&&(pendulous||rng.chance(.484))||i===5&&rng.chance(.341);
+    place(pin,tangent,i,exposure+.216*t,angle,young,i!==1&&i!==4);
+  }
+  // A new growing point bends under its own load. The smaller daughter
+  // buds sit at the tip, with a separate spray midway down the fork.
+  for(let j=0;j<3;j++) {
+    const sign=j===1?-1:1;
+    const t=.764-.262*j+rng.range(-.06,.059);
+    const start=curve(t);
+    const side=rng.range(.147,.331)*(low?.819:1);
+    const length=rng.range(.132,.317)*(low?.818:1);
+    const end=move(move(start,across,side*sign),outward,length);
+    end[1]+=rng.range(-.276,.297)*(low?.716:1)-(pendulous?.114:0);
+    if(low) {end[2]=Math.min(end[2],2.358);end[1]=Math.max(end[1],1.421);}
+    const elbow=tween(start,end,.576);
+    elbow[1]+=.062+rng.next()*.063;
+    if(!b.lod) {
+      shoot(wood,start,elbow,.00447,.00296,'twig',3,warmWood);
+      shoot(wood,elbow,end,.00296,.00163,'twig',3,warmWood);
+    }
+    const offset=rotation+2.4*j+.731;
+    const early=j===0?rng.chance(.63):rng.chance(.168);
+    place(end,heading(elbow,end),6+j*2,exposure+.171,offset,early,true);
+    if(!low)place(elbow,heading(start,elbow),7+j*2,exposure+.047,offset+1.423,false,j===1);
+  }
+}
+
+/** Clothes the actual branch between successive laterals. One rank of
+ * flowering spurs follows the upper side of the wood and alternates to
+ * either side, with dark intervals at old, non-fruiting branch junctions.
+ * Attach to the interpolated bark radius rather than to a centreline. */
+function sleeve(b:Press,k:number,wood:Emitter,crown:Crown,path:Stem,seed:number,low:boolean) {
+  const end=path.length-1,n=low?10:13;
+  const start=low?.217:.146;
+  const rng=new Rng(seed).fork('old wood and tight spurs');
+  for(let j=0;j<n;j++) {
+    const t=start+(1-start)*(j+rng.range(.087,.937))/n;
+    const u=t*end,i=Math.min(end-1,Math.floor(u));
+    const here=mix(path[i],path[i+1],u-i);
+    const axis=heading(p(path[i]),p(path[i+1]));
+    const side=spin(axis,Math.abs(axis[1])<.958?[0,1,0]:[1,0,0]);
+    const up=spin(side,axis);
+    const roll=(j%2?-1:1)*rng.range(.42,1.815);
+    const away=norm(...move(move([0,0,0],side,Math.sin(roll)),up,Math.cos(roll)));
+    const heel=move(p(here),away,here[3]*.817);
+    const at=move(heel,away,rng.range(.041,.089));
+    if(!b.lod)shoot(wood,heel,at,.00361,.00183,'twig',4,roots[k]);
+    const pendant=j%4===2||t<.351;
+    const sun=rng.range(.482,.879)+.147*t;
+    const size=rng.range(.939,1.112);
+    crown.add({at,axis,phase:roll,sun,size,seed:seed+339979+j*3583,pendant,outer:j%3!==1});
+  }
+}
+
+function cloud(b:Press,path:Stem,k:number,seed:number,low:boolean,crown:Crown) {
+  const end=path.length-1,n=low?12:18;
+  const wood=modelling(b);
+  const leader=path[end];
+  const bearing=Math.atan2(leader[0],leader[2]);
+  sleeve(b,k,wood,crown,path,seed,low);
+  for(let j=0;j<n;j++) {
+    const rng=new Rng(seed+1291*j);
+    const weight=1-j/(n-1);
+    const t=end*(1-(low?.731:.843)*(1-weight)**1.077);
+    const a=Math.min(end-1,Math.floor(t));
+    const from=p(mix(path[a],path[a+1],t-a));
+    const fan=((j%5)-2)*.818+rng.range(-.324,.351);
+    const angle=bearing+fan+.391*Math.sin(j*.746+k*2.96);
+    const pendulous=!low&&weight>.291&&(j%4===0||j===2);
+    lateral(b,k,wood,crown,from,angle,rng,low,weight,seed+101177*j,pendulous);
+  }
+  if(!low&&!b.lod&&leader[1]<4.121&&leader[2]>1.781) {
+    // Free-hanging extremities have real pedicels. At a distance the
+    // underlying impressions remain, so there is no isolated pop-in.
+    const pin=p(leader);
+    const face=norm(.48*Math.sin(bearing),-.436,.447+.323*Math.cos(bearing));
+    const toe=move(pin,face,.101);
+    shoot(wood,pin,toe,.0039,.00207);
+    umbel(wood,toe,face,5,new Rng(seed+89137),['open','open','bud','open','cup']);
+  }
+}
+
+/** A reach-height shoot on the end of the breakable branch. Three
+ * adjoining spurs hang at slightly different depths, opening away from
+ * the wood. The lower bud is only a few millimetres across. No sprite
+ * ever substitutes for these flowers in the near tier. */
+function terminal(b:Press,stem:Stem,k:number) {
+  const start=p(stem.at(-1)!);
+  const sign=k===1?-1:1;
+  const crook=move(start,[.036*sign,-.052,.151]);
+  const tip=move(start,[-.024*sign,-.129,.264]);
+  const second=move(tip,[.034*sign,.035,-.016]);
+  const third=move(tip,[-.037*sign,-.036,-.009]);
+  const shoulder=move(start,[.049*sign,.001,.103]);
+  const left=move(start,[-.066*sign,-.063,.144]);
+  if(b.lod) {
+    const x=heading(crook,tip);
+    impression(b,k,tween(crook,tip,.81),x,.923,new Rng(8181+k),.781,1.074,true);
+    return;
+  }
+  const wood=modelling(b);
+  // Sweep the thin daughter spurs continuously through the joints.
+  // Bent tips in the near field must not look like cut drinking straws.
+  bark(b,[[...start,.00687],[...crook,.00481],[...tip,.00197]],713,roots[k],3);
+  const spur=(root:Point,to:Point,r:number,seed:number,sense:number)=>{
+    const bend=move(tween(root,to,.483),[.0041*sense,.0049,.0031*sense]);
+    bark(b,[[...root,r],[...bend,r*.659],[...to,r*.432]],seed,warmWood,3);
+  };
+  spur(tween(crook,tip,.45),second,.00257,1297,1);
+  spur(tween(crook,tip,.76),third,.00206,7073,-1);
+  spur(tween(start,crook,.45),shoulder,.00317,2221,1);
+  spur(tween(start,crook,.86),left,.00289,1913,-1);
+  umbel(wood,tip,norm(-.089,-.195,1),5,new Rng(3691+94*k),['open','open','bud','open','open']);
+  umbel(wood,second,norm(.423,.254,1),5,new Rng(3919+17*k),['open','cup','bud','cup','bud']);
+  umbel(wood,third,norm(-.277,-.481,1),5,new Rng(4127+31*k),['open','bud','bud','open','cup']);
+  umbel(wood,shoulder,norm(.213,.184,1),6,new Rng(9023+29*k),['open','cup','open','open','bud','open']);
+  umbel(wood,left,norm(-.641,-.266,1),5,new Rng(4003+97*k),['open','open','cup','open','open']);
+}
+
+// The fallen petal lies on a single, nearly flat surface. Its exposed
+// silhouette follows these exact Bezier samples of the full petal.
+// Keep high-curvature shoulders and all five samples around the notch;
+// spend the triangles saved on the live flower's calyx and stem.
+const dryRim=[0,2,4,6,7,9,11,13,15,16,17,19,20,21,22,23,25,26,27,29,31,33,35,37,39,41]
+  .map(i=>petalRim[i]);
+
+/** A settled single petal uses the identical contour and sinus as its
+ * attached counterpart. The lamina bows away from the wet surface by
+ * less than a millimetre. Its actual underside rests on the receiving
+ * surface, not on a horizontal translucent puddle above the pavement. */
+export function fallenPetal(b:Press,x:number,y:number,z:number,length:number,col:number,rng:Rng) {
+  const l=length*rng.range(.919,1.037),w=l*rng.range(.771,.979);
+  const a=rng.next()*turn,c=Math.cos(a),s=Math.sin(a);
+  const lift=rng.range(.00028,.00146);
+  const vertices:PatchVertex[]=[],faces:number[]=[];
+  const point=(u:number,v:number)=>{
+    const U=u*w,V=(v-.5)*l;
+    const h=lift*(.113+2.447*u*u+.473*v*v);
+    vertices.push({p:[x+U*c+V*s,y+h,z+U*s-V*c],n:norm(-u*.27,1,v*.139),
+      u:u+.5,v,paint:v<.174?0xe692ab:col,ao:v<.174?.798:1});
+  };
+  point(0,.521);
+  for(const [u,v] of dryRim)point(u,v);
+  for(let i=0;i<dryRim.length;i++)faces.push(0,i+1,(i+1)%dryRim.length+1);
+  b.coat(col,Skin.Petal,.087,0).indexedPatch(vertices,faces);
 }
 function planter(b:Press,k:number) {
   const n=b.lod===2?34:80;
@@ -329,11 +527,11 @@ function planter(b:Press,k:number) {
     const x=d*Math.sin(a),z=d*Math.cos(a),r=rng.range(.021,.067);
     b.coat(rng.pick([0x312523,0x464031,0x59443b,0x413633]),Skin.Bark);
     b.lathe(x,.528,z,[[r*.88,0],[r,r*.127],[r*.681,r*.507],[0,r*.623]],7);
-    if(j%4===0)letter(b,x,.544+r*.513,z,.034,rng.pick(blooms[k]),rng);
+    if(j%4===0)fallenPetal(b,x,.544+r*.513,z,.018,rng.pick(blooms[k]),rng);
   }
   for(let j=0;j<86;j++) {
     const a=rng.next()*turn,d=rng.range(1.086,1.225);
-    letter(b,d*Math.sin(a),.601+rng.range(.0001,.0013),d*Math.cos(a),rng.range(.018,.039),rng.pick(blooms[k]),rng);
+    fallenPetal(b,d*Math.sin(a),.601+rng.range(.0001,.0013),d*Math.cos(a),rng.range(.014,.021),rng.pick(blooms[k]),rng);
   }
   // Keep the swept petals inside the street and clear of the gutter
   // drop. Cut into six individual windrows instead of a radial halo.
@@ -342,7 +540,7 @@ function planter(b:Press,k:number) {
     for(let i=0;i<42;i++) {
       const x=d*Math.sin(a)+rng.gaussian(.02,.237),z=d*Math.cos(a)+rng.gaussian(.077,.431);
       if(x*x+z*z<1.676||z< -1.271)continue;
-      letter(b,x,rng.range(.006,.0099),z,rng.range(.019,.043),rng.pick(blooms[k]),rng);
+      fallenPetal(b,x,rng.range(.003,.0053),z,rng.range(.014,.022),rng.pick(blooms[k]),rng);
     }
   }
 }
@@ -350,29 +548,23 @@ function planter(b:Press,k:number) {
 export function cherry(b:Press,k:number) {
   planter(b,k);
   const {root,arms}=limbs(k);
+  const crown=new Crown();
   bark(b,root,177+k,roots[k]);
-  cloud(b,root.slice(11),k,236281+k,false);
+  cloud(b,root.slice(11),k,236281+k,false,crown);
   for(let i=0;i<arms.length;i++) {
     const stem=arms[i];
     bark(b,stem,123+i*39,roots[k],1);
-    cloud(b,stem,k,819711+i*4210+16742*k,false);
+    cloud(b,stem,k,819711+i*4210+16742*k,false,crown);
   }
+  crown.finish(b,k);
 }
 export function cherryBough(b:Press,k:number) {
   const {low}=limbs(k);
+  const crown=new Crown();
   bark(b,low,127+k,roots[k],1);
-  cloud(b,low,k,3251+119*k,true);
-  if(!b.lod) {
-    const rng=new Rng(5416+k);
-    for(let j=2;j<low.length;j++) {
-      const tip=low[j];
-      for(const side of pair) {
-        const end:Point=[tip[0]+side*rng.range(.121,.36),tip[1]+rng.range(-.354,.228),tip[2]+.103];
-        b.coat(dryWood,Skin.Bark).link(p(tip),end,.009,.009,7);
-        rosette(b,end,.044,k,rng,true);
-      }
-    }
-  }
+  cloud(b,low,k,3251+119*k,true,crown);
+  crown.finish(b,k);
+  terminal(b,low,k);
 }
 export function sawnBough(b:Press,k:number) {
   const {low}=limbs(k);

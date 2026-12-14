@@ -1,6 +1,7 @@
 import { Vector3 } from 'three/webgpu';
 import type { Rng } from 'kiln-engine';
 import type { AmbientEmitterSpot,Vec3,VfxName,VfxParams,WorldApi } from '../shared/contracts';
+import type { Placement } from '../world/blueprint';
 import { Brush } from './brushes';
 import { blueWhite,up } from './particles';
 import type { Cue } from './cues';
@@ -10,7 +11,8 @@ const v=()=>new Vector3();
 const tau=Math.PI*2;
 const sat=(x:number)=>x<0?0:x>1?1:x;
 const ease=(x:number)=>{const t=sat(x);return t*t*(3-2*t);};
-const neutral=new Vector3(.97,.51,.639);
+// Linear-light equivalent of the open corolla, before lamp bounce.
+const neutral=new Vector3(.9301,.60595,.70945);
 const ink=new Vector3(.014,.009,.021);
 const rim=new Vector3(-.451,.856,.239).normalize();
 const softRay=new Vector3(.213,.717,-.461).normalize();
@@ -32,6 +34,8 @@ class Tree {
   readonly direction=v();
   readonly strike=v();
   readonly pins:VfxParams;
+  readonly seats:Placement[]=[];
+  planter:Placement|null=null;
   constructor(readonly source:AmbientEmitterSpot) {
     this.pins={position:source.position,normal:source.normal,direction:this.direction,
       to:this.strike,scale:source.scale,tint:source.tint};
@@ -54,6 +58,7 @@ class Petal {
   yaw=0;roll=0;pitch=0;spin=0;bank=0;drag=0;stall=0;
   length=0;width=0;ticket=0;tree=-1;
   settled=false;
+  seat=false;
 }
 
 /** Long-lived botanical pool. No allocations in step/draw, no per-tree
@@ -85,6 +90,24 @@ export class Sakura {
   born=0;released=0;impacts=0;wetImpacts=0;lifted=0;reclaimed=0;culled=0;
   constructor(readonly world:WorldApi,readonly random:Rng,private readonly book:Booking) {
     this.trees=world.ambientSpots.filter(s=>s.kind==='petals').map(s=>new Tree(s));
+    // Bind to the real, installed solids. A bench in an unrelated
+    // district cannot acquire petals just because it shares a mesh
+    // master with one in the garden. Bare physics probes used in tests
+    // have no city manifest; their only receiver is the sampled floor.
+    const plan=(world as WorldApi&{plan?:{props:Placement[]}}).plan;
+    if(plan)for(const p of plan.props) {
+      if(p.type!=='cherry'&&p.type!=='bench')continue;
+      let closest:Tree|undefined,best=5.81*5.81;
+      for(const t of this.trees) {
+        const centre=t.source.position,h=centre.y-p.origin.y;
+        if(h<3.85||h>5.34)continue;
+        const dx=centre.x-p.origin.x,dz=centre.z-p.origin.z,d2=dx*dx+dz*dz;
+        if(d2<best) {best=d2;closest=t;}
+      }
+      if(!closest)continue;
+      if(p.type==='bench')closest.seats.push(p);
+      else if(best<.002)closest.planter=p;
+    }
   }
   /** Touch the actual fixed-capacity records, projection path, slope,
    * wetness and lighting code during loading. No ticket is booked and
@@ -173,18 +196,46 @@ export class Sakura {
     // The probe is a borrowed world ring entry; take a copy now. Cap
     // local sign influence to retain pale pink paper at strong sources.
     if (!this.world.sampleAmbient) {b.bounce.set(.97,.846,.934);return;}
-    const lamp=this.world.sampleAmbient(b.p),gain=Math.min(1.991,lamp.intensity*.804);
-    b.bounce.set(.472,.377,.51).addScaledVector(lamp.color,.297+gain);
+    const lamp=this.world.sampleAmbient(b.p),gain=Math.min(1.436,lamp.intensity*.693);
+    b.bounce.set(.563,.508,.579).addScaledVector(lamp.color,.245+gain);
   }
   private ground(b:Petal):number {
-    return this.world.groundHeight(b.p.x,b.p.z,b.p.y+.284)??-Infinity;
+    const {x,y,z}=b.p;
+    let bottom=this.world.groundHeight(x,z,y+.284)??-Infinity;
+    b.seat=false;
+    // Navigation intentionally ignores high obstacles. Cast against
+    // just the nearby seating and the planter rim as well. The .125 m
+    // slat is narrower than its .145 m pitch: the gaps are real.
+    for(const tree of this.trees) {
+      const {position}=tree.source;
+      if(Math.abs(x-position.x)>7.1||Math.abs(z-position.z)>7.1)continue;
+      const ring=tree.planter;
+      if(ring) {
+        const r2=(x-ring.origin.x)**2+(z-ring.origin.z)**2;
+        if(r2<1.237**2) {
+          const surface=ring.origin.y+(r2<1.057**2?.549:.598);
+          if(surface>bottom&&y>=surface-.039)bottom=surface;
+        }
+      }
+      for(const seat of tree.seats) {
+        const plane=seat.origin.y+.507;
+        if(plane<bottom||y<plane-.039)continue;
+        const dx=x-seat.origin.x,dz=z-seat.origin.z;
+        const along=dx*seat.c-dz*seat.s,across=dx*seat.s+dz*seat.c;
+        if(Math.abs(along)>1.049||Math.abs(across)>.277)continue;
+        const i=Math.round(across/.145+1.5);
+        if(i<0||i>3||Math.abs(across-(i-1.5)*.145)>.056)continue;
+        b.seat=true;bottom=plane;
+      }
+    }
+    return bottom;
   }
   private settle(b:Petal,old=false):void {
     b.settled=true;
     b.rest=old?this.random.range(.83,6.46):0;
-    b.wet=sat(this.world.groundWetness?.(b.p.x,b.p.z)??.5);
-    b.life=this.random.range(10.97,18.36)+b.rest+b.wet*5.78;
-    b.p.y=b.bottom+.0047+b.seed*.0041+b.wet*.0023;
+    b.wet=b.seat?.289:sat(this.world.groundWetness?.(b.p.x,b.p.z)??.5);
+    b.life=this.random.range(10.97,18.36)+b.rest+b.wet*5.78+(b.seat?31:0);
+    b.p.y=b.bottom+(b.seat?.00072:.0037)+b.seed*(b.seat?.0011:.0024)+b.wet*.0017;
     b.surface.copy(b.p);
     // The two finite differences use the same accepted contact plane
     // as AI feet. Do not bridge across a missing tile or a high kerb.
@@ -192,8 +243,9 @@ export class Sakura {
     const x=this.world.groundHeight(b.p.x+.034,b.p.z,h+.115)??h;
     const z=this.world.groundHeight(b.p.x,b.p.z+.034,h+.115)??h;
     b.tilt.set(Math.abs(h-x)<.038?h-x:0,.034,Math.abs(h-z)<.038?h-z:0).normalize();
+    if(b.seat)b.tilt.copy(up);
     b.flow.y=0;
-    b.flow.multiplyScalar(.092+.146*b.wet);
+    b.flow.multiplyScalar(b.seat?.006:.092+.146*b.wet);
     if (old) {
       b.prev.copy(b.p);b.roll=0;b.pitch=0;b.flow.setScalar(0);
     } else {
@@ -226,6 +278,18 @@ export class Sakura {
       b.p.z+=(1-offset)*rng.range(.14,1.03);
       b.bottom=this.ground(b);
     }
+    if(mode==='rug'&&tree&&tree.seats.length&&tree.releases%5===1) {
+      const seat=tree.seats[tree.releases%tree.seats.length];
+      // Wind traps small drifts at the arms and beneath the back rail,
+      // with a few caught farther out on the two leading slats.
+      const side=rng.sign();
+      const along=side*(rng.chance(.721)?rng.range(.539,.781):rng.range(.028,.973));
+      const slat=rng.chance(.56)?0:rng.int(1,3);
+      const across=(slat-1.5)*.145+rng.range(-.038,.038);
+      b.p.set(seat.origin.x+along*seat.c+across*seat.s,seat.origin.y+.53,
+        seat.origin.z-along*seat.s+across*seat.c);
+      b.bottom=this.ground(b);
+    }
     if (under) b.p.y=Number.isFinite(b.bottom)?b.bottom+rng.range(.039,.243):src.y+.07;
     b.flow.set(rng.range(-.832,.216),rng.range(-.631,.137),rng.range(-.227,.716));
     if (gust) {
@@ -238,19 +302,21 @@ export class Sakura {
     b.seed=rng.next();
     b.yaw=azimuth;b.roll=rng.range(-.813,.734);b.pitch=rng.range(-.833,.706);
     b.spin=rng.sign()*rng.range(.643,2.946)*(gust?3.1:1);
-    b.bank=rng.range(3.837,9.116);
-    b.depth=rng.range(.089,.283);
+    b.bank=rng.range(3.191,7.939);
+    b.depth=rng.range(.073,.199);
     b.drag=rng.range(1.113,2.381);
-    b.stall=rng.range(.442,.957);
-    b.length=rng.range(.0162,.0337)*(gust?1.073:1);
-    b.width=b.length*rng.range(.616,.838);
+    b.stall=rng.range(.278,.683);
+    // The lattice extends from -length to +length. The old full
+    // extent was twice the size of a blossom, never a single petal.
+    b.length=rng.range(.0082,.0115)*(gust?1.037:1);
+    b.width=b.length*rng.range(.807,.973);
     b.age=initial?rng.range(.29,.966):0;
     b.life=13.72;
     b.rest=b.wet=0;
     b.settled=false;b.tilt.copy(up);
     b.ticket=e.ticket;b.tree=tree?.source.id??-1;
-    b.dye.copy(e.color).lerp(neutral,.4).multiplyScalar(rng.range(.941,1.234));
-    b.dye.y*=rng.range(.738,1.261);b.dye.z*=rng.range(.896,1.141);
+    b.dye.copy(e.color).lerp(neutral,.834).multiplyScalar(rng.range(.933,1.093));
+    b.dye.y*=rng.range(.912,1.039);b.dye.z*=rng.range(.961,1.048);
     b.surface.copy(b.p);
     if (mode==='rug'&&Number.isFinite(b.bottom)) this.settle(b,true);
     else this.sample(b);
@@ -264,9 +330,9 @@ export class Sakura {
       // keeps evolving through following emitter renewals.
       if (tree&&tree.prime>this.clock) {tree.prime=this.clock+e.duration+.213;return;}
       if (tree) tree.prime=this.clock+e.duration+.213;
-      const n=tree?Math.ceil(33+scaleCount(e.scale)*20):9;
+      const n=tree?Math.ceil(31+scaleCount(e.scale)*11):6;
       for (let i=0;i<n;i++) this.create(e,tree,'seed');
-      if (tree) for (let i=0;i<Math.ceil(n*1.527);i++) this.create(e,tree,'rug');
+      if (tree) for (let i=0;i<Math.ceil(n*2.11);i++) this.create(e,tree,'rug');
       return;
     }
     const n=Math.ceil(22+Math.min(69,20*scaleCount(e.scale)*e.gain));
@@ -286,7 +352,10 @@ export class Sakura {
     for (let i=0;i<n;i++) this.create(e,tree,i%4===1&&e.targeted?'dust':'wake');
   }
   advance(e:Cue,dt:number):void {
-    const count=8.61+scaleCount(e.scale)*7.437;
+    // The first arrival is a mostly settled carpet. Thereafter release
+    // only four to five individual petals per second per tree, plus
+    // short physical wakes from the runner and detached branches.
+    const count=1.31+scaleCount(e.scale)*1.87;
     e.charge+=dt*count*e.gain;
     if (e.charge<1) return;
     const tree=this.source(e.p);

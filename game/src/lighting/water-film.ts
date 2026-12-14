@@ -25,7 +25,19 @@ const saturate=(a:N)=>clamp(a,0,1);
 const peak=(a:N)=>max(max(a.r,a.g),a.b);
 const sq=(a:N)=>a.mul(a);
 const PI_INV=1/Math.PI;
-type Profile={wet:N;breakup:N;glass:boolean;recapture:N;sheen:N};
+type Profile={wet:N;breakup:N;glass:boolean;recapture:N;sheen:N;thin?:N};
+
+/** A back-lit petal still reflects some of the source out of the other
+ * side. Keep the real source vector, spectrum, falloff, and shadowing.
+ * Grazing irradiance is weakly wrapped to model the curved sheet below
+ * a subpixel footprint. This term cannot generate light when the actual
+ * lamp is off. It is absent from slabs, glass and the reflection film. */
+function diffuseLobe(signed:N,thin?:N) {
+  const front=saturate(signed);
+  if(thin===undefined)return front;
+  const transmitted=saturate(signed.negate()).mul(.564).add(.179);
+  return front.add(transmitted.mul(thin).mul(front.oneMinus()));
+}
 
 /** Pick the point of the finite line segment nearest to the reflected
  * viewing ray. Projection onto the ray's perpendicular plane makes this
@@ -120,6 +132,14 @@ class FilmLighting extends T.PhysicalLightingModel {
     // Keep it out of black rubber seals, liquid runoff and the bare gas.
     const veil=mask.mul(.381).add(.619).mul(sheen);
     scattering.addAssign(shoulder(this.wash.mul(veil),float(glass?.041:.024)));
+    // The coated housing recaptures diffuse flux nearly twice. The
+    // petals do not: much of that energy escaped through the tissue.
+    // Keep the directional and chromatic ratios of a back-lit spray
+    // without allowing a paper-white scatterer to bloom like a tube.
+    if(this.film.thin!==undefined) {
+      const scattered=scattering.div(peak(scattering).mul(1.31).add(1.893));
+      scattering.assign(this.film.thin.greaterThan(.001).select(scattered,scattering));
+    }
     const gain=mask.mul(this.multiScatteringCompensation);
     const mounted=shoulder(this.fixtures.mul(gain).mul(1.76),cap);
     const skyBar=shoulder(this.floods.mul(gain),mask.mul(.688));
@@ -146,7 +166,7 @@ class FilmLighting extends T.PhysicalLightingModel {
         const window=sq(saturate(float(1).sub(sq(d2.mul(meta.y)))));
         const incoming=flux.xyz.mul(window.mul(min(1,d2.mul(100))).div(d2.add(flux.w)));
         const L=D.mul(inverseSqrt(max(.00000001,d2)));
-        const diffuse=incoming.mul(saturate(dot(n,L)));
+        const diffuse=incoming.mul(diffuseLobe(dot(n,L),this.film.thin));
         // dot(V,normalize(L+V)) = sqrt((1+dot(L,V))/2).
         // MeshStandard has F90 exactly one. Factor the remaining
         // Lambert and (1-F0) once, outside the point-light integral.
@@ -191,7 +211,7 @@ class FilmLighting extends T.PhysicalLightingModel {
       max(.047,sq(arm.w).mul(.61)),float(light.isSpotLight?.346:.223)):float(.116);
     const attenuation=d2.div(d2.add(r2));
     const incoming=lightColor.mul(attenuation);
-    const irradiance=incoming.mul(saturate(dot(normalView,lightDirection)));
+    const irradiance=incoming.mul(diffuseLobe(dot(normalView,lightDirection),this.film.thin));
     const half=normalize(lightDirection.add(positionViewDirection));
     const F=F_Schlick({f0:specularColor,f90:specularF90,dotVH:saturate(dot(half,positionViewDirection))});
     const diffuse=BRDF_Lambert({diffuseColor:diffuseContribution});
@@ -218,8 +238,8 @@ class FilmLighting extends T.PhysicalLightingModel {
  * that copy rather than silently reverting instanced pieces to points. */
 export class FilmMaterial extends T.MeshStandardNodeMaterial {
   private film:Profile={wet:float(0),breakup:float(1),glass:false,recapture:float(0),sheen:float(0)};
-  weathering(wet:N,breakup:N,glass=false,recapture:N=float(0),sheen:N=float(0)) {
-    this.film={wet,breakup,glass,recapture,sheen};
+  weathering(wet:N,breakup:N,glass=false,recapture:N=float(0),sheen:N=float(0),thin?:N) {
+    this.film={wet,breakup,glass,recapture,sheen,thin};
   }
   override setupLightingModel(){return new FilmLighting(this.film);}
   override copy(other:this) {super.copy(other);this.film=other.film;return this;}

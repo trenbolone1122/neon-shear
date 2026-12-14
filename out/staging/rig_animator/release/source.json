@@ -1,8 +1,7 @@
 {
   "kind": "source",
-  "files": 64,
-  "bytes": 1029425106,
-  "digest": "81d9e885b12aaefc870aebbe40b7b73574270403f1876f9de301acc41c543204",
+  "files": 68,
+  "bytes": 1090512367,
   "items": [
     {
       "file": "assets/enemies/blade.0.glb",
@@ -280,6 +279,26 @@
       "sha256": "b27585f60db0a397338261e0977bbcb14a7e47037dfd12f7ceade83bf7468c3a"
     },
     {
+      "file": "assets/foreground/play-braid.bc7",
+      "bytes": 22369648,
+      "sha256": "835f6368810d33d411d1cd339272886e53084d4c37c3f28302922d33e79069eb"
+    },
+    {
+      "file": "assets/foreground/play-hand.bc7",
+      "bytes": 22369648,
+      "sha256": "9243620671da95068ae2fe636e3ff488dc07d316f0785acbee2fe823dec07bec"
+    },
+    {
+      "file": "assets/foreground/play-index.bin",
+      "bytes": 16325088,
+      "sha256": "f90cda6ea5e924e8abaad69e7f316d0709e5bd5c2f6754e38ecff9285f234478"
+    },
+    {
+      "file": "assets/foreground/play.json",
+      "bytes": 22877,
+      "sha256": "11d88d7ccd04945282712fa466fc984433d759e7b37c42f5cd5db6e2218766e5"
+    },
+    {
       "file": "assets/viewmodel/alignment.json",
       "bytes": 12378,
       "sha256": "4db491b1c0bbda2426f5fa6a1b9866cdafb1908111e28d3affbb844091f05c6f"
@@ -324,5 +343,6 @@
       "bytes": 256,
       "sha256": "491fd1f5c0f627fe696407c39f6efffb44e25728b242d3d0c26743f459453ace"
     }
-  ]
+  ],
+  "digest": "78a598a17c639aae741656699564fa7213ed88823277bedd959586eea60e805c"
 }

@@ -167,6 +167,13 @@ export class MotionDeck {
   private blend=0;
   private age=0;
   private crossfade=1;
+  // A transition can snapshot the result of another unfinished transition.
+  // Carry one extra scalar alongside the two atlas samples and the source.
+  // Merely testing the name of the current clip misses this contribution.
+  private observed=0;
+  private earlier=0;
+  private sourceWeight=0;
+  private picture=0;
   private cycles=0;
   private serial=0;
   private cueCount=0;
@@ -182,6 +189,7 @@ export class MotionDeck {
   constructor(readonly atlas:MotionAtlas,initial:string,private readonly sink?:MotionSink) {
     this.name=initial;
     this.clip=atlas.clip(initial);
+    this.observed=this.earlier=+(this.clip.kind==='inspection');
     this.row=atlas.row();
     this.previous=atlas.row();
     this.source=atlas.row();
@@ -192,11 +200,20 @@ export class MotionDeck {
 
   get progress():number {return this.time/this.clip.duration;}
   get mix():number {return this.crossfade;}
+  get poseStamp():number {return this.picture;}
+  inspectionWeight(alpha:number):number {
+    // Use exactly the early-outs from draw(). An almost-zero residual
+    // is NOT clean when either sample still affects the visible pose.
+    if(alpha>=.99999)return this.observed;
+    if(alpha<=.00001)return this.earlier;
+    return (1-alpha)*this.earlier+alpha*this.observed;
+  }
   get energy():number {return this.row[this.atlas.lens+4];}
   get detached():boolean {return this.row[this.atlas.lens+7]>.00001;}
 
   private sample():void {
     this.crossfade=this.blend>0?smooth(clamp01(this.age/this.blend)):1;
+    this.observed=(1-this.crossfade)*this.sourceWeight+this.crossfade*+(this.clip.kind==='inspection');
     if (this.crossfade<1) {
       this.atlas.at(this.clip,this.time,this.next);
       this.atlas.interpolate(this.row,this.source,0,this.next,0,this.crossfade);
@@ -221,6 +238,7 @@ export class MotionDeck {
 
   play(name:string,blend=.082,offset=0):void {
     const next=this.atlas.clip(name);
+    this.sourceWeight=this.earlier=this.observed;
     this.source.set(this.row);
     this.previous.set(this.row);
     this.name=name;
@@ -234,7 +252,10 @@ export class MotionDeck {
     this.done=false;
     this.cues(offset===0);
     this.sample();
-    if (!this.blend) this.previous.set(this.row);
+    if (!this.blend){
+      this.earlier=this.observed;
+      this.previous.set(this.row);
+    }
   }
 
   /** QA and contact-sheet scrub. Does not synthesize missed audio cues. */
@@ -246,12 +267,15 @@ export class MotionDeck {
     this.age=this.blend;
     this.cues(false);
     this.sample();
+    this.earlier=this.observed;
     this.previous.set(this.row);
   }
 
   advance(dt:number,rate=1):void {
     this.previous.set(this.row);
+    this.earlier=this.observed;
     if (dt<=0||rate<0) return;
+    this.picture++;
     this.age+=dt;
     if (!this.done) {
       let end=this.time+dt*rate;

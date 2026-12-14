@@ -31,10 +31,12 @@ function wasmHeader(binary:ArrayBuffer|null):boolean {
   return header.getUint32(0,true)===0x6d736100&&header.getUint32(4,true)===1;
 }
 
-export function basisBoot<T extends BasisClient>(make:()=>T,pause=wait) {
+type Begin=(client:BasisClient)=>{promise:Promise<void>;local:boolean};
+export function basisBoot<T extends BasisClient>(make:()=>T,pause=wait,begin?:Begin) {
   let active:T|undefined;
   let loading:Promise<T>|undefined;
   let disposed=false;
+  let ready=false;
   function release(failed:boolean):void {
     const loader=active;
     active=undefined;
@@ -53,18 +55,23 @@ export function basisBoot<T extends BasisClient>(make:()=>T,pause=wait) {
       // outside the retry block: never label those a connection failure.
       const loader=active=make();
       let expired=false;
-      const timer=setTimeout(()=>{ // kiln-allow: abort a stalled boot fetch, not a simulation timer
-        expired=true;
-        if(active===loader)loader.manager.abort();
-      },deadline);
+      let timer:ReturnType<typeof setTimeout>|undefined;
       try {
-        await loader.init();
-        if(!expired&&!disposed&&wasmHeader(loader.transcoderBinary))return loader;
+        const start=begin?begin(loader):{promise:loader.init(),local:false};
+        if(!start.local)timer=setTimeout(()=>{ // kiln-allow: abort a stalled boot fetch, not a simulation timer
+          expired=true;
+          if(active===loader)loader.manager.abort();
+        },deadline);
+        await start.promise;
+        if(!expired&&!disposed&&wasmHeader(loader.transcoderBinary)){
+          ready=true;
+          return loader;
+        }
       } catch {
         // FileLoader may include the full URL in this exception. Avoid
         // copying it into player UI or analytics. All waiters receive
         // the same short, actionable final error below.
-      } finally {clearTimeout(timer);}
+      } finally {if(timer!==undefined)clearTimeout(timer);}
       release(!expired);
       if(disposed)throw Error('Texture decoder closed during initialization');
     }
@@ -80,7 +87,7 @@ export function basisBoot<T extends BasisClient>(make:()=>T,pause=wait) {
     dispose():void {
       if(disposed)return;
       disposed=true;
-      release(true);
+      release(!ready);
     },
   };
 }

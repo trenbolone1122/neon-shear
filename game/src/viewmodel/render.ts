@@ -10,6 +10,7 @@ import { createNeonPost } from '../post';
 import { FirstPerson } from './rig';
 import { beginChassis } from '../perf/chassisStream';
 import { installTransport } from '../perf/transport';
+import { rememberBasis } from '../perf/basisHandoff';
 import { beginDistrict } from '../perf/districtForge';
 import { warmSurfaces } from '../enemies/data';
 import { calibrate,safeDisplay,scaleLadder } from '../perf/calibration';
@@ -74,7 +75,7 @@ export async function createShearView(ctx:Context,lab=false):Promise<View> {
   ctx.boot.set(10,'Fitting the gauntlets');
   let vm:FirstPerson;
   try {
-    vm=await FirstPerson.load(ctx,host,scene,lab);
+    vm=await rememberBasis(host.renderer,()=>FirstPerson.load(ctx,host,scene,lab));
   } catch(e) {
     host.dispose();
     throw e;
@@ -138,9 +139,22 @@ export async function createShearView(ctx:Context,lab=false):Promise<View> {
       view.resize?.();
       // Both warm-up calls are intentionally sequential. Three maintains a
       // single render target binding across asynchronous compilation.
+      vm.play?.set(false);
       const foreground=await warmUp(host.renderer,vm.scene,vm.camera,{
-        onProgress:(f,m)=>onProgress(f*.29,m),render:()=>post.render(),frames:2,inFlight:1,
+        onProgress:(f,m)=>onProgress(f*(vm.play?.145:.29),m),render:()=>post.render(),frames:2,inFlight:1,
       });
+      if(vm.play){
+        try {
+          await vm.play.warm(host,()=>warmUp(host.renderer,vm.scene,vm.camera,{
+            onProgress:(f,m)=>onProgress(.145+f*.145,m),render:()=>post.render(),frames:2,inFlight:1,
+          }));
+        }catch(error){
+          vm.play.dispose();
+          vm.play=undefined;
+          if(host.lost)throw error;
+          ctx.log.warn('render','Could not prepare the fitted foreground. Using the full model.');
+        }
+      }
       // The foreground pass can consume a dirty flag on a static light
       // while the district is still culled. Refresh at the first real
       // post draw *after* Kiln reveals meshes and forces instance counts.

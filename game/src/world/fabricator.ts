@@ -13,6 +13,11 @@ export enum Skin {
   Television,Indoor,Facade,Floret,Petal,Bark,
 }
 export type Point = [number,number,number];
+/** Input-only format for smooth manufactured patches. There is still
+ * just one physical, indexed, five-attribute layout on the GPU. */
+export type PatchVertex={
+  p:Point;n:Point;u:number;v:number;paint:number;ao:number;
+};
 /** The optical silhouette of a real emitting part, in the same frame as
  * its pressed vertices. The vector from its centre to one end is signed;
  * rotating an asset rotates the highlight on the water too. These records
@@ -123,11 +128,33 @@ export class Press {
     }
     this.st.push(u,v);
     this.color.push(this.base.x,this.base.y,this.base.z);
-    const occ=this.shade*ao*(worldY<0?1+0.39*worldY:1);
+    // A translucent lamina has no permanently black underside. In the
+    // flower pass AO is the actual occlusion of the spur inside the
+    // crown; front and reverse irradiance are evaluated at the pixel.
+    const thin=this.mat===Skin.Petal||this.mat===Skin.Floret;
+    const occ=this.shade*ao*(!thin&&worldY<0?1+0.39*worldY:1);
     // Values above one are a rolled/chipped lip, not extra prelighting. Keep the
     // back-side occlusion below it so the shader can recover both quantities.
     this.style.push(this.mat,this.glow,detail,occ+(this.lip?2:0));
     return i;
+  }
+  /** Signed duplicate only for thin sheets. Never enable DoubleSide
+   * for a lot that also includes the thick trunk and the cast sump.
+   * Winding, normal and UVs agree across the two shadow silhouettes. */
+  indexedPatch(vertices:readonly PatchVertex[],faces:readonly number[],both=false) {
+    const save=this.base;
+    for(let pass=0;pass<=(both?1:0);pass++) {
+      const first=this.pos.length/3;
+      for(const {p:a,n,u,v,paint,ao} of vertices) {
+        this.base=tint(paint);
+        this.v(a,pass?[-n[0],-n[1],-n[2]]:n,u,v,ao);
+      }
+      for(let j=0;j<faces.length;j+=3) {
+        this.idx.push(first+faces[j],first+faces[j+1+pass],first+faces[j+2-pass]);
+      }
+    }
+    this.base=save;
+    return this;
   }
   tri(a: Point,b: Point,c: Point) {
     const u=minus(b,a),v=minus(c,a),n=unit(cross(u,v)), s=this.scale;

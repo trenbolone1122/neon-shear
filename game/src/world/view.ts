@@ -61,7 +61,7 @@ export function buildView(host: RendererHost,scene: T.Scene,camera: T.Perspectiv
   const rig=illuminate(host.renderer,scene,camera,city,skins.maps.fields,skins.time,sheet,rain,field);
   // Pack only after the field and fixture survey has consumed every source
   // channel. All coverage, motion and camera decisions remain per source.
-  const submission=districtSubmission(host.renderer,scene,root,parts.records,{pages:true,memoize:true});
+  const submission=districtSubmission(host.renderer,scene,root,parts.records,{pages:true,memoize:true,primary:camera});
   totalTris+=parts.state().residentTris;
   const errors=checkVertexBuffers(root);
   if (errors.length) throw new Error('District attribute pressure: '+errors.join('; '));

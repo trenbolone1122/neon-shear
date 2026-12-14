@@ -232,10 +232,10 @@ export function brushMaterial(tile:T.DataTexture,volume:boolean,scene:T.Scene):T
         const hand=seed.sub(.5);
         const mid=p.x.add(hand.mul(.153).mul(sin(v.mul(3.14159))));
         const x=abs(mid);
-        const cleft=fall(x,.004,.328).mul(.27).mul(smoothstep(.41,.873,v));
-        const t=p.y.add(cleft).add(mid.mul(hand).mul(.088));
-        const swell=v.mul(.461).add(.611);
-        const outline=length(vec2(x.div(swell),t.mul(1.046)));
+        const cleft=fall(x,.009,.216).mul(.179).mul(smoothstep(.66,.873,v));
+        const t=p.y.add(cleft).add(mid.mul(hand).mul(.047));
+        const swell=smoothstep(.021,.721,v).mul(.439).add(.589);
+        const outline=length(vec2(x.div(swell),t.mul(1.029)));
         const inside=fall(outline,.918,.991);
         const rim=smoothstep(.794,.998,outline);
         // Filaments branch from the basal cleft and diverge with the
@@ -246,8 +246,8 @@ export function brushMaterial(tile:T.DataTexture,volume:boolean,scene:T.Scene):T
         const axis=gauss(mid,162).mul(fall(v,.157,.876));
         const fold=gauss(x.sub(.428),7.745).mul(smoothstep(.08,.582,v));
         const paper=field(uv.mul(.138).add(seed));
-        const blush=mix(vec3(1.143,.278,.496),vec3(1,.978,.968),smoothstep(.072,.883,v));
-        const wax=mix(vec3(.922,.837,.881),vec3(1.143,1.127,1.109),paper.y);
+        const blush=mix(vec3(1.037,.586,.714),vec3(1,.988,.984),smoothstep(.062,.52,v));
+        const wax=mix(vec3(.941,.916,.935),vec3(1.063,1.057,1.046),paper.y);
         const reflected=col.mul(blush).mul(wax).mul(fold.mul(.122).add(.986))
           .mul(float(1).sub(vein.mul(.153).add(axis.mul(.184))));
         const transmitted=col.mul(rim.mul(.34).add(axis.mul(.131)));

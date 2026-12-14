@@ -6,6 +6,7 @@ import type { Vec3 } from '../shared/contracts';
 import { dressArmour } from '../vfx/wet-metal';
 import { coverageGate } from '../perf/coverage';
 import { actorReflection } from '../perf/mirrorSelection';
+import { PoseWindow } from '../perf/poseWindow';
 import { includePose,perView,rigidHulls } from './bounds';
 
 type Node=any;
@@ -356,6 +357,7 @@ export function cutSurface(poses:Poses):T.MeshBasicNodeMaterial {
 
 interface Group {
   source:T.BufferGeometry;
+  readonly projection?:PoseWindow;
   readonly reflected?:ReturnType<typeof actorReflection>;
   readonly bounds:T.Box3;
   readonly mesh:T.Mesh<T.InstancedBufferGeometry,T.MeshPhysicalNodeMaterial>;
@@ -390,7 +392,8 @@ export class Battalion {
       const geometry=new T.InstancedBufferGeometry();
       geometry.setIndex(src.index);
       for (const [key,attr] of Object.entries(src.attributes)) geometry.setAttribute(key,attr);
-      const address=new T.InstancedBufferAttribute(new Float32Array((poses.capacity*2+poses.parked)*2),2);
+      const banks=poses.storage?3:1;
+      const address=new T.InstancedBufferAttribute(new Float32Array((poses.capacity*2+poses.parked)*2*banks),2);
       address.setUsage(T.StreamDrawUsage);
       geometry.setAttribute('_address',address);
       geometry.boundingSphere=new T.Sphere(new T.Vector3(),10000);
@@ -398,11 +401,12 @@ export class Battalion {
       const mesh=new T.Mesh(geometry,this.material);
       mesh.name='Warden / '+kit.spec.role+' / L'+i;
       perView(mesh);mesh.matrixAutoUpdate=false;
+      const projection=poses.storage?new PoseWindow(address,mesh):undefined;
       mesh.castShadow=true;mesh.receiveShadow=true;
       stage.add(mesh);
       const reflected=i<2?actorReflection(mesh,kit.geometry[2],address):undefined;
       if(reflected)perView(reflected);
-      this.groups.push({source:src,mesh,geometry,address,bounds:new T.Box3(),used:0,reflected});
+      this.groups.push({source:src,mesh,geometry,address,bounds:new T.Box3(),used:0,reflected,projection});
     }
   }
   /** Fixed-step boundary only. A stream commits an entire prepared buffer
@@ -435,7 +439,8 @@ export class Battalion {
     const g=this.groups[level];
     const row=this.poses.row(slot,0,second?1:0);
     g.address.setXY(g.used++,row,coverage);
-    includePose(g.bounds,this.hulls,this.poses.buffer,row);
+    if(g.projection)g.projection.append(g.bounds,g.used-1,this.hulls,this.poses.buffer,row);
+    else includePose(g.bounds,this.hulls,this.poses.buffer,row);
   }
   commit():void {
     for (const g of this.groups) {

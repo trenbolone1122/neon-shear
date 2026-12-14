@@ -104,6 +104,45 @@ export function pressMaster(item:Placement,state:number,lod:number):Component {
   model(press,item.variation);
   return finish(press);
 }
+
+/**
+ * Do not rotate an empty corner of the local master box into a view
+ * that contains no wood or blossom. A tilted, spreading crown has four
+ * particularly large empty corners. Transform the real positions once,
+ * while the complete CPU master is available and before any upload.
+ *
+ * Includes the reverse vertices and all tips of masked sprays (the
+ * entire surface, not just surviving fragments), pedestal, windrows,
+ * rim lamps, exposed cut and all decorative pieces. The planting has
+ * no vertex displacement in either the view material or its shadow
+ * variant. The sway in lateral() is a baked bend already in position.
+ * Falling and disturbed petals live in their own dynamic VFX record.
+ * Still allow a 12 mm excursion in every direction and a further 12 mm
+ * for f32 transforms at a grazing plane. RangeTrack takes the union of
+ * all levels; each pass also has its own padded, posed instance box.
+ */
+export const cherryExcursion=.012;
+export const cherryRoundoff=.012;
+export function plantedBounds(g:T.BufferGeometry,pose:T.Matrix4) {
+  const p=g.getAttribute('position');
+  if(!p||!p.count||p.itemSize!==3)throw Error('Incomplete cherry master');
+  const m=pose.elements;
+  let loX=Infinity,loY=Infinity,loZ=Infinity;
+  let hiX=-Infinity,hiY=-Infinity,hiZ=-Infinity;
+  for(let j=0;j<p.count;j++) {
+    const x=p.getX(j),y=p.getY(j),z=p.getZ(j);
+    const X=m[0]*x+m[4]*y+m[8]*z+m[12];
+    const Y=m[1]*x+m[5]*y+m[9]*z+m[13];
+    const Z=m[2]*x+m[6]*y+m[10]*z+m[14];
+    loX=Math.min(loX,X);hiX=Math.max(hiX,X);
+    loY=Math.min(loY,Y);hiY=Math.max(hiY,Y);
+    loZ=Math.min(loZ,Z);hiZ=Math.max(hiZ,Z);
+  }
+  if(!Number.isFinite(loX+loY+loZ+hiX+hiY+hiZ))throw Error('Invalid cherry bounds');
+  return new T.Box3(new T.Vector3(loX,loY,loZ),new T.Vector3(hiX,hiY,hiZ))
+    .expandByScalar(cherryExcursion+cherryRoundoff);
+}
+
 export function assemble(root:T.Group,city:District,material:T.Material,glass:T.Material,field?:PracticalField|null,
   sheet?:PracticalSurvey,prepared?:Map<string,Component>) {
   const distinct=groupMasters(city),levels:Level[]=[];
@@ -147,7 +186,8 @@ export function assemble(root:T.Group,city:District,material:T.Material,glass:T.
             return {pose:m,bounds:glassBox.clone().applyMatrix4(m).expandByScalar(.007)};
           });
           capacity+=panes.length;
-          const bounds=g.boundingBox!.clone().applyMatrix4(pose);
+          const bounds=item.type==='cherry'||item.type==='cherryBough'?
+            plantedBounds(g,pose):g.boundingBox!.clone().applyMatrix4(pose);
           // Select the SAME level over the complete swept rail. Separately
           // submit the actual posed bounds to the main, mirror and shadow views.
           if(obj.motion) bounds.max.y+=obj.motion.stroke;

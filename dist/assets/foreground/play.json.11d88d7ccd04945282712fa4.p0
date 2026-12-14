@@ -1,0 +1,844 @@
+{
+  "version": 1,
+  "preset": "play1600-uv-view-sharp",
+  "protocol": "three-r187-play",
+  "index": {
+    "file": "play-index.bin",
+    "sha256": "f90cda6ea5e924e8abaad69e7f316d0709e5bd5c2f6754e38ecff9285f234478",
+    "bytes": 16325088,
+    "type": "uint32le"
+  },
+  "original": 6161828,
+  "untouched": 239576,
+  "unmodifiedPrimitives": 19,
+  "play": 1600000,
+  "hands": 1124544,
+  "katana": 475456,
+  "mirrored": {
+    "bijective": true,
+    "orientedFaceMismatch": 0,
+    "normalRMS": 0.00015155217576682045,
+    "normalPeak": 0.10311920454363441,
+    "differentSkinSlots": 0,
+    "vertices": 1041588
+  },
+  "models": [
+    {
+      "name": "arms",
+      "wireSha": "3b96d2af526ae3022f21cb350ce27e4afe5d0849d9ec265e5c51a0b6181c1ead",
+      "sourceSha": "ed78c6b21015a9f0b81024e737e8cb0348f00f4848fec535d7ac85720bdda46e",
+      "triangles": 4026172,
+      "primitives": 10,
+      "joints": 64
+    },
+    {
+      "name": "nightglass",
+      "wireSha": "121fa822445649f6d1d2498b1699887f5d3bace910a11b6cfd6a5ebeab062ad9",
+      "sourceSha": "6d9dab3f990f94ddd2285f1f95820a49e7a57f7f644abe534a32fa76da47adbd",
+      "triangles": 2135656,
+      "primitives": 12,
+      "joints": 0
+    }
+  ],
+  "rows": [
+    {
+      "id": "left",
+      "mesh": 2,
+      "material": "tendon_carbon_armour",
+      "source": "arms",
+      "sha": {
+        "position": "be766d1cb55b6caa97d6dc0dc282c85a70b37b1307a30f73f6c2f0ade6bdd700",
+        "normal": "bb9d0d8b6ca1216e6fa33dc0a2930845e9c143311adafb092b65e55ea51fbb52",
+        "uv": "ae52f4a0090c8ce38be99a75b61ca0daace83647b3acf7f22cc7a4eef1c81f99",
+        "index": "3c123fc92d416331cf09c926e2f0e2e1fd48ca316a0d1b2d101bf765864d7da4",
+        "skinIndex": "9bb9cbff1862c43f7ae0f34d4579f401ced49e93cdef0d75f1378511bd1fe509",
+        "skinWeight": "59eeebbde4d00aae4cead0440fbdae98a669b2c9ba815a99e463928b49074c99"
+      },
+      "layout": {
+        "position": [
+          "Float32Array",
+          3
+        ],
+        "normal": [
+          "Float32Array",
+          3
+        ],
+        "uv": [
+          "Float32Array",
+          2
+        ],
+        "index": [
+          "Uint32Array",
+          1
+        ],
+        "skinIndex": [
+          "Uint8Array",
+          4
+        ],
+        "skinWeight": [
+          "Float32Array",
+          4
+        ]
+      },
+      "vertices": 1041588,
+      "triangles": 1990814,
+      "metric": {
+        "weights": [
+          0.0053295,
+          0.0053295,
+          0.0053295,
+          11.4,
+          11.4,
+          11.4,
+          0.015674999999999998,
+          0.015674999999999998,
+          0.015674999999999998,
+          0.16621200000000003,
+          0.16621200000000003,
+          0.16621200000000003,
+          0.16621200000000003,
+          0.16621200000000003,
+          0.16621200000000003,
+          0.27291600000000005,
+          0.27291600000000005,
+          0.27291600000000005,
+          0.27291600000000005,
+          0.27291600000000005,
+          0.27291600000000005,
+          0.27291600000000005,
+          0.27291600000000005,
+          0.27291600000000005,
+          0.27291600000000005
+        ],
+        "width": 25,
+        "lockBorder": true,
+        "permissive": false,
+        "omittedComponents": false,
+        "locked": 57064,
+        "repairs": 0,
+        "missing": 0,
+        "mergedWedges": 0,
+        "blended": 704187,
+        "handChannels": [
+          "upper",
+          "twist-radius",
+          "twist-ulna",
+          "palm",
+          "cable",
+          "grip",
+          "thumb",
+          "thumb-bend",
+          "index",
+          "index-bend",
+          "middle",
+          "middle-bend",
+          "pinky",
+          "pinky-bend",
+          "ring",
+          "ring-bend"
+        ],
+        "positionalMetric": "planar UV; physical XYZ in attribute metric",
+        "guided": true,
+        "survey": {
+          "opticalPins": 45462,
+          "extraSharp": true,
+          "sharpHash": "5eebf0ba50a537581ba2edfd7906264b23f1836c4541d4d0778cbdb770c3873d",
+          "visibilityHash": "2ca28f61940e770a5b51b618753caabf4430915af1569722584dee606a8c1a1b",
+          "originalBins": [
+            439392,
+            126582,
+            95149,
+            81678,
+            73780,
+            74230,
+            89977,
+            60800
+          ],
+          "retainedBins": [
+            87001,
+            25007,
+            23806,
+            27843,
+            30806,
+            36817,
+            52531,
+            32370
+          ]
+        }
+      },
+      "target": 540000,
+      "retained": 540000,
+      "referenced": 316181,
+      "flatUV": 0,
+      "negativeUV": 0,
+      "referenceError": 5.560806130233686e-06,
+      "bands50mm": [
+        25324,
+        26507,
+        35651,
+        47825,
+        69113,
+        78765,
+        89505,
+        104320,
+        54404,
+        8586
+      ],
+      "offset": 0,
+      "bytes": 6480000,
+      "indexSha": "331efa19f43f56bdbb1f089b1b3a7bd04ccd0627225f45c80507858136280652",
+      "map": "hand"
+    },
+    {
+      "id": "right",
+      "mesh": 3,
+      "material": "tendon_carbon_armour",
+      "source": "arms",
+      "sha": {
+        "position": "949f705ba600da90a7b4e76f48d3edd8281db0fbacad86e90c1ebe4f0b8f5534",
+        "normal": "e6036921e20cb3a655856a1c86f50394a421d6fb258cb3006bce79d3b555e34b",
+        "uv": "61dfd0b820e322c20a8c850e7f2e358de0219d20d875ddc72459424a1f1c1b0a",
+        "index": "4793c6c2fa4d53f166f527f3b9a5b9ff0699bca4e02cc3dc5b7e0bc5c3c719ea",
+        "skinIndex": "a0e63393be969418dad4b6548dc776a30308a83e3d9b9f882d91cd416df787c8",
+        "skinWeight": "37077093d48e2a49e7ee79dd45b5179cf0de782550b40aac0698ecb05bc1e53e"
+      },
+      "layout": {
+        "position": [
+          "Float32Array",
+          3
+        ],
+        "normal": [
+          "Float32Array",
+          3
+        ],
+        "uv": [
+          "Float32Array",
+          2
+        ],
+        "index": [
+          "Uint32Array",
+          1
+        ],
+        "skinIndex": [
+          "Uint8Array",
+          4
+        ],
+        "skinWeight": [
+          "Float32Array",
+          4
+        ]
+      },
+      "vertices": 1041588,
+      "triangles": 1990814,
+      "metric": {
+        "weights": [
+          0.0053295,
+          0.0053295,
+          0.0053295,
+          11.4,
+          11.4,
+          11.4,
+          0.015674999999999998,
+          0.015674999999999998,
+          0.015674999999999998,
+          0.16621200000000003,
+          0.16621200000000003,
+          0.16621200000000003,
+          0.16621200000000003,
+          0.16621200000000003,
+          0.16621200000000003,
+          0.27291600000000005,
+          0.27291600000000005,
+          0.27291600000000005,
+          0.27291600000000005,
+          0.27291600000000005,
+          0.27291600000000005,
+          0.27291600000000005,
+          0.27291600000000005,
+          0.27291600000000005,
+          0.27291600000000005
+        ],
+        "width": 25,
+        "lockBorder": true,
+        "permissive": false,
+        "omittedComponents": false,
+        "locked": 57064,
+        "repairs": 0,
+        "missing": 0,
+        "mergedWedges": 0,
+        "blended": 704187,
+        "handChannels": [
+          "upper",
+          "twist-radius",
+          "twist-ulna",
+          "palm",
+          "cable",
+          "grip",
+          "thumb",
+          "thumb-bend",
+          "index",
+          "index-bend",
+          "middle",
+          "middle-bend",
+          "pinky",
+          "pinky-bend",
+          "ring",
+          "ring-bend"
+        ],
+        "positionalMetric": "planar UV; physical XYZ in attribute metric",
+        "guided": true,
+        "survey": {
+          "opticalPins": 45462,
+          "extraSharp": true,
+          "sharpHash": "5eebf0ba50a537581ba2edfd7906264b23f1836c4541d4d0778cbdb770c3873d",
+          "visibilityHash": "2ca28f61940e770a5b51b618753caabf4430915af1569722584dee606a8c1a1b",
+          "originalBins": [
+            439392,
+            126582,
+            95149,
+            81678,
+            73780,
+            74230,
+            89977,
+            60800
+          ],
+          "retainedBins": [
+            87001,
+            25007,
+            23806,
+            27843,
+            30806,
+            36817,
+            52531,
+            32370
+          ]
+        }
+      },
+      "target": 540000,
+      "retained": 540000,
+      "referenced": 316181,
+      "flatUV": 0,
+      "negativeUV": 540000,
+      "referenceError": 5.560806130233686e-06,
+      "bands50mm": [
+        25324,
+        26507,
+        35651,
+        47825,
+        69113,
+        78765,
+        89505,
+        104320,
+        54404,
+        8586
+      ],
+      "offset": 6480000,
+      "bytes": 6480000,
+      "indexSha": "1c0cf176227585f6bc67e7166c440c99f1d0c7965cbf523d33f7b0426e7a1ffc",
+      "map": "hand"
+    },
+    {
+      "id": "braid",
+      "mesh": 0,
+      "material": "katana_tripo_wrap",
+      "source": "nightglass",
+      "sha": {
+        "position": "3c799054e1bd32783b0984f3189f5bfc7258daa13736a72176acb0ec7d51a2c8",
+        "normal": "27450ac12adb4c387ceb8afd9886be68a81de030be75ca0251ef707a6fb38475",
+        "uv": "3bf29174200607d5f8cab10e4bf18e7aeb41995ef5f139982ba04dc93fa9f398",
+        "index": "8c2b2046eb1f54658a1b43eea696764d428b4e97452046c10ddc89c3bec5ab99"
+      },
+      "layout": {
+        "position": [
+          "Float32Array",
+          3
+        ],
+        "normal": [
+          "Float32Array",
+          3
+        ],
+        "uv": [
+          "Float32Array",
+          2
+        ],
+        "index": [
+          "Uint32Array",
+          1
+        ]
+      },
+      "vertices": 985563,
+      "triangles": 1940624,
+      "metric": {
+        "weights": [
+          0.009061,
+          0.009061,
+          0.009061,
+          16.4,
+          16.4,
+          16.4,
+          0.026649999999999997,
+          0.026649999999999997,
+          0.026649999999999997
+        ],
+        "width": 9,
+        "lockBorder": true,
+        "permissive": false,
+        "omittedComponents": false,
+        "locked": 18328,
+        "repairs": 0,
+        "missing": 0,
+        "mergedWedges": 0,
+        "blended": 0,
+        "handChannels": null,
+        "positionalMetric": "planar UV; physical XYZ in attribute metric",
+        "guided": true,
+        "survey": {
+          "opticalPins": 12337,
+          "extraSharp": true,
+          "sharpHash": "75d1259a170939ff68099166f4d5f77e46c4fb3724f01ade002e9904f9365027",
+          "visibilityHash": "b9f8cb51033a498197612a7bde164843bc3fb432122386bdde50a2215814a4ca",
+          "originalBins": [
+            609540,
+            62074,
+            43601,
+            52697,
+            73841,
+            100330,
+            37981,
+            5499
+          ],
+          "retainedBins": [
+            51695,
+            7518,
+            8288,
+            14388,
+            24282,
+            34637,
+            12933,
+            1722
+          ]
+        }
+      },
+      "target": 280424,
+      "retained": 280424,
+      "referenced": 155463,
+      "flatUV": 0,
+      "negativeUV": 280424,
+      "referenceError": 1.175744637293974e-05,
+      "bands50mm": [
+        81335,
+        63261,
+        37649,
+        20018,
+        61498,
+        16663,
+        0,
+        0,
+        0,
+        0
+      ],
+      "offset": 12960000,
+      "bytes": 3365088,
+      "indexSha": "935349c61522bfe56fa962a41e7f0efcf1e41a63ab68ef41a1710677ff658442",
+      "map": "braid"
+    }
+  ],
+  "normals": [
+    {
+      "id": "hand",
+      "file": "play-hand.bc7",
+      "width": 4096,
+      "height": 4096,
+      "levels": 13,
+      "format": "BC7_UNORM",
+      "mipOrder": "base-first",
+      "flipY": false,
+      "bytes": 22369648,
+      "sha256": "9243620671da95068ae2fe636e3ff488dc07d316f0785acbee2fe823dec07bec",
+      "originalBC7": "a27562d9565f1bcaaf38495d09299a110179e4208e18c94dbba53fc84ded6dd7",
+      "mips": [
+        {
+          "level": 0,
+          "edge": 4096,
+          "offset": 0,
+          "bytes": 16777216,
+          "sha256": "3ff6d92434840a025b6a4e4c0f534e296332f7588327a7c04644e74f46f20e05",
+          "blocks": {
+            "original": 431688,
+            "slow": 593056,
+            "alpha_slow": 23832
+          },
+          "initialLoss": 1809695928.9401407,
+          "finalLoss": 42651680.01609647
+        },
+        {
+          "level": 1,
+          "edge": 2048,
+          "offset": 16777216,
+          "bytes": 4194304,
+          "sha256": "1ec236c4f97bc72e99976dd2bdaf1fc7fc8b88d37c93190d87ced03b227f7c22",
+          "blocks": {
+            "original": 97676,
+            "slow": 158937,
+            "alpha_slow": 5531
+          },
+          "initialLoss": 418862239.3760426,
+          "finalLoss": 20279370.21328628
+        },
+        {
+          "level": 2,
+          "edge": 1024,
+          "offset": 20971520,
+          "bytes": 1048576,
+          "sha256": "e8ef19d183c39c212fc5549501460991980605cbfce45466db4efc481c334dd3",
+          "blocks": {
+            "original": 20406,
+            "slow": 44123,
+            "alpha_slow": 1007
+          },
+          "initialLoss": 89097449.06281292,
+          "finalLoss": 7492240.988178879
+        },
+        {
+          "level": 3,
+          "edge": 512,
+          "offset": 22020096,
+          "bytes": 262144,
+          "sha256": "1d1f33629b33352a005c416ae002d0d7f202b7e537c5822a30cbedea53228544",
+          "blocks": {
+            "original": 3633,
+            "slow": 12520,
+            "alpha_slow": 231
+          },
+          "initialLoss": 16813181.455695152,
+          "finalLoss": 2119300.2637969255
+        },
+        {
+          "level": 4,
+          "edge": 256,
+          "offset": 22282240,
+          "bytes": 65536,
+          "sha256": "a17c2241d9a0bba634115b5933d678cf4b23657cf0e6bf843f6e363464d0ee44",
+          "blocks": {
+            "original": 805,
+            "slow": 3230,
+            "alpha_slow": 61
+          },
+          "initialLoss": 2376697.133899927,
+          "finalLoss": 442723.87999355793
+        },
+        {
+          "level": 5,
+          "edge": 128,
+          "offset": 22347776,
+          "bytes": 16384,
+          "sha256": "0cf79c3e00dff92197d1f26b13d4c99fc7c8dd4d7e45a5415f424b7ac6297648",
+          "blocks": {
+            "original": 255,
+            "slow": 748,
+            "alpha_slow": 21
+          },
+          "initialLoss": 234988.4965224266,
+          "finalLoss": 77236.79208514094
+        },
+        {
+          "level": 6,
+          "edge": 64,
+          "offset": 22364160,
+          "bytes": 4096,
+          "sha256": "c5e4402027374c4cce39cad7927ea81ce17e5cf088dc5d1ce42d596ad44f517c",
+          "blocks": {
+            "original": 99,
+            "slow": 155,
+            "alpha_slow": 2
+          },
+          "initialLoss": 20611.60945534706,
+          "finalLoss": 11891.909775018692
+        },
+        {
+          "level": 7,
+          "edge": 32,
+          "offset": 22368256,
+          "bytes": 1024,
+          "sha256": "7a1e8c72f22aec532a80b3faed6b2075f04b12d203e53d47031c77be4e359d5e",
+          "blocks": {
+            "original": 38,
+            "slow": 26,
+            "alpha_slow": 0
+          },
+          "initialLoss": 1603.9672060012817,
+          "finalLoss": 1247.0845460891724
+        },
+        {
+          "level": 8,
+          "edge": 16,
+          "offset": 22369280,
+          "bytes": 256,
+          "sha256": "9c2ebaa8eca1030f855d5681a331b6b40e0066a277a05194f9f4d38df99ae1c7",
+          "blocks": {
+            "original": 10,
+            "slow": 6,
+            "alpha_slow": 0
+          },
+          "initialLoss": 103.92765045166016,
+          "finalLoss": 91.55826139450073
+        },
+        {
+          "level": 9,
+          "edge": 8,
+          "offset": 22369536,
+          "bytes": 64,
+          "sha256": "717a3efd97d5c8d39d2878b1e1f9d76ab80747f445d800faf3cce982ef6958c4",
+          "blocks": {
+            "original": 4,
+            "slow": 0,
+            "alpha_slow": 0
+          },
+          "initialLoss": 2.2626678943634033,
+          "finalLoss": 2.2626678943634033
+        },
+        {
+          "level": 10,
+          "edge": 4,
+          "offset": 22369600,
+          "bytes": 16,
+          "sha256": "b4f0f6066a754d3f9df0e3553c04c09fcba69ded86409eb8153fe48353091e9c",
+          "blocks": {
+            "original": 1,
+            "slow": 0,
+            "alpha_slow": 0
+          },
+          "initialLoss": 0.0,
+          "finalLoss": 0.0
+        },
+        {
+          "level": 11,
+          "edge": 2,
+          "offset": 22369616,
+          "bytes": 16,
+          "sha256": "88dfa985e61e76e53ef92d8828cea37df31b1c32d8e1db3482468ba8a50134fc",
+          "blocks": {
+            "original": 1,
+            "slow": 0,
+            "alpha_slow": 0
+          },
+          "initialLoss": 0.0,
+          "finalLoss": 0.0
+        },
+        {
+          "level": 12,
+          "edge": 1,
+          "offset": 22369632,
+          "bytes": 16,
+          "sha256": "f7422123b3aaab30dc6b42e3c3c0fbb9b773ef6dfbff6115215a283137ada6dc",
+          "blocks": {
+            "original": 1,
+            "slow": 0,
+            "alpha_slow": 0
+          },
+          "initialLoss": 0.0,
+          "finalLoss": 0.0
+        }
+      ]
+    },
+    {
+      "id": "braid",
+      "file": "play-braid.bc7",
+      "width": 4096,
+      "height": 4096,
+      "levels": 13,
+      "format": "BC7_UNORM",
+      "mipOrder": "base-first",
+      "flipY": false,
+      "bytes": 22369648,
+      "sha256": "835f6368810d33d411d1cd339272886e53084d4c37c3f28302922d33e79069eb",
+      "originalBC7": "0d837f8dc69729c30e3460350419752e26844f7c38b6a0ba0140076cf7b688fa",
+      "mips": [
+        {
+          "level": 0,
+          "edge": 4096,
+          "offset": 0,
+          "bytes": 16777216,
+          "sha256": "a8f072db89cb5922937152db1e3a1395de0879aeaeae689903eab4db91bf2d42",
+          "blocks": {
+            "original": 426725,
+            "slow": 593654,
+            "alpha_slow": 28197
+          },
+          "initialLoss": 1025596620.5336738,
+          "finalLoss": 14667973.644600987
+        },
+        {
+          "level": 1,
+          "edge": 2048,
+          "offset": 16777216,
+          "bytes": 4194304,
+          "sha256": "ed40ded233ec18896d3ecd30fbbe10ecbd74ea9cdf3120f4f7c3072273e7bb26",
+          "blocks": {
+            "original": 99661,
+            "slow": 156282,
+            "alpha_slow": 6201
+          },
+          "initialLoss": 246794722.2804762,
+          "finalLoss": 6695771.259839267
+        },
+        {
+          "level": 2,
+          "edge": 1024,
+          "offset": 20971520,
+          "bytes": 1048576,
+          "sha256": "efce5b407eba5369e447bd9019d575ab033079c30897466dcff0a4dd4fc8b015",
+          "blocks": {
+            "original": 22482,
+            "slow": 41902,
+            "alpha_slow": 1152
+          },
+          "initialLoss": 54728413.09506154,
+          "finalLoss": 2584808.949419111
+        },
+        {
+          "level": 3,
+          "edge": 512,
+          "offset": 22020096,
+          "bytes": 262144,
+          "sha256": "cb04a317f1b0462ec1657dbe039031525fa263911584c517fbc1cdbeedc627e3",
+          "blocks": {
+            "original": 4744,
+            "slow": 11411,
+            "alpha_slow": 229
+          },
+          "initialLoss": 10388020.766594648,
+          "finalLoss": 790415.4118390679
+        },
+        {
+          "level": 4,
+          "edge": 256,
+          "offset": 22282240,
+          "bytes": 65536,
+          "sha256": "a90505f3e490a49fd683b9aa59cf6be8ef10482d1ce9f772366690b4b063cfbc",
+          "blocks": {
+            "original": 1013,
+            "slow": 3000,
+            "alpha_slow": 83
+          },
+          "initialLoss": 1542973.515105486,
+          "finalLoss": 177964.00698706508
+        },
+        {
+          "level": 5,
+          "edge": 128,
+          "offset": 22347776,
+          "bytes": 16384,
+          "sha256": "9fa7499860dee0bfde3e52d2b74a38d893b13f76dd46b0df7123c7221b442f67",
+          "blocks": {
+            "original": 206,
+            "slow": 800,
+            "alpha_slow": 18
+          },
+          "initialLoss": 196745.76327741146,
+          "finalLoss": 32095.786931991577
+        },
+        {
+          "level": 6,
+          "edge": 64,
+          "offset": 22364160,
+          "bytes": 4096,
+          "sha256": "3ba6655141a28148e9f76fe4021d8bfcf4fa1c591606cf7a5058f25003337163",
+          "blocks": {
+            "original": 52,
+            "slow": 200,
+            "alpha_slow": 4
+          },
+          "initialLoss": 22091.016983270645,
+          "finalLoss": 6075.300097465515
+        },
+        {
+          "level": 7,
+          "edge": 32,
+          "offset": 22368256,
+          "bytes": 1024,
+          "sha256": "59ab86debfc0e2c2ec0d491ec01d3d3c7289922b1abde7e644ffe3fd70629249",
+          "blocks": {
+            "original": 22,
+            "slow": 41,
+            "alpha_slow": 1
+          },
+          "initialLoss": 1712.4698596000671,
+          "finalLoss": 920.3978848457336
+        },
+        {
+          "level": 8,
+          "edge": 16,
+          "offset": 22369280,
+          "bytes": 256,
+          "sha256": "8beff0c6f2822490d34280850bb6472cf9c22e640914aa5042b5bead762c6945",
+          "blocks": {
+            "original": 6,
+            "slow": 10,
+            "alpha_slow": 0
+          },
+          "initialLoss": 147.20895910263062,
+          "finalLoss": 118.90312337875366
+        },
+        {
+          "level": 9,
+          "edge": 8,
+          "offset": 22369536,
+          "bytes": 64,
+          "sha256": "2bc2009ceb6a4ae55ca25f9079e6cb81771aa925ab42a421d96e1252b2d94256",
+          "blocks": {
+            "original": 2,
+            "slow": 2,
+            "alpha_slow": 0
+          },
+          "initialLoss": 16.8687744140625,
+          "finalLoss": 11.129373788833618
+        },
+        {
+          "level": 10,
+          "edge": 4,
+          "offset": 22369600,
+          "bytes": 16,
+          "sha256": "cd22c7e2628d59970e1c366b069b0e1d1490d7e9767225f8fc12b23a99c57f72",
+          "blocks": {
+            "original": 1,
+            "slow": 0,
+            "alpha_slow": 0
+          },
+          "initialLoss": 0.0,
+          "finalLoss": 0.0
+        },
+        {
+          "level": 11,
+          "edge": 2,
+          "offset": 22369616,
+          "bytes": 16,
+          "sha256": "1c85a485e7341b9ac232452aa5662f9c7507a8c6382ac8ea93d1c52a4d635ed1",
+          "blocks": {
+            "original": 1,
+            "slow": 0,
+            "alpha_slow": 0
+          },
+          "initialLoss": 0.0,
+          "finalLoss": 0.0
+        },
+        {
+          "level": 12,
+          "edge": 1,
+          "offset": 22369632,
+          "bytes": 16,
+          "sha256": "0687e2dfddaa7a7a4a7edeb52a1eac93efd79df547f2362e094ccf968cdbc5eb",
+          "blocks": {
+            "original": 1,
+            "slow": 0,
+            "alpha_slow": 0
+          },
+          "initialLoss": 0.0,
+          "finalLoss": 0.0
+        }
+      ]
+    }
+  ],
+  "addedBytes": 61064384,
+  "addedMiB": 58.2355
+}
