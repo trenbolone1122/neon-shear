@@ -1,0 +1,48 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "query": "?manual&seed=sluice&nohud&mute&quality=high&scale=1&districtVfx",
+  "require": {
+    "maxErrors": 0,
+    "state": {
+      "modules.world.validation.valid": true,
+      "modules.world.validation.maxSpacing": ["<=",60],
+      "modules.world.validation.banks": 16,
+      "modules.world.spawnCount": 69,
+      "modules.world.vertexBufferIssues": 0,
+      "modules.vfx.dropped": 0
+    }
+  },
+  "shots": [
+    {
+      "name":"p07-street",
+      "calls":[["scout.cut"],["world.aim",81,-0.276,1.62,0.853,0.671,4.172,32.661,69]],
+      "advance":551,"snap":8
+    },
+    {
+      "name":"p16-water",
+      "calls":[["scout.cut"],["world.aim",81,-4.865,1.62,4.183,-7.273,3.596,26.338,67]],
+      "advance":632,"snap":8
+    },
+    {
+      "name":"p05-gate",
+      "calls":[["scout.cut"],["world.aim",80,-0.912,1.62,-3.187,-1.278,4.763,24.473,70]],
+      "advance":533,"snap":8
+    },
+    {
+      "name":"p13-dash",
+      "calls":[["scout.cut"],["world.aim",84,0.871,1.62,-1.834,1.324,2.276,22.923,70]],
+      "advance":605,"snap":8
+    },
+    {
+      "name":"e12-return",
+      "calls":[["scout.cut"],["world.aim",36,5.927,1.62,31.657,-2.789,5.837,4.437,69]],
+      "advance":517,"snap":8
+    },
+    {
+      "name":"l16-under",
+      "calls":[["scout.cut"],["world.aim",44,3.349,1.62,31.582,0.149,4.373,4.217,75]],
+      "advance":644,"snap":8
+    }
+  ]
+}

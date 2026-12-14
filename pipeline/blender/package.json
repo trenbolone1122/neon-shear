@@ -1,0 +1,14 @@
+{
+  "name": "neon-shear-offline-asset-pipeline",
+  "private": true,
+  "type": "module",
+  "description": "Offline texture encoding, mesh compression and validation; never included in the runtime.",
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "basis_universal": "1.16.4-1",
+    "meshoptimizer": "1.3.0",
+    "sharp": "0.34.5"
+  }
+}

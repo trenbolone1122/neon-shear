@@ -1,0 +1,111 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "query": "?manual&seed=sluice&nohud&mute&quality=high&scale=1&districtVfx",
+  "require": {
+    "maxErrors": 0,
+    "state": {
+      "modules.world.validation.valid": true,
+      "modules.world.validation.maxSpacing": [
+        "<=",
+        60
+      ],
+      "modules.world.validation.banks": 16,
+      "modules.world.spawnCount": 69,
+      "modules.world.vertexBufferIssues": 0,
+      "modules.vfx.dropped": 0
+    }
+  },
+  "shots": [
+    {
+      "name": "d01-saffron-arcade",
+      "calls": [["scout.cut"],["world.aim",8,-0.512,1.62,8.074,0.197,2.671,25.681,69]],
+      "advance": 497,
+      "snap": 8
+    },
+    {
+      "name": "s02-sill",
+      "calls": [["scout.cut"],["world.aim",7,-0.679,1.62,6.15,0.216,1.761,14.213,68]],
+      "advance": 506,
+      "snap": 8
+    },
+    {
+      "name": "s03-door",
+      "calls": [["scout.cut"],["world.aim",7,0.258,1.62,20.448,-0.314,2.941,39.813,69]],
+      "advance": 515,
+      "snap": 8
+    },
+    {
+      "name": "s04-walk",
+      "calls": [["scout.cut"],["world.aim",8,2.683,1.62,15.592,-1.213,3.59,28.181,71]],
+      "advance": 524,
+      "snap": 8
+    },
+    {
+      "name": "s05-vestibule",
+      "calls": [["scout.cut"],["world.aim",8,0.518,1.62,1.615,-0.288,3.313,23.339,67]],
+      "advance": 533,
+      "snap": 8
+    },
+    {
+      "name": "s06-cookshop",
+      "calls": [["scout.cut"],["world.aim",8,-3.627,1.62,4.231,-7.751,2.085,9.814,63]],
+      "advance": 542,
+      "snap": 8
+    },
+    {
+      "name": "s07-outer",
+      "calls": [["scout.cut"],["world.aim",9,-0.718,1.62,1.928,0.381,3.934,23.465,68]],
+      "advance": 551,
+      "snap": 8
+    },
+    {
+      "name": "s08-gap",
+      "calls": [["scout.cut"],["world.aim",9,-1.21,1.62,18.674,1.94,0.739,39.167,76]],
+      "advance": 560,
+      "snap": 8
+    },
+    {
+      "name": "s09-relief",
+      "calls": [["scout.cut"],["world.aim",10,-16.059,1.62,-4.769,-14.182,2.541,12.008,70]],
+      "advance": 569,
+      "snap": 8
+    },
+    {
+      "name": "s10-hall",
+      "calls": [["scout.cut"],["world.aim",11,-1.541,1.62,5.585,0.996,4.57,24.16,75]],
+      "advance": 578,
+      "snap": 8
+    },
+    {
+      "name": "s11-galley",
+      "calls": [["scout.cut"],["world.aim",11,4.381,1.62,14.376,11.611,2.327,17.413,68]],
+      "advance": 587,
+      "snap": 8
+    },
+    {
+      "name": "s12-kitchen",
+      "calls": [["scout.cut"],["world.aim",11,-8.138,1.62,20.913,-11.846,1.968,22.747,68]],
+      "advance": 596,
+      "snap": 8
+    },
+    {
+      "name": "s13-return",
+      "calls": [["scout.cut"],["world.aim",11,3.331,1.62,35.961,-1.897,4.823,13.938,71]],
+      "advance": 605,
+      "snap": 8
+    },
+    {
+      "name": "s14-exit",
+      "calls": [["scout.cut"],["world.aim",12,1.336,1.62,8.441,-0.923,3.374,25.15,72]],
+      "advance": 614,
+      "snap": 8
+    },
+    {
+      "name": "s15-banquet",
+      "calls": [["scout.cut"],["world.aim",11,-0.317,1.62,0.991,0.622,5.483,25.266,66]],
+      "advance": 623,
+      "snap": 8
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "query": "?manual&seed=sluice&nohud&mute&quality=high&scale=1&districtVfx",
+  "require": {
+    "maxErrors": 0,
+    "state": {
+      "modules.world.validation.valid": true,
+      "modules.world.validation.maxSpacing": [
+        "<=",
+        60
+      ],
+      "modules.world.validation.banks": 16,
+      "modules.world.spawnCount": 69,
+      "modules.world.vertexBufferIssues": 0,
+      "modules.vfx.dropped": 0
+    }
+  },
+  "shots": [
+    {
+      "name": "f23-leap",
+      "calls": [
+        [
+          "scout.cut"
+        ],
+        [
+          "world.aim",
+          61,
+          0.983,
+          1.62,
+          -0.14,
+          0.271,
+          6.829,
+          34.488,
+          68
+        ]
+      ],
+      "advance": 710,
+      "snap": 8
+    },
+    {
+      "name": "f10-trough",
+      "calls": [
+        [
+          "scout.cut"
+        ],
+        [
+          "world.aim",
+          61,
+          -0.328,
+          1.62,
+          16.271,
+          0.423,
+          13.527,
+          34.661,
+          73
+        ]
+      ],
+      "advance": 593,
+      "snap": 8
+    },
+    {
+      "name": "f11-ladle",
+      "calls": [
+        [
+          "scout.cut"
+        ],
+        [
+          "world.aim",
+          61,
+          -4.614,
+          1.62,
+          27.469,
+          -9.571,
+          5.476,
+          35.817,
+          71
+        ]
+      ],
+      "advance": 602,
+      "snap": 8
+    },
+    {
+      "name": "f13-return",
+      "calls": [
+        [
+          "scout.cut"
+        ],
+        [
+          "world.aim",
+          61,
+          -2.973,
+          1.62,
+          39.281,
+          3.371,
+          6.128,
+          13.111,
+          73
+        ]
+      ],
+      "advance": 620,
+      "snap": 8
+    },
+    {
+      "name": "f03-bearing",
+      "calls": [
+        [
+          "scout.cut"
+        ],
+        [
+          "world.aim",
+          57,
+          2.441,
+          1.62,
+          0.14,
+          5.617,
+          2.131,
+          3.937,
+          63
+        ]
+      ],
+      "advance": 530,
+      "snap": 8
+    },
+    {
+      "name": "f14-quench",
+      "calls": [
+        [
+          "scout.cut"
+        ],
+        [
+          "world.aim",
+          62,
+          2.441,
+          1.62,
+          6.319,
+          -2.514,
+          4.031,
+          23.517,
+          74
+        ]
+      ],
+      "advance": 629,
+      "snap": 8
+    },
+    {
+      "name": "f12-hot-metal",
+      "calls": [
+        [
+          "scout.cut"
+        ],
+        [
+          "world.aim",
+          61,
+          6.473,
+          1.62,
+          31.976,
+          9.84,
+          3.193,
+          35.637,
+          64
+        ]
+      ],
+      "advance": 611,
+      "snap": 8
+    },
+    {
+      "name": "f22-casting",
+      "calls": [
+        [
+          "scout.cut"
+        ],
+        [
+          "world.aim",
+          61,
+          -0.691,
+          1.62,
+          1.661,
+          -0.077,
+          5.818,
+          33.219,
+          72
+        ]
+      ],
+      "advance": 701,
+      "snap": 8
+    },
+    {
+      "name": "d01-saffron-arcade",
+      "calls": [["scout.cut"],["world.aim",8,-0.512,1.62,8.074,0.197,2.671,25.681,69]],
+      "advance": 497,
+      "snap": 8
+    }
+  ]
+}

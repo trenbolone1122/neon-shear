@@ -1,0 +1,30 @@
+{
+  "width":1920,
+  "height":1080,
+  "fps":30,
+  "query":"?manual&seed=sluice&quality=high&mute",
+  "require":{"maxErrors":0,"backend":"webgpu"},
+  "clips":[
+    {
+      "name":"wall-left","frames":67,
+      "calls":[["ui.hud",false],["player.place",-1.455,0,-75,0,-0.089,0,0,-15]],
+      "script":[
+        {"at":0,"action":"forward","value":1,"hold":1.9833333333333334},
+        {"at":0.08333333333333333,"action":"jump","value":1,"hold":0.09},
+        {"at":0.9133333333333333,"action":"jump","value":1,"hold":0.09}
+      ]
+    },
+    {
+      "name":"inspection_study","frames":174,
+      "calls":[["ui.restart"],["ui.hud",false],["player.place",0,0,0,0,-0.082],["player.inspect","study"]]
+    },
+    {
+      "name":"inspection_flourish","frames":81,
+      "calls":[["ui.restart"],["ui.hud",false],["player.place",0,0,0,0,-0.082],["player.inspect","flourish"]]
+    },
+    {
+      "name":"inspection_orbit","frames":264,
+      "calls":[["ui.restart"],["ui.hud",false],["player.place",0,0,0,0,-0.082],["player.inspect","orbit"]]
+    }
+  ]
+}

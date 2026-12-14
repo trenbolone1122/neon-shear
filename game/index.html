@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030910">
+  <title>NEON SHEAR</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/ui/visor.css">
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" class="definitions" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="signature" viewBox="0 0 570 94">
+        <g transform="translate(21 9) skewX(-13)" fill="currentColor" fill-rule="evenodd">
+          <path d="M0 74V0h15l26 45V0h15v74H41L15 29v45zm65 0V0h49v14H81v14h29v14H81v18h34v14zm58-9V9l10-9h38l9 9v56l-10 9h-37zm16-7 2 2h21l2-2V16l-2-2h-21l-2 2zm50 16V0h15l26 45V0h15v74h-15l-26-45v45z"/>
+          <g fill="#eafaff">
+            <path d="M268 74V60h37l2-2V46l-2-2h-28l-9-9V9l9-9h45v14h-36l-2 2v12l2 2h28l9 9v26l-9 9zm64 0V0h16v29h23V0h16v74h-16V43h-23v31zm64 0V0h49v14h-33v14h29v14h-29v18h34v14zm52 0 20-74h23l20 74h-17l-4-16h-21l-4 16zm24-30h15l-7.5-31zm43 30V0h40l10 10v28l-9 8 10 28h-17l-8-25h-10v25zm16-39h16l2-2V16l-2-2h-16z" transform="translate(0 0) scale(.967 1)"/>
+          </g>
+          <path d="m246 84 11-94h3l-7 94z" fill="#ff692d"/>
+        </g>
+      </symbol>
+      <symbol id="cartouche" viewBox="0 0 50 50">
+        <path fill="currentColor" d="M0 42 21 4h10L9 42zm18 0L39 4h9L27 42z"/>
+        <path fill="#ff6c28" d="M13 44 34 6h2L15 44z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <canvas id="game" tabindex="0" aria-label="NEON SHEAR game. Escape to pause and configure controls."></canvas>
+
+  <section id="visor" hidden aria-label="Run status">
+    <div id="cross" class="centre"><i></i><i></i><b></b></div>
+    <div id="confirm" class="centre" hidden><i></i><i></i></div>
+    <div id="danger" class="centre" hidden><i></i></div>
+    <div id="ripple" class="centre" hidden><i></i></div>
+    <div id="injury" class="centre" hidden aria-hidden="true">
+      <svg viewBox="0 0 204 46" fill="none">
+        <path d="M3 39Q42 10 84 6L88 12Q44 16 3 39M201 39Q162 10 120 6L116 12Q160 16 201 39" fill="currentColor"/>
+        <path d="M86 5Q102 2 118 5L102 20Z" fill="#ffead1"/>
+        <path d="M34 32Q57 20 89 17M115 17Q147 20 170 32" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    </div>
+    <div id="sector">
+      <svg aria-hidden="true"><use href="#cartouche"/></svg>
+      <div><strong id="district-name"></strong><small id="gate-name"></small></div>
+    </div>
+    <div id="timing"><time id="clock">00:00.00</time><small id="kills"></small>
+      <small id="exit-state" hidden></small><small id="perf" hidden></small></div>
+    <div id="pace">
+      <div id="mode"></div>
+      <span id="velocity">00</span><small>M/S</small>
+      <div id="charge"><div id="energy"></div></div>
+      <span id="ability"></span>
+    </div>
+    <div id="now" role="status" hidden></div>
+    <div id="frame-look" role="status" hidden>Mouse capture is off in this preview. Move the mouse to look. Hold at an edge to keep turning.</div>
+    <div id="directive" hidden><kbd id="active-key"></kbd><span id="instruction"></span></div>
+    <div id="anchor" hidden><span id="distance"></span></div>
+  </section>
+
+  <section id="front" class="sheet" hidden>
+    <div class="frame">
+      <div class="serial"><i></i> Sluice Twelve <span>/</span> Ion Wharf</div>
+      <h1><svg role="img" aria-label="NEON SHEAR" viewBox="0 0 570 94"><use href="#signature"/></svg></h1>
+      <div class="menu">
+        <button type="button" id="start" class="primary">Enter district <span>Enter</span></button>
+        <button type="button" id="open-options">Settings &amp; controls</button>
+      </div>
+      <div class="brief" id="entry-progress" role="status" aria-atomic="true" tabindex="-1">One hit ends a run. Each gate brings you back.</div>
+      <p id="adapter-notice" role="status" hidden></p>
+    </div>
+  </section>
+
+  <section class="sheet" id="graphics-resumed" aria-label="Graphics restored" hidden>
+    <div class="frame">
+      <div class="serial"><i></i> Graphics reset</div>
+      <h2 id="resume-where"></h2>
+      <div class="menu"><button type="button" id="resume-graphics" class="primary">Resume <span>Enter</span></button></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="graphics-disconnected" role="alertdialog" aria-modal="true"
+           aria-labelledby="graphics-title" aria-describedby="graphics-instruction" hidden>
+    <div class="frame">
+      <div class="serial"><i></i> NEON SHEAR <span>/</span> Graphics</div>
+      <h2 id="graphics-title">Graphics reset</h2>
+      <p id="graphics-instruction">Your graphics device stopped responding. Retry to reopen the district from your last gate.</p>
+      <div class="menu"><button type="button" id="graphics-retry" class="primary">Retry <span>Enter</span></button></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="pause-screen" aria-label="Paused" hidden>
+    <div class="frame">
+      <div class="serial"><i></i> Sluice Twelve <span>/</span> <span id="at-gate"></span></div>
+      <h2>Paused</h2>
+      <div class="menu">
+        <button type="button" id="resume" class="primary">Resume <span>Esc</span></button>
+        <button type="button" id="resume-gate">Replay gate</button>
+        <button type="button" id="open-settings">Settings &amp; controls</button>
+        <button type="button" id="start-over">Restart district</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="options" aria-label="Settings" hidden>
+    <div class="preferences">
+      <div class="serial"><i></i> NEON SHEAR <span>/</span> Settings</div>
+      <div class="tabs" role="group" aria-label="Settings page">
+        <button type="button" id="tune-page" aria-pressed="true">Preferences</button>
+        <button type="button" id="keys-page" aria-pressed="false">Controls</button>
+      </div>
+      <div class="scroll">
+        <div id="tune"></div>
+        <div id="keys" hidden></div>
+      </div>
+      <div id="conflict" role="status"></div>
+      <div class="settings-footer">
+        <button type="button" id="close-options" class="primary">Back <span>Esc</span></button>
+        <button type="button" id="restore-defaults">Restore defaults</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="finish" hidden>
+    <div class="frame">
+      <div class="serial"><i></i> Sluice Twelve <span>/</span> The Last Dynamo</div>
+      <h2>District clear</h2>
+      <p id="result"></p>
+      <div class="menu"><button type="button" id="again" class="primary">Run again <span>Enter</span></button></div>
+    </div>
+  </section>
+
+  <section id="kiln-boot" aria-label="Starting NEON SHEAR" aria-busy="true">
+    <div class="load">
+      <svg aria-label="NEON SHEAR" role="img" viewBox="0 0 570 94"><use href="#signature"/></svg>
+      <div class="loader" role="progressbar" aria-label="Game setup"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div data-bar></div></div>
+      <div class="load-label"><span data-label role="status" aria-live="polite">Connecting</span><span data-percent>0%</span></div>
+      <div data-assets aria-label="Game file data" aria-live="off">
+        <span data-loaded></span><span data-files></span>
+      </div>
+      <div data-note role="status"></div>
+      <div id="software-notice" role="dialog" tabindex="-1" aria-labelledby="software-title"
+           aria-describedby="software-help software-fallback" hidden>
+        <h2 id="software-title">GPU acceleration required</h2>
+        <p id="software-help">Your browser is using software rendering. Open the browser’s system settings, turn on “Use graphics acceleration when available”, then restart the browser and reopen the game.</p>
+        <p id="software-fallback">Without GPU acceleration, this tab may freeze for several minutes, even on Low.</p>
+        <button type="button" id="software-continue" aria-describedby="software-fallback">Try anyway</button>
+      </div>
+    </div>
+  </section>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

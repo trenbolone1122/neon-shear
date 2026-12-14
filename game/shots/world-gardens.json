@@ -1,0 +1,126 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "query": "?manual&seed=sluice&nohud&mute&quality=high&scale=1&districtVfx",
+  "require": {
+    "maxErrors": 0,
+    "state": {
+      "modules.world.validation.valid": true,
+      "modules.world.validation.banks": 16,
+      "modules.world.spawnCount": 69,
+      "modules.world.vertexBufferIssues": 0,
+      "modules.vfx.dropped": 0
+    }
+  },
+  "shots": [
+    {
+      "name": "50-customs-tree",
+      "calls": [
+        ["scout.cut"],["world.survey"],
+        ["world.fly",1.1,1.62,-43.39,6.7,3.22,-49.5,64]
+      ],
+      "advance": 620,
+      "snap": 9,
+      "expect": {
+        "modules.world.survey.misses": 0,
+        "modules.world.survey.grappleChecks": 84,
+        "modules.vfx.petals.live": [">",64]
+      }
+    },
+    {
+      "name": "51-customs-low-bough",
+      "calls": [
+        ["scout.cut"],["world.aim",2,4.38,1.62,6.03,6.34,2.54,8.21,67]
+      ],
+      "advance": 364,
+      "snap": 6
+    },
+    {
+      "name": "52-rail-planting",
+      "calls": [
+        ["scout.cut"],["world.aim",22,0,1.62,6.15,-4.53,3.22,13.49,63]
+      ],
+      "advance": 353,
+      "snap": 6
+    },
+    {
+      "name": "53-relay-pair",
+      "calls": [
+        ["scout.cut"],["world.aim",36,-7.26,1.62,1.91,-10.31,3.54,9.16,66]
+      ],
+      "advance": 425,
+      "snap": 6
+    },
+    {
+      "name": "54-west-cherries",
+      "calls": [
+        ["scout.cut"],["world.aim",81,-7.39,1.62,1.46,-11.83,3.38,12.89,63]
+      ],
+      "advance": 444,
+      "snap": 8
+    },
+    {
+      "name": "55-east-cherries",
+      "calls": [
+        ["scout.cut"],["world.aim",81,9.61,1.62,13.86,12.77,3.06,20.27,66]
+      ],
+      "advance": 425,
+      "snap": 6
+    },
+    {
+      "name": "56-terrace-close",
+      "calls": [
+        ["scout.cut"],["world.aim",79,-4.87,1.62,17.32,-6.17,2.77,18.96,69]
+      ],
+      "advance": 416,
+      "snap": 6
+    },
+    {
+      "name": "57-petal-carpet",
+      "calls": [
+        ["scout.cut"],["world.aim",2,4.65,1.62,6.7,7.3,0.61,8.52,61]
+      ],
+      "advance": 591,
+      "snap": 6
+    },
+    {
+      "name": "58-bough-burst",
+      "calls": [
+        ["scout.cut"],["world.aim",2,4.38,1.62,6.03,6.34,2.54,8.21,67],
+        ["scout.fracture",2,"cherryBough"]
+      ],
+      "advance": 135,
+      "snap": 3,
+      "expect": {
+        "modules.world.broken": 1,
+        "modules.vfx.props.cherryBough": 1
+      }
+    },
+    {
+      "name": "59-canopy-structure",
+      "calls": [
+        ["world.resetProps"],["scout.cut"],["world.aim",2,6.57,1.62,7.26,8.1,3.6,8.51,78]
+      ],
+      "advance": 387,
+      "snap": 8
+    },
+    {
+      "name": "33-lift-court",
+      "calls": [["scout.cut"],["world.fly",5.36346,1.62322,-103.94184,5.36346,-0.02985,-123.94184,72.51924]],
+      "advance": 2600,
+      "snap": 8
+    },
+    {
+      "name": "47-runoff-window",
+      "calls": [["scout.cut"],["world.aim",5,0.627,1.748,16.115,-16.785,3.287,7.51,65.39]],
+      "advance": 850,
+      "snap": 8
+    },
+    {
+      "name": "41-office",
+      "calls": [["scout.cut"],["world.aim",4,6.122,1.62,18.371,14.81,2.396,17.135,55.04]],
+      "advance": 950,
+      "snap": 8
+    }
+  ]
+}

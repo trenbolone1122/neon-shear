@@ -1,0 +1,52 @@
+{
+  "width":1920, "height":1080, "fps":30,
+  "query":"?manual&seed=sluice&quality=high&mute&nohud",
+  "require":{
+    "maxErrors":0, "backend":"webgpu",
+    "state":{
+      "modules.world.validation.valid":true,
+      "modules.player.fixed":["near",0.008333333333333333,1e-9],
+      "modules.player.viewmodel.bones":64,
+      "modules.player.viewmodel.bindError":["<",0.00001],
+      "modules.player.viewmodel.visible":true,
+      "modules.player.deaths":0,
+      "modules.ui.screen":"run",
+      "modules.ui.visible":false
+    }
+  },
+  "shots":[
+    {
+      "name":"01-ready",
+      "calls":[["ui.hud",false]], "advance":1150, "snap":1,
+      "expect":{"modules.player.motion.clip":"idle","modules.player.grounded":true}
+    },
+    {
+      "name":"02-plant",
+      "calls":[["player.place",-1.455,0,-76.556,0,-0.11,0,0,-15]],
+      "input":{"jump":1,"forward":1}, "advance":520, "snap":1,
+      "expect":{"modules.player.state":"wallrun","modules.player.motion.clip":"wallL","modules.player.movement.wall.side":-1}
+    },
+    {
+      "name":"03-lean",
+      "input":{"forward":1}, "advance":300, "snap":1,
+      "expect":{"modules.player.state":"wallrun","modules.player.motion.clip":"wallL","modules.player.movement.wall.elapsed":[">",0.72]}
+    },
+    {
+      "name":"04-follow",
+      "calls":[["ui.restart"],["ui.hud",false],["player.place",0,0,0,0,-0.082],["player.attack","slashL"]],
+      "advance":267, "snap":1,
+      "expect":{"modules.player.motion.clip":"slashL","modules.player.motion.seconds":["near",0.266667,0.0002]}
+    },
+    {
+      "name":"05-lift",
+      "calls":[["ui.restart"],["ui.hud",false],["player.place",0,0,0,0,-0.082],["player.inspect","study"]],
+      "advance":250, "snap":1,
+      "expect":{"modules.player.motion.clip":"inspectStudy","modules.player.motion.seconds":["near",0.25,0.0002]}
+    },
+    {
+      "name":"06-study",
+      "advance":975, "snap":1,
+      "expect":{"modules.player.motion.clip":"inspectStudy","modules.player.motion.seconds":["near",1.225,0.0002]}
+    }
+  ]
+}

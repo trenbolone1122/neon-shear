@@ -1,0 +1,165 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "query": "?manual&seed=sluice&nohud&mute&quality=high&scale=1&districtVfx",
+  "require": {
+    "maxErrors": 0,
+    "state": {
+      "modules.world.validation.valid": true,
+      "modules.world.validation.maxSpacing": [
+        "<=",
+        60
+      ],
+      "modules.world.validation.banks": 16,
+      "modules.world.spawnCount": 69,
+      "modules.world.vertexBufferIssues": 0,
+      "modules.vfx.dropped": 0
+    }
+  },
+  "shots": [
+    {
+      "name": "d07-flux-foundry",
+      "calls": [["scout.cut"],["world.aim",61,-0.778,1.62,0.261,-0.127,7.972,35.841,72]],
+      "advance": 512,
+      "snap": 8
+    },
+    {
+      "name": "f02-squeeze",
+      "calls": [["scout.cut"],["world.aim",56,0.871,1.62,1.824,-0.167,1.244,15.726,71]],
+      "advance": 521,
+      "snap": 8
+    },
+    {
+      "name": "f03-bearing",
+      "calls": [["scout.cut"],["world.aim",57,2.441,1.62,0.14,5.617,2.131,3.937,63]],
+      "advance": 530,
+      "snap": 8
+    },
+    {
+      "name": "f04-hot-roll",
+      "calls": [["scout.cut"],["world.aim",57,0.327,1.62,2.215,-0.349,2.393,23.173,70]],
+      "advance": 539,
+      "snap": 8
+    },
+    {
+      "name": "f05-press",
+      "calls": [["scout.cut"],["world.aim",58,-0.872,1.62,3.114,-0.642,9.889,28.763,72]],
+      "advance": 548,
+      "snap": 8
+    },
+    {
+      "name": "f06-split",
+      "calls": [["scout.cut"],["world.aim",59,-1.173,1.62,5.812,0.418,4.616,32.688,68]],
+      "advance": 557,
+      "snap": 8
+    },
+    {
+      "name": "f07-edge",
+      "calls": [["scout.cut"],["world.aim",60,-1.176,1.62,-1.532,0.081,7.891,38.967,68]],
+      "advance": 566,
+      "snap": 8
+    },
+    {
+      "name": "f08-relief",
+      "calls": [["scout.cut"],["world.aim",60,16.358,1.62,-4.973,15.193,1.833,10.183,75]],
+      "advance": 575,
+      "snap": 8
+    },
+    {
+      "name": "f09-throat",
+      "calls": [["scout.cut"],["world.aim",61,1.024,1.62,6.679,-0.351,7.377,32.218,73]],
+      "advance": 584,
+      "snap": 8
+    },
+    {
+      "name": "f10-trough",
+      "calls": [["scout.cut"],["world.aim",61,-0.328,1.62,16.271,0.423,13.527,34.661,73]],
+      "advance": 593,
+      "snap": 8
+    },
+    {
+      "name": "f11-ladle",
+      "calls": [["scout.cut"],["world.aim",61,-4.614,1.62,27.469,-9.571,5.476,35.817,71]],
+      "advance": 602,
+      "snap": 8
+    },
+    {
+      "name": "f12-hot-metal",
+      "calls": [["scout.cut"],["world.aim",61,6.473,1.62,31.976,9.84,3.193,35.637,64]],
+      "advance": 611,
+      "snap": 8
+    },
+    {
+      "name": "f13-return",
+      "calls": [["scout.cut"],["world.aim",61,-2.973,1.62,39.281,3.371,6.128,13.111,73]],
+      "advance": 620,
+      "snap": 8
+    },
+    {
+      "name": "f14-quench",
+      "calls": [["scout.cut"],["world.aim",62,2.441,1.62,6.319,-2.514,4.031,23.517,74]],
+      "advance": 629,
+      "snap": 8
+    },
+    {
+      "name": "f15-cool",
+      "calls": [["scout.cut"],["world.aim",63,-0.769,1.62,2.741,0.816,2.143,21.419,68]],
+      "advance": 638,
+      "snap": 8
+    },
+    {
+      "name": "f16-exit",
+      "calls": [["scout.cut"],["world.aim",64,-1.014,1.62,9.876,-0.011,4.489,32.893,71]],
+      "advance": 647,
+      "snap": 8
+    },
+    {
+      "name": "f17-skim",
+      "calls": [["scout.cut"],["world.aim",65,0.898,1.62,-1.027,1.527,2.38,14.154,75]],
+      "advance": 656,
+      "snap": 8
+    },
+    {
+      "name": "f18-blast",
+      "calls": [["scout.cut"],["world.aim",66,-0.251,1.62,3.342,0.417,3.436,24.193,72]],
+      "advance": 665,
+      "snap": 8
+    },
+    {
+      "name": "f19-tilt",
+      "calls": [["scout.cut"],["world.aim",67,0.551,1.62,2.264,-0.671,8.393,24.326,69]],
+      "advance": 674,
+      "snap": 8
+    },
+    {
+      "name": "f20-throttle",
+      "calls": [["scout.cut"],["world.aim",68,-0.614,1.62,4.336,0.768,3.74,23.498,70]],
+      "advance": 683,
+      "snap": 8
+    },
+    {
+      "name": "f21-wicket",
+      "calls": [["scout.cut"],["world.aim",69,1.812,1.62,10.948,-12.818,5.571,14.308,72]],
+      "advance": 692,
+      "snap": 8
+    },
+    {
+      "name": "f22-casting",
+      "calls": [["scout.cut"],["world.aim",61,-0.691,1.62,1.661,-0.077,5.818,33.219,72]],
+      "advance": 701,
+      "snap": 8
+    },
+    {
+      "name": "f23-leap",
+      "calls": [["scout.cut"],["world.aim",61,0.983,1.62,-0.14,0.271,6.829,34.488,68]],
+      "advance": 710,
+      "snap": 8
+    },
+    {
+      "name": "f24-die",
+      "calls": [["scout.cut"],["world.aim",61,0.281,1.62,4.118,-0.194,6.188,34.168,66]],
+      "advance": 719,
+      "snap": 8
+    }
+  ]
+}

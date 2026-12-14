@@ -1,0 +1,154 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "query": "?manual&seed=sluice&nohud&mute&quality=high&scale=1&districtVfx&webgl",
+  "require": {
+    "maxErrors": 0,
+    "state": {
+      "modules.world.validation.valid": true,
+      "modules.world.validation.maxSpacing": [
+        "<=",
+        60
+      ],
+      "modules.world.validation.banks": 16,
+      "modules.world.spawnCount": 69,
+      "modules.world.vertexBufferIssues": 0,
+      "modules.vfx.dropped": 0
+    }
+  },
+  "shots": [
+    {
+      "name": "d02-pressure-locks",
+      "calls": [
+        [
+          "scout.cut"
+        ],
+        [
+          "world.survey"
+        ],
+        [
+          "world.aim",
+          13,
+          -2.3,
+          1.62,
+          -1.69,
+          0,
+          -6.9,
+          24,
+          68
+        ]
+      ],
+      "advance": 578,
+      "snap": 8,
+      "expect": {
+        "modules.world.survey.misses": 0,
+        "modules.world.survey.grappleChecks": 84
+      }
+    },
+    {
+      "name": "h02-receiver",
+      "calls": [
+        [
+          "scout.cut"
+        ],
+        [
+          "world.aim",
+          14,
+          0.31,
+          1.62,
+          0.861,
+          -4.63,
+          2.371,
+          9.44,
+          69
+        ]
+      ],
+      "advance": 494,
+      "snap": 8
+    },
+    {
+      "name": "h03-siphon",
+      "calls": [
+        [
+          "scout.cut"
+        ],
+        [
+          "world.aim",
+          15,
+          1.86,
+          1.62,
+          -1.09,
+          -1.633,
+          -9.703,
+          26.93,
+          72
+        ]
+      ],
+      "advance": 515,
+      "snap": 8
+    },
+    {
+      "name": "h04-booking",
+      "calls": [
+        [
+          "scout.cut"
+        ],
+        [
+          "world.aim",
+          16,
+          1.1,
+          1.62,
+          3.114,
+          -3.619,
+          3.184,
+          23,
+          66
+        ]
+      ],
+      "advance": 539,
+      "snap": 8
+    },
+    {
+      "name": "h05-turbine",
+      "calls": [
+        [
+          "scout.cut"
+        ],
+        [
+          "world.aim",
+          18,
+          2.1,
+          1.62,
+          4.63,
+          -1.633,
+          6.621,
+          29.327,
+          73
+        ]
+      ],
+      "advance": 633,
+      "snap": 8
+    },
+    {
+      "name": "d06-long-sluice",
+      "calls": [
+        [
+          "scout.cut"
+        ],
+        [
+          "world.aim",
+          46,
+          1.9,
+          1.62,
+          -1.33,
+          -2,
+          -12.4,
+          37,
+          76
+        ]
+      ],
+      "advance": 489,
+      "snap": 8
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "width":1920,"height":1080,
+  "query":"?manual&seed=sluice&nohud&mute&quality=high&scale=1&role=heavy",
+  "require":{"backend":"webgpu","maxErrors":0,"state":{"modules.inspection.draws":1,
+     "modules.inspection.laminates":4096,"modules.inspection.wreck.overflow":0}},
+  "shots":[
+    {"name":"gate","calls":[["inspection.position",-4.1,-69.84,2.97],["inspection.camera","stance"]],"advance":650,"snap":4,
+      "expect":{"modules.inspection.fields":1,"modules.inspection.role":"shield","modules.inspection.triangles":2818623}},
+    {"name":"mantle","calls":[["inspection.camera","challenge"]],"advance":250,"snap":4},
+    {"name":"crown","calls":[["inspection.camera","face"]],"advance":167,"snap":3},
+    {"name":"field","calls":[["inspection.camera","relay"]],"advance":233,"snap":3},
+    {"name":"core","calls":[["inspection.camera","back"]],"advance":133,"snap":3},
+    {"name":"guard","calls":[["inspection.position",0,-4,0],["inspection.camera","voltage"]],"advance":400,"snap":4},
+    {"name":"intercept","calls":[["inspection.cut","shield",[0.01,0.031,0.187],[0.166,0.913,0.105],37,818]],"advance":83,"snap":3,
+      "expect":{"modules.inspection.wreck.physical":2,"modules.inspection.fields":0,"modules.inspection.wreck.killed":false}},
+    {"name":"opened","advance":217,"snap":3},
+    {"name":"second","calls":[["inspection.cut","waist",[0,0.191,0.082],[0.612,0.897,0.075],43,1061]],"advance":183,"snap":3,
+      "expect":{"modules.inspection.wreck.killed":true,"modules.inspection.wreck.contours":[">",70],"modules.inspection.fields":0}},
+    {"name":"buckled","advance":350,"snap":4},
+    {"name":"brute","calls":[["inspection.role","brute"],["inspection.position",-4.1,-69.84,2.97],["inspection.camera","stance"]],"advance":350,"snap":4,
+      "expect":{"modules.inspection.role":"brute","modules.inspection.fields":0,"modules.inspection.triangles":2748818}},
+    {"name":"furnace","calls":[["inspection.camera","challenge"]],"advance":150,"snap":3},
+    {"name":"mandible","calls":[["inspection.camera","face"]],"advance":150,"snap":3},
+    {"name":"bell","calls":[["inspection.camera","relay"]],"advance":150,"snap":3},
+    {"name":"gather","calls":[["inspection.camera","gather"]],"advance":150,"snap":3},
+    {"name":"follow","calls":[["inspection.camera","strike"]],"advance":150,"snap":3},
+    {"name":"rear","calls":[["inspection.camera","back"],["inspection.cut","core",[0,0.014,-0.057],[0.386,0.862,-0.13],46,375]],"advance":133,"snap":3,
+      "expect":{"modules.inspection.wreck.killed":true,"modules.inspection.wreck.contours":[">",30]}}
+  ]
+}

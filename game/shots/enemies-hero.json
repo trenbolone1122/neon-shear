@@ -1,0 +1,23 @@
+{
+  "width":1920,
+  "height":1080,
+  "query":"?manual&seed=sluice&nohud&mute&quality=high&scale=1",
+  "require":{"backend":"webgpu","maxErrors":0,"state":{
+    "modules.inspection.joints":22,"modules.inspection.draws":1,
+    "modules.inspection.laminates":4096,"modules.inspection.triangles":[">",1800000]
+  }},
+  "shots":[
+    {"name":"portrait","calls":[["inspection.camera","portrait"]],"advance":220,"snap":5},
+    {"name":"face","calls":[["inspection.camera","face"]],"advance":50,"snap":5},
+    {"name":"ankle","calls":[["inspection.camera","ankle"]],"advance":50,"snap":5},
+    {"name":"waist","calls":[["inspection.camera","waist"]],"advance":50,"snap":5},
+    {"name":"hand","calls":[["inspection.camera","hand"]],"advance":50,"snap":5},
+    {"name":"dorsal","calls":[["inspection.camera","dorsal"]],"advance":50,"snap":5},
+    {"name":"bust","calls":[["inspection.camera","bust"]],"advance":50,"snap":5},
+    {"name":"fight","calls":[["inspection.camera","fight"]],"advance":50,"snap":5},
+    {"name":"eye","calls":[["inspection.camera","eye"]],"advance":50,"snap":5},
+    {"name":"red-portrait","calls":[["inspection.position",-4.1,-69.84,2.97],["inspection.camera","portrait"]],"advance":220,"snap":5},
+    {"name":"red-fight","calls":[["inspection.camera","fight"]],"advance":50,"snap":5},
+    {"name":"red-face","calls":[["inspection.camera","face"]],"advance":50,"snap":5}
+  ]
+}

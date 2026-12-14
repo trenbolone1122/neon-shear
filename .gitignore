@@ -1,0 +1,15 @@
+node_modules/
+game/dist/
+game/out/
+.vite/
+*.log
+# restored by tools/join-assets.mjs
+game/public/assets/enemies/blade.0.glb
+game/public/assets/enemies/brute.0.glb
+game/public/assets/enemies/gunner.0.glb
+game/public/assets/enemies/leaper.0.glb
+game/public/assets/enemies/shield.0.glb
+game/public/assets/enemies/sniper.0.glb
+game/public/assets/viewmodel/arms.glb
+game/public/assets/viewmodel/atelier.glb
+game/public/assets/viewmodel/nightglass.glb

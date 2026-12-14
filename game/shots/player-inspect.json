@@ -1,0 +1,36 @@
+{
+  "width": 2560,
+  "height": 1440,
+  "query": "?seed=70317&manual&nohud",
+  "require": { "maxErrors": 0 },
+  "shots": [
+    {
+      "name":"vm_inspect_webgpu",
+      "advance":250,
+      "snap":4,
+      "expect":{
+        "modules.viewmodel.pose":"inspect",
+        "modules.viewmodel.bones":64,
+        "modules.viewmodel.bindError":["<",0.00002],
+        "modules.viewmodel.calibrationPixelError":["<",0.1],
+        "modules.viewmodel.arms":[">",3981600],
+        "modules.viewmodel.prop":[">",2075000],
+        "modules.viewmodel.hdrEdge":[">",4.9]
+      }
+    },
+    {
+      "name":"vm_inspect_highcharge",
+      "calls":[["viewmodel.energy",2.1]],
+      "advance":100,
+      "snap":3,
+      "expect":{"modules.viewmodel.hdrEdge":[">",11]}
+    },
+    {
+      "name":"vm_ready_webgpu",
+      "calls":[["viewmodel.pose","ready"],["viewmodel.energy",1]],
+      "advance":100,
+      "snap":4,
+      "expect":{"modules.viewmodel.pose":"ready","modules.viewmodel.bindError":["<",0.00002]}
+    }
+  ]
+}

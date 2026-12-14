@@ -1,0 +1,22 @@
+{
+  "width":1920,
+  "height":1080,
+  "query":"?manual&autostart&mute&nohud&seed=sluice&quality=ultra&scale=1",
+  "require":{"backend":"webgpu","maxErrors":0,"state":{
+    "modules.player.fixed":["near",0.008333333333333333,1e-9],
+    "modules.world.validation.valid":true,
+    "modules.world.vertexBufferIssues":0,
+    "render.pixelRatio":1,
+    "render.renderScale":1
+  }},
+  "shots":[
+    {"name":"00-ion-wharf","calls":[["world.aim",0,0,1.62,9,0,6.37,36,63]],"advance":620},
+    {"name":"20-customs-square","calls":[["world.aim",2,-1.36,1.62,5.3,0.51,3.327,23.2,69]],"advance":720},
+    {"name":"01-board-run","calls":[["world.aim",3,-1.411,1.62,1.38,4.792,-2.433,18.69,77]],"advance":370},
+    {"name":"07-long-sluice","calls":[["world.aim",46,1.9,1.62,-0.1,-2,-12.4,37,76]],"advance":480},
+    {"name":"33-lift-court","calls":[["world.fly",5.36346,1.62322,-103.94184,5.36346,-0.02985,-123.94184,72.51924]],"advance":2600},
+    {"name":"34-tenant-walk","calls":[["world.aim",4,5.631,1.62,15.921,12.35,1.339,24.31,60.41]],"advance":1070},
+    {"name":"fight-first","calls":[["ui.restart"],["world.teleport",2],["player.place",-1.646,0,-49.36,0,-0.168]],"advance":275,
+      "expect":{"modules.enemies.active":2}}
+  ]
+}

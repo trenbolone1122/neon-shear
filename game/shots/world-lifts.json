@@ -1,0 +1,135 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "query": "?manual&seed=sluice&nohud&mute&quality=high&scale=1&districtVfx",
+  "require": {
+    "maxErrors": 0,
+    "state": {
+      "modules.world.validation.valid": true,
+      "modules.world.validation.maxSpacing": [
+        "<=",
+        60
+      ],
+      "modules.world.validation.banks": 16,
+      "modules.world.spawnCount": 69,
+      "modules.world.vertexBufferIssues": 0,
+      "modules.vfx.dropped": 0
+    }
+  },
+  "shots": [
+    {
+      "name": "d05-lift-stack",
+      "calls": [["scout.cut"],["world.aim",44,-0.791,1.62,0.392,-0.037,7.038,28.971,70]],
+      "advance": 509,
+      "snap": 8
+    },
+    {
+      "name": "l02-berth",
+      "calls": [["scout.cut"],["world.aim",37,0.194,1.62,0.678,-0.294,1.934,19.655,68]],
+      "advance": 518,
+      "snap": 8
+    },
+    {
+      "name": "l03-grille",
+      "calls": [["scout.cut"],["world.aim",37,-0.284,1.62,1.014,-4.354,2.022,3.863,63]],
+      "advance": 527,
+      "snap": 8
+    },
+    {
+      "name": "l04-shutter",
+      "calls": [["scout.cut"],["world.aim",38,-0.479,1.62,3.194,0.469,1.176,14.471,71]],
+      "advance": 536,
+      "snap": 8
+    },
+    {
+      "name": "l05-span",
+      "calls": [["scout.cut"],["world.aim",39,0.316,1.62,1.176,-0.234,5.86,29.993,68]],
+      "advance": 545,
+      "snap": 8
+    },
+    {
+      "name": "l06-hook",
+      "calls": [["scout.cut"],["world.aim",40,-0.583,1.62,-4.974,-0.693,8.428,17.374,73]],
+      "advance": 554,
+      "snap": 8
+    },
+    {
+      "name": "l07-mechanism",
+      "calls": [["scout.cut"],["world.aim",40,-2.236,1.62,-1.437,-10.843,8.913,10.96,68]],
+      "advance": 563,
+      "snap": 8
+    },
+    {
+      "name": "l08-return",
+      "calls": [["scout.cut"],["world.aim",41,1.152,1.62,3.122,-7.336,-2.966,-8.122,77]],
+      "advance": 572,
+      "snap": 8
+    },
+    {
+      "name": "l09-catwalk",
+      "calls": [["scout.cut"],["world.aim",41,-1.034,1.62,7.287,1.199,5.693,27.764,68]],
+      "advance": 581,
+      "snap": 8
+    },
+    {
+      "name": "l10-ascend",
+      "calls": [["scout.cut"],["world.aim",42,0.553,1.62,-2.117,1.129,8.274,16.031,71]],
+      "advance": 590,
+      "snap": 8
+    },
+    {
+      "name": "l11-receiving",
+      "calls": [["scout.cut"],["world.aim",43,0.891,1.62,1.916,-0.168,2.014,19.297,68]],
+      "advance": 599,
+      "snap": 8
+    },
+    {
+      "name": "l12-throat",
+      "calls": [["scout.cut"],["world.aim",43,-0.714,1.62,20.314,0.328,5.739,44.213,66]],
+      "advance": 608,
+      "snap": 8
+    },
+    {
+      "name": "l13-bays",
+      "calls": [["scout.cut"],["world.aim",44,1.126,1.62,4.293,-9.448,3.682,14.917,74]],
+      "advance": 617,
+      "snap": 8
+    },
+    {
+      "name": "l14-axles",
+      "calls": [["scout.cut"],["world.aim",44,-1.893,1.62,10.041,-1.188,12.938,27.017,72]],
+      "advance": 626,
+      "snap": 8
+    },
+    {
+      "name": "l15-left",
+      "calls": [["scout.cut"],["world.aim",44,-5.684,1.62,20.998,-10.503,5.239,28.731,62]],
+      "advance": 635,
+      "snap": 8
+    },
+    {
+      "name": "l16-under",
+      "calls": [["scout.cut"],["world.aim",44,3.349,1.62,31.582,0.149,4.373,4.217,75]],
+      "advance": 644,
+      "snap": 8
+    },
+    {
+      "name": "l17-night",
+      "calls": [["scout.cut"],["world.aim",44,-0.308,1.62,2.286,-0.291,5.516,31.266,74]],
+      "advance": 653,
+      "snap": 8
+    },
+    {
+      "name": "l18-traction",
+      "calls": [["scout.cut"],["world.aim",44,-0.823,1.62,-0.233,-0.311,4.913,31.726,74]],
+      "advance": 538,
+      "snap": 8
+    },
+    {
+      "name": "l19-yard",
+      "calls": [["scout.cut"],["world.aim",44,-0.237,1.62,27.141,0.297,5.612,2.816,72]],
+      "advance": 531,
+      "snap": 8
+    }
+  ]
+}

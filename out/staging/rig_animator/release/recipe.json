@@ -1,0 +1,2138 @@
+{
+  "kind": "recipe",
+  "files": 426,
+  "bytes": 6282686,
+  "digest": "9c3979ce824bec90901787b19423e329deaf5bb90977c082b6163ea34d867c85",
+  "items": [
+    {
+      "file": "game/index.html",
+      "bytes": 8118,
+      "sha256": "63dc3829d4f99d2aea36e3a303b0030143e91380a45e21a8443c1cf0ebd2566d"
+    },
+    {
+      "file": "game/kiln.config.json",
+      "bytes": 155,
+      "sha256": "6091bee7467b580037a4c55c6c36315c2729da9c79651bfa42bcdbf9f47009fc"
+    },
+    {
+      "file": "game/package-lock.json",
+      "bytes": 44806,
+      "sha256": "ceca2083a968ce604314f2d6c2ec83909d777643a91deb7af658e64358c50c56"
+    },
+    {
+      "file": "game/package.json",
+      "bytes": 511,
+      "sha256": "b4f726e325600a1bae42142bc49b7817166021dc7b51f3f2e1d8079294e4fa7e"
+    },
+    {
+      "file": "game/shots/enemies-break.json",
+      "bytes": 2742,
+      "sha256": "c372927f4d8297dcf5f60f4cb27cb18124c0197c15826fe8ff2d4ef59c35d496"
+    },
+    {
+      "file": "game/shots/enemies-caps.json",
+      "bytes": 1096,
+      "sha256": "46bebabdbb319ae33106d923485188f569ffb745d06c322ef00f2e40e37928db"
+    },
+    {
+      "file": "game/shots/enemies-far.json",
+      "bytes": 4195,
+      "sha256": "2e9d6edde14f7a7341d774237c3ae3fc9738d7ef0d20656330fe26ff9ef9c2d5"
+    },
+    {
+      "file": "game/shots/enemies-gantry.json",
+      "bytes": 6468,
+      "sha256": "13c6da2e26790450e7ba7fcfb1ec6605920dff6818a1e257be4ee5ca1555bd9a"
+    },
+    {
+      "file": "game/shots/enemies-heavy.json",
+      "bytes": 2577,
+      "sha256": "364b2a316750551e1d2923185ebb460facc4335f53a42736197ae780d96d6a9b"
+    },
+    {
+      "file": "game/shots/enemies-hero.json",
+      "bytes": 1394,
+      "sha256": "e7279c2f19c752fb95798542da9f227720add30f1802b45e12814bf115e4029f"
+    },
+    {
+      "file": "game/shots/enemies-light.json",
+      "bytes": 2512,
+      "sha256": "a67a9383e791f686297bd3d5948cd7af64df10f4bbf19e136585da5cee6af132"
+    },
+    {
+      "file": "game/shots/enemies-lineup.json",
+      "bytes": 1981,
+      "sha256": "4ec5846c49ea526057d3919cbe61734d6d2e155aaf51fe5b076a141a82c5d20d"
+    },
+    {
+      "file": "game/shots/enemies-live.json",
+      "bytes": 4231,
+      "sha256": "69abaa57a150c0ec361aa3ee588ec6f92e114e7078122df2b396abe004dec9d7"
+    },
+    {
+      "file": "game/shots/enemies-swift.json",
+      "bytes": 3109,
+      "sha256": "c08449022ac192f30d3240a5cf076859e26c870b47eba5f26437be969948b454"
+    },
+    {
+      "file": "game/shots/enemies-tower.json",
+      "bytes": 2828,
+      "sha256": "c338e4a90e22776851acaf217c7884ea109ed6f512147bf1be1b1e92bd0851fd"
+    },
+    {
+      "file": "game/shots/enemies-verified.json",
+      "bytes": 6460,
+      "sha256": "c32cbc0baaf6b0b9740f490f863ff2dd2a47469f1a3af988303cabd9b43fe002"
+    },
+    {
+      "file": "game/shots/perf-lock.json",
+      "bytes": 3881,
+      "sha256": "3e6c42b8cc17f92bd3d7739292f766bcebea3514d107ce2a53717bcef1182b4c"
+    },
+    {
+      "file": "game/shots/perf-world.json",
+      "bytes": 1222,
+      "sha256": "3c09676349e2b0f39f39aa643c3881239a3e8913c5df188c1409e642fa88a185"
+    },
+    {
+      "file": "game/shots/player-animation.json",
+      "bytes": 5721,
+      "sha256": "a35514f9d9f2dd6ebd6d69b120ff495f7d42c3c937903fe1f273d97ac75c313e"
+    },
+    {
+      "file": "game/shots/player-district.json",
+      "bytes": 9797,
+      "sha256": "34841f58de6d224abf859a6731277346de21ab577b34e3dcd01f889d6e0bf08e"
+    },
+    {
+      "file": "game/shots/player-inspect.json",
+      "bytes": 1001,
+      "sha256": "0755ce8fbc4420c09bce879fc82cf70c2a3967b9284f0d1e7923e10bbfaaefe5"
+    },
+    {
+      "file": "game/shots/player-reprise.json",
+      "bytes": 1042,
+      "sha256": "0fea7c0cb1ff568d9060ca9cd7a9b6e6c7be309f84b84e87186e76d25e80f557"
+    },
+    {
+      "file": "game/shots/player-routes.json",
+      "bytes": 3133,
+      "sha256": "a1d145d9dce0b6be6aed32895f3e3dde1c372be9d11407b44c3c18ea70a4bf06"
+    },
+    {
+      "file": "game/shots/player-stage.json",
+      "bytes": 17571,
+      "sha256": "a5a3822145bd0364ddee7f28d595e401fbc10d8e90ca404f0b38b4373248628e"
+    },
+    {
+      "file": "game/shots/player-wrist.json",
+      "bytes": 2020,
+      "sha256": "a74db8cbfb0b6dd5fd6187e5da5acb41d371b9a8bcb65d04682ef29d3dd8b8b3"
+    },
+    {
+      "file": "game/shots/smoke.json",
+      "bytes": 3522,
+      "sha256": "63d61d0cddbc240f1e825bca9014fcfa45f4d8cd2fccce32479a147734535822"
+    },
+    {
+      "file": "game/shots/vfx-reel.json",
+      "bytes": 8354,
+      "sha256": "b7127f7d60e7cbaf9db2d5ef7108bff7dfe0f4b98342d0fc662be538ebdaf804"
+    },
+    {
+      "file": "game/shots/world-cold.json",
+      "bytes": 513,
+      "sha256": "384e75dff0711049365a4677aa086943dba40d26d14d9c630b97ea7e8a2b2697"
+    },
+    {
+      "file": "game/shots/world-crowns.json",
+      "bytes": 3596,
+      "sha256": "b310f6ab30b8e6408ca2762e644cd8c8d53ef05f177fa5219f815194cb278b50"
+    },
+    {
+      "file": "game/shots/world-districts.json",
+      "bytes": 2337,
+      "sha256": "36acb7a6f35d1b6fc3c2b986080724c51b18248bcbddeb64a0b932e2fab6bd2f"
+    },
+    {
+      "file": "game/shots/world-downpour.json",
+      "bytes": 2702,
+      "sha256": "996f1b794760b7744c5564e2577bb70289b9b2da9f4d989dff7627e0c9ad8e9d"
+    },
+    {
+      "file": "game/shots/world-dusk.json",
+      "bytes": 3469,
+      "sha256": "132e717f3daa9e9bfe723d147b0fa6a61117418033c145a79f358fb296c8cc93"
+    },
+    {
+      "file": "game/shots/world-finale.json",
+      "bytes": 2000,
+      "sha256": "d36d77c9ff01c60db255a97ddb2a4fed3bafb6d8314f1dded8bb43dec46a733c"
+    },
+    {
+      "file": "game/shots/world-flux-review.json",
+      "bytes": 3225,
+      "sha256": "e71caab9a009bcff5486e893d0eb464bc219e01fd6956baefe5e259b330e64f5"
+    },
+    {
+      "file": "game/shots/world-flux.json",
+      "bytes": 4515,
+      "sha256": "0342648af5fa6e6246b7b97734d0fb8857edc28680865f0f6f4b531b437e0c85"
+    },
+    {
+      "file": "game/shots/world-gardens.json",
+      "bytes": 3129,
+      "sha256": "d13c4825b1aa90efbaa7fc6811dd988200b11c3418a68ac76cb5202ff88cf731"
+    },
+    {
+      "file": "game/shots/world-hydraulic-gl.json",
+      "bytes": 2557,
+      "sha256": "0dbd046a567262f8ee00ef4c87b3746a386d676989b0ef5df82c4305575d5f3f"
+    },
+    {
+      "file": "game/shots/world-hydraulic.json",
+      "bytes": 2899,
+      "sha256": "76f507881eabe08e609fd64a8dedcff8053f46b30623c740ce18b3359da781e5"
+    },
+    {
+      "file": "game/shots/world-lifts.json",
+      "bytes": 3685,
+      "sha256": "7ca8bb1686131dd1bbbf65abfcbd8246686d6ecdf913832753a9bc1a986031c9"
+    },
+    {
+      "file": "game/shots/world-optics-hold.json",
+      "bytes": 4961,
+      "sha256": "e4221ce0b0c80109ab3b1b3d1e67d5a76c2418c9d734c8c8472f5eadcb692e2d"
+    },
+    {
+      "file": "game/shots/world-optics-isolation.json",
+      "bytes": 1308,
+      "sha256": "c234f2c08e63dd8c8f05429db54bc887a06643cc9db2406996c3693dd81051a1"
+    },
+    {
+      "file": "game/shots/world-optics.json",
+      "bytes": 4192,
+      "sha256": "700653e0db080c8ff7b8319c93df78a5a3ddc7dbaeda469dce3eead1ed66881c"
+    },
+    {
+      "file": "game/shots/world-parity.json",
+      "bytes": 1233,
+      "sha256": "22922393475cb41773f419245963e80b5ee821661a3c7043552b0a3c9cfabe4a"
+    },
+    {
+      "file": "game/shots/world-porcelain.json",
+      "bytes": 4691,
+      "sha256": "2bb8e7860fa86dcb1646428bf8b6eeb106dff10483823d5abc8bea144216f05f"
+    },
+    {
+      "file": "game/shots/world-rail.json",
+      "bytes": 2588,
+      "sha256": "a3dde9d832982b7887cb8441b4a1a70cb8329cc973f2887d50a38de540994994"
+    },
+    {
+      "file": "game/shots/world-relay.json",
+      "bytes": 3294,
+      "sha256": "0d72290dfc1ac0ee47e6e32d8961cb27fed217e50b2914029828f5777c64e776"
+    },
+    {
+      "file": "game/shots/world-returns.json",
+      "bytes": 1392,
+      "sha256": "0f272d671d020140b5db70d508e12f365cb89bf4ad0292cbfefeefb0637cf6f4"
+    },
+    {
+      "file": "game/shots/world-saffron.json",
+      "bytes": 2997,
+      "sha256": "6fbe3228b5c6be26b57c36e5dc5d3c8601229e5c6f35c0af14ff39219827505a"
+    },
+    {
+      "file": "game/shots/world.json",
+      "bytes": 5786,
+      "sha256": "00894336723d68493899d58917a75146d141b535648b253cb9f7e89ae914f2f0"
+    },
+    {
+      "file": "game/src/audio/district.ts",
+      "bytes": 23495,
+      "sha256": "97d054983d8f439749692f94ed09b6986746965ce2c9aadc44da698e3d81558d"
+    },
+    {
+      "file": "game/src/audio/foley.ts",
+      "bytes": 7681,
+      "sha256": "989f146591ae4f26689b5ed42404a1e3576143153386e5b2c7c7adb029deb069"
+    },
+    {
+      "file": "game/src/audio/impulses.ts",
+      "bytes": 15175,
+      "sha256": "56b2fb64e8d4a17ce969da8d0f6e2f68740949643b393a884ca04b5c91ce4b91"
+    },
+    {
+      "file": "game/src/audio/score.ts",
+      "bytes": 12398,
+      "sha256": "821ce6afc3a131277a48fd81320089e67a434c2fa5614bc4c79dc38a840ac18b"
+    },
+    {
+      "file": "game/src/audio/weather.ts",
+      "bytes": 9785,
+      "sha256": "a19f83afdbbf5dda583167903cff8b416dd15b4158455ec6b632a9be264fdbb0"
+    },
+    {
+      "file": "game/src/combat/contact.ts",
+      "bytes": 9756,
+      "sha256": "a2caf50d94f1032a91f272259544ec86cc6fcc52726980d5382e62e865aa7e9e"
+    },
+    {
+      "file": "game/src/combat/flights.ts",
+      "bytes": 8920,
+      "sha256": "ba326f7183e77279a2335cebd2d517251f01cc2b43161f25981e80999ff02189"
+    },
+    {
+      "file": "game/src/combat/fracture.ts",
+      "bytes": 20123,
+      "sha256": "3d4360402aefd0c39ed052206524d1c26b64242e9ab2016841de6212735ca07e"
+    },
+    {
+      "file": "game/src/combat/front.ts",
+      "bytes": 2260,
+      "sha256": "21521240c7fec4e974fa47dfd5e0b832dcce47d584021a76a78e1625678362e9"
+    },
+    {
+      "file": "game/src/combat/impact.ts",
+      "bytes": 4290,
+      "sha256": "03194bb085e1d53469196eb24922b65e40e1b1d8887bf5474c1ebc8795ca39ed"
+    },
+    {
+      "file": "game/src/combat/section.ts",
+      "bytes": 16132,
+      "sha256": "6aac3b586fff9a63600be91572e707bbe25e34b799c9175d031a48d8695c2de4"
+    },
+    {
+      "file": "game/src/combat/sockets.ts",
+      "bytes": 5985,
+      "sha256": "df8cfb57153b7f208d652d5054f877391a7945d9ddaa759f3753cc1878282b90"
+    },
+    {
+      "file": "game/src/enemies/armour.ts",
+      "bytes": 22841,
+      "sha256": "b039eefc7a4729ba2abc10d69078706cf05992fe28c0a25ad834c3dc4eeff5a1"
+    },
+    {
+      "file": "game/src/enemies/attack.ts",
+      "bytes": 7427,
+      "sha256": "cdede97bc0530af2a52fbc328311de5ad958e6ff61238fb4ebe74b4dfb88184f"
+    },
+    {
+      "file": "game/src/enemies/audition.ts",
+      "bytes": 17454,
+      "sha256": "8e5b92896a8510948687b58c3297972864a6635de550f906643f758b1d0ae044"
+    },
+    {
+      "file": "game/src/enemies/bounds.ts",
+      "bytes": 5060,
+      "sha256": "00c475de43cc5c7a14406e39080bcc92ba0c28d1e38ef7981b52736f94110a85"
+    },
+    {
+      "file": "game/src/enemies/capture.ts",
+      "bytes": 10322,
+      "sha256": "4397d94d410c1067c3e41b72701335622207f4e0f610a00dd878adae7ad25083"
+    },
+    {
+      "file": "game/src/enemies/choreography.ts",
+      "bytes": 16440,
+      "sha256": "55eca529d260f2944efec249263464c2acb751da542c61422c43cf140da221ee"
+    },
+    {
+      "file": "game/src/enemies/data.ts",
+      "bytes": 14165,
+      "sha256": "157ad88f13ccc186fe62b1413c14e0fe750f5db11d77a9829a1bda739c62c8ec"
+    },
+    {
+      "file": "game/src/enemies/dev.ts",
+      "bytes": 13555,
+      "sha256": "d8a886cb454007dd167f8d48fcac25602e1ca41146f24cac486aa8262900a65b"
+    },
+    {
+      "file": "game/src/enemies/director.ts",
+      "bytes": 37921,
+      "sha256": "322fa01c17771257e25007b29d8f10a455c802521040cd78e7d5fd9aea09ed50"
+    },
+    {
+      "file": "game/src/enemies/distant.ts",
+      "bytes": 2157,
+      "sha256": "e1d6f220595da08682d530253988af0e1a214cbbe10ec4ad6f0f11117bc4df00"
+    },
+    {
+      "file": "game/src/enemies/field.ts",
+      "bytes": 6901,
+      "sha256": "19ca1cac983a21a0a583d5bb37c1916035dbbb4d854fe98037c4351361b8e086"
+    },
+    {
+      "file": "game/src/enemies/index.ts",
+      "bytes": 4450,
+      "sha256": "ad5897b9271d82b804cbd05589200707a94e681f316aae683fdd51dd84424179"
+    },
+    {
+      "file": "game/src/enemies/joints.ts",
+      "bytes": 4069,
+      "sha256": "9d4982f3f5b7235d4f7caf4e96e3752f000b7b0795dcd2cdfdbda1462c3d54e9"
+    },
+    {
+      "file": "game/src/enemies/lineup.ts",
+      "bytes": 7109,
+      "sha256": "15ec11bf3d0e266b7e346f903d6061573e709ab796ae4c94505e818b09b5519b"
+    },
+    {
+      "file": "game/src/enemies/measure.ts",
+      "bytes": 1991,
+      "sha256": "3f832acc75acc31c578649d4e0cfa38b128119423fb8a0c903843306d599ac44"
+    },
+    {
+      "file": "game/src/enemies/motion.ts",
+      "bytes": 1923,
+      "sha256": "5a23e7d9a9ee5c6881f81c4eb4fdf7dff51cd41439b311a19ae68d57a24a40c7"
+    },
+    {
+      "file": "game/src/enemies/plant.ts",
+      "bytes": 22675,
+      "sha256": "cd9a6b4118476e7b98931fa4c3dfb23d442504339b83c52d41848abcffe46ca8"
+    },
+    {
+      "file": "game/src/enemies/playback.ts",
+      "bytes": 9881,
+      "sha256": "eb3dd53530d77db6263dcb8c83f2f14733928e8acf082b107f08aa59abdcc4c0"
+    },
+    {
+      "file": "game/src/enemies/procession.ts",
+      "bytes": 8722,
+      "sha256": "7aced36572baa81dbc5c06231fc03677814ff67e4c56e530eba1c6b310728e6a"
+    },
+    {
+      "file": "game/src/enemies/range.ts",
+      "bytes": 2774,
+      "sha256": "75e69e916785e242bf0cf4bdac0f59009a93b8348e11959557f5fb1929388c64"
+    },
+    {
+      "file": "game/src/enemies/studio.ts",
+      "bytes": 2156,
+      "sha256": "94ea29041aefed140c168ae5d0f708b656ccad4ebe0b03c05b4d6657d94582b8"
+    },
+    {
+      "file": "game/src/enemies/tracking.ts",
+      "bytes": 7601,
+      "sha256": "74d4ce5ac422e2585d1807b0f8eb0138e2f512489fe3480ccde985a97f931085"
+    },
+    {
+      "file": "game/src/enemies/unit.ts",
+      "bytes": 55105,
+      "sha256": "8989d4d824b820ee39d476404ead3fcc1b0c0010a7f7adad217ab6fe96d8f7b1"
+    },
+    {
+      "file": "game/src/input/frameLook.ts",
+      "bytes": 15495,
+      "sha256": "acf33fa2d40080051e57236239c1904a9418b785cdac907fa245275354ff0946"
+    },
+    {
+      "file": "game/src/input/index.ts",
+      "bytes": 15069,
+      "sha256": "10c3b89f5aaf8127a4d112e2826ff023e7440b94999312826baa2483eb65e5fe"
+    },
+    {
+      "file": "game/src/lighting/atmosphere.ts",
+      "bytes": 5509,
+      "sha256": "61d3bc20909cc862fc3efad992af6052156e5e7894286ff963282fab881f5e57"
+    },
+    {
+      "file": "game/src/lighting/caster-stencil.ts",
+      "bytes": 3193,
+      "sha256": "dc2937dcefc7699c9e70d60e188b9ee4234b8bac40f8d15c7f50d6e3300e6ac0"
+    },
+    {
+      "file": "game/src/lighting/circuit-grid.ts",
+      "bytes": 4141,
+      "sha256": "52280e5c7e883534641e32533b3491fd3f5e2d4306275d077804bcc854ad1799"
+    },
+    {
+      "file": "game/src/lighting/cjk/contours.json",
+      "bytes": 292627,
+      "sha256": "21191b096238ef2ae934fd720bb43673e4d0affd8ef2163a4cfc65c012971cc4"
+    },
+    {
+      "file": "game/src/lighting/cjk/lexicon.json",
+      "bytes": 10146,
+      "sha256": "c711cf420fb63f8099e9d6ddfbbad9c5508ae50ded82f4d26eff1c5bba291ebb"
+    },
+    {
+      "file": "game/src/lighting/cjk/neon.png",
+      "bytes": 1009071,
+      "sha256": "67ee36a36349d268721503ae4b5a9897f28ffa170daa0d7fe1eeb9a579fb46f6"
+    },
+    {
+      "file": "game/src/lighting/coverage.ts",
+      "bytes": 1907,
+      "sha256": "2c65c38427b57b87aadfcec8f767743bccad37b501ef389fe27bb4267112a847"
+    },
+    {
+      "file": "game/src/lighting/emitters.ts",
+      "bytes": 7537,
+      "sha256": "a0c5cae4e11ba6e0c383e745c81a0c2da7d485afa5aeb305fa3f0dbd08b1ddea"
+    },
+    {
+      "file": "game/src/lighting/florets.ts",
+      "bytes": 5365,
+      "sha256": "f7c58e0a02e4978714033e2faa0398d880b01fb730266d53e9d247ce2a4c637d"
+    },
+    {
+      "file": "game/src/lighting/foundry.ts",
+      "bytes": 9835,
+      "sha256": "d28262f0da5801f1efb0b011a27a6ae6fc8809337d405e893a314fdcbaac86f5"
+    },
+    {
+      "file": "game/src/lighting/froxel.ts",
+      "bytes": 15775,
+      "sha256": "6d26eb1db52751394a915fa9fd5f55c5579812965f7a388234ceca9e69ca47bd"
+    },
+    {
+      "file": "game/src/lighting/gl-boot.ts",
+      "bytes": 4052,
+      "sha256": "c11b9db9032c85557e64f05415a152d1d773ff9f19407072ccbb6803336e7bf0"
+    },
+    {
+      "file": "game/src/lighting/glass.ts",
+      "bytes": 10997,
+      "sha256": "5cd79cb4d367ce2477f4bb32907acbbe5511575b01db73b8b0808732bd257c4c"
+    },
+    {
+      "file": "game/src/lighting/impact-field.ts",
+      "bytes": 7493,
+      "sha256": "d3286bbf68c075def6ba881b67aa98f127052cff3214304d4e761283134affc2"
+    },
+    {
+      "file": "game/src/lighting/letterpress.ts",
+      "bytes": 10809,
+      "sha256": "c54719a4970b41f5e0a22b0c5a63d6afea23d43b332c637688a4855b0a8da565"
+    },
+    {
+      "file": "game/src/lighting/light-field.ts",
+      "bytes": 20489,
+      "sha256": "d3bd169b162e91b554aee3bfffd9f3fb2b152f6b2d3a8fdef22e54ef403693d9"
+    },
+    {
+      "file": "game/src/lighting/mirror.ts",
+      "bytes": 5474,
+      "sha256": "0927bb5f76a26f90d38ecf11517e5dab4a5cc47faa651a105fbe881cfd2f2891"
+    },
+    {
+      "file": "game/src/lighting/optical-layers.ts",
+      "bytes": 2420,
+      "sha256": "85779102e358d94926c45daa48410cef6df7f189ee661950c7d5862bb91c5d0e"
+    },
+    {
+      "file": "game/src/lighting/puddles.ts",
+      "bytes": 7923,
+      "sha256": "3dbbda6d1dabbae1821ec7287460ce9c89ba3ecfdebf4d1c73f7462aaacb9a69"
+    },
+    {
+      "file": "game/src/lighting/rain-events.ts",
+      "bytes": 9741,
+      "sha256": "439adcfa9f9978620a7a5ca5076692434ad053e35fded72b53adfd32be68e5ef"
+    },
+    {
+      "file": "game/src/lighting/rain-lens.ts",
+      "bytes": 16679,
+      "sha256": "97fbd307f0d492184e11d3d7bf38c323aac46846be78f4fba3f09a4e9a8719c9"
+    },
+    {
+      "file": "game/src/lighting/rain-shadow.ts",
+      "bytes": 5675,
+      "sha256": "16aaa29d501f7320b968ce0b4a7095525ba276ffc596210a30982bca63186fa4"
+    },
+    {
+      "file": "game/src/lighting/reflection-cones.ts",
+      "bytes": 5735,
+      "sha256": "623bdf96d8a530bb6d93765023349dc7cdf712e2fd7cdce426764b3d962ca3f1"
+    },
+    {
+      "file": "game/src/lighting/ribbons.ts",
+      "bytes": 10344,
+      "sha256": "3918878b6f291239316aa07cfd6e82e871e1d28b04237447c22676c5c087d2bd"
+    },
+    {
+      "file": "game/src/lighting/rig.ts",
+      "bytes": 10357,
+      "sha256": "16b13d1eed98c6876198759a32239ce8c680614f9d8259465e5203c329d58f36"
+    },
+    {
+      "file": "game/src/lighting/scatter-program.ts",
+      "bytes": 12704,
+      "sha256": "50092592841443694081f7a605c53b911e78c02ad6711ad2b863898cdb52d86a"
+    },
+    {
+      "file": "game/src/lighting/strata.ts",
+      "bytes": 4893,
+      "sha256": "8e0caddad2d77d3887b4f9491bbb51466b1556a5c53f4001da778e557ff027f6"
+    },
+    {
+      "file": "game/src/lighting/surfaces.ts",
+      "bytes": 23698,
+      "sha256": "04f2e7cf65937c62af9a03b4e20dab043188f081a513e4f638253a996ebf0ba7"
+    },
+    {
+      "file": "game/src/lighting/tenement.ts",
+      "bytes": 18678,
+      "sha256": "b2beb7fdd99530f141ccc7b4a6f418dc316ccade831d206fcac311123c1422bf"
+    },
+    {
+      "file": "game/src/lighting/water-film.ts",
+      "bytes": 12224,
+      "sha256": "f909e1998796dc19be368d2b125256b3113059e6c8da34937b236506e2c036ba"
+    },
+    {
+      "file": "game/src/lighting/weather.ts",
+      "bytes": 3937,
+      "sha256": "4cb691edae7382486cfe625ad4d189da844b6bc55d7cf059080f4634e4d62647"
+    },
+    {
+      "file": "game/src/main.ts",
+      "bytes": 1852,
+      "sha256": "bb93c6832e7b854f046348a51af5f0f96909642b3100933c85d26683f8519d3d"
+    },
+    {
+      "file": "game/src/perf/adapter.ts",
+      "bytes": 8764,
+      "sha256": "0b2f548f15ada2f674f89b3cc8af92fe951d03fe6c6e95194272174b8978bffb"
+    },
+    {
+      "file": "game/src/perf/basisBoot.ts",
+      "bytes": 3541,
+      "sha256": "9bcd6f84b8c66d78f1db5ed06af3cc72cf73e69ce1481d2234e9b0a5bc8afc45"
+    },
+    {
+      "file": "game/src/perf/bitmap.ts",
+      "bytes": 3456,
+      "sha256": "0fccd237ed825287f93d075093cde8e24909699d7cf8d50451bc2c726b3d1532"
+    },
+    {
+      "file": "game/src/perf/calibration.ts",
+      "bytes": 10650,
+      "sha256": "c89c5ed7c6b5d4ab1faf06cf7fbdef96d29e10fa484cc33ec84c28bbd1b09dbe"
+    },
+    {
+      "file": "game/src/perf/chassis-survey.json",
+      "bytes": 19277,
+      "sha256": "a07c82f08b8bb0d4ea0d0bbdd4fd1797b2a377a1612edaa6b408ba4874b125f8"
+    },
+    {
+      "file": "game/src/perf/chassisDecode.ts",
+      "bytes": 6949,
+      "sha256": "3b25e90d797572b04f4cc923444677d7d06e20c4643b2a0fed423977c381bba8"
+    },
+    {
+      "file": "game/src/perf/chassisStream.ts",
+      "bytes": 12465,
+      "sha256": "2a7da92bb88d28d34ebd11935ff608151cb7e07234cb95b6965c254902868469"
+    },
+    {
+      "file": "game/src/perf/chassisWorker.ts",
+      "bytes": 2470,
+      "sha256": "ef6c2a6991571f496b0b6a192cc7a9e5c9a56f74598f33573f10d003c2ba6bf3"
+    },
+    {
+      "file": "game/src/perf/compactSurfaces.ts",
+      "bytes": 11921,
+      "sha256": "405e4bbaae4f3640c14ed2b37a6b13b159faa92cdd9fcd3e9e22d4c310ec36ac"
+    },
+    {
+      "file": "game/src/perf/contentDigest.ts",
+      "bytes": 3570,
+      "sha256": "96e3940942a645c854aa132ade3078dc67116612a43771fb916661e530ad499e"
+    },
+    {
+      "file": "game/src/perf/continuity.ts",
+      "bytes": 5177,
+      "sha256": "77eeb6e99bf8af819986a0d3ae757f071b73d5e94db55f170ee4948429cdc8a8"
+    },
+    {
+      "file": "game/src/perf/coverage.ts",
+      "bytes": 3704,
+      "sha256": "0a67132a68d5569e519ba6f14a2d8e9a54b6f8d2321d6dbd4d70cf977675fbd1"
+    },
+    {
+      "file": "game/src/perf/cpuPhases.ts",
+      "bytes": 6955,
+      "sha256": "68b5df1908b298121123cba1299488e7c65cb737cc9271a28c8a431187f0ac62"
+    },
+    {
+      "file": "game/src/perf/diagnostics.ts",
+      "bytes": 6823,
+      "sha256": "28d8207c89bf01f0d24212a2d8a08d5b1a1532a2091eb705d088e00c00f5de5c"
+    },
+    {
+      "file": "game/src/perf/distance.ts",
+      "bytes": 4305,
+      "sha256": "960780eea3d7afbe971e970dbd6557fb52d121dfb49ffb873198a6ff72bfc5a6"
+    },
+    {
+      "file": "game/src/perf/districtForge.ts",
+      "bytes": 4256,
+      "sha256": "e3a79f92db946d79be074a48dda947917afc693b0c7d67533046e4ef8839934f"
+    },
+    {
+      "file": "game/src/perf/districtSubmission.ts",
+      "bytes": 24746,
+      "sha256": "89071b53408fdb6edc16fc6a7e59acaa208d57bd4413afa22bfcff9182ddbb2e"
+    },
+    {
+      "file": "game/src/perf/districtWorker.ts",
+      "bytes": 2657,
+      "sha256": "d53f56ef74a0563bed79c4ec081b81ea045e603875dc5a51c5b71749b073136b"
+    },
+    {
+      "file": "game/src/perf/elapsed.ts",
+      "bytes": 421,
+      "sha256": "d158eb4e0b8e7bbfff98e66d35d3a5a86dcb5061425d7d9f74867d3a33e90bd8"
+    },
+    {
+      "file": "game/src/perf/finishAtlas.ts",
+      "bytes": 7140,
+      "sha256": "f916c9b0a559144e30a3529880b8319a78803cee9a440b7ba83c8f970e521663"
+    },
+    {
+      "file": "game/src/perf/forged.ts",
+      "bytes": 4164,
+      "sha256": "92ae6cf73e7b23c513ab394c41c9da93096f771dbdbfadfdec12fa4bc4420917"
+    },
+    {
+      "file": "game/src/perf/glQueries.ts",
+      "bytes": 4353,
+      "sha256": "48cd69229ce956c81027dadf3965915e50935a51d8317371ac4adcc776bf421f"
+    },
+    {
+      "file": "game/src/perf/gpu.ts",
+      "bytes": 12027,
+      "sha256": "8f8c8a29943a0d7e4ed8f687dead38440736a229ad5d3e3fc0b8fed94581dab5"
+    },
+    {
+      "file": "game/src/perf/heldScene.ts",
+      "bytes": 4664,
+      "sha256": "a76f18a48185044ca748f3ab51c97ee18c61fc31d982b5f84b7a98a90ecca5e1"
+    },
+    {
+      "file": "game/src/perf/inflateWorker.ts",
+      "bytes": 569,
+      "sha256": "b305b3169fbcda8fca507de27593876cda223c08e92761044175c023e4c6517c"
+    },
+    {
+      "file": "game/src/perf/instanceBands.ts",
+      "bytes": 3087,
+      "sha256": "9a496f4d39973048d6cb5247103776cfafc2739f1c1644b7b2319bec35916106"
+    },
+    {
+      "file": "game/src/perf/islands.ts",
+      "bytes": 3270,
+      "sha256": "41ec681b4d0df354823ca925d52d1bb3b6889403b02f6096c3329d3503480789"
+    },
+    {
+      "file": "game/src/perf/laminates.ts",
+      "bytes": 6077,
+      "sha256": "2f344072c4762eab977e9353ebc38612b4b9f7a2fd0ece9379b82215125772c8"
+    },
+    {
+      "file": "game/src/perf/load.ts",
+      "bytes": 5958,
+      "sha256": "6dfb6733fbd906af397967f9f93b5bdda2edda10f3c264c1976b5a2897e2377d"
+    },
+    {
+      "file": "game/src/perf/makePress.ts",
+      "bytes": 1518,
+      "sha256": "3569da3b75ff79db10adf8abf8d3acf5cd579c2ac084759774622d4e12e1de6b"
+    },
+    {
+      "file": "game/src/perf/marks.ts",
+      "bytes": 2134,
+      "sha256": "ac139df746d4bd91166d9fcaa8baa6bea375ef72e93ace7cf13c39c6a8178276"
+    },
+    {
+      "file": "game/src/perf/materialWorker.ts",
+      "bytes": 955,
+      "sha256": "d14ce5b2aeb5323501af6d9e0bdf9c5f086c868f36ccdb3323c00bbc006229f2"
+    },
+    {
+      "file": "game/src/perf/mirrorFootprint.ts",
+      "bytes": 2397,
+      "sha256": "ae75fdb71413c123dcdb8075542ff69751b82765075e197dd072fc743b917884"
+    },
+    {
+      "file": "game/src/perf/mirrorSelection.ts",
+      "bytes": 1586,
+      "sha256": "87437b47732ed66c0c35fb867e8aeede79495590f45b147f04597f4f69614bde"
+    },
+    {
+      "file": "game/src/perf/passBounds.ts",
+      "bytes": 10149,
+      "sha256": "1f7891466f791e07e2c3db88529a83463e74b641298970dcaaad54c847b64a18"
+    },
+    {
+      "file": "game/src/perf/payload.ts",
+      "bytes": 2943,
+      "sha256": "f3206452c6b09b53f03e2cee3d5ded5eef88feab17af7934480d8f50767db041"
+    },
+    {
+      "file": "game/src/perf/picture.ts",
+      "bytes": 3583,
+      "sha256": "a975c58e6be9020ab7f12d9d466158c44a6bd5d898fddd0f0ebcf7a9c3a18ed9"
+    },
+    {
+      "file": "game/src/perf/pointHandoff.ts",
+      "bytes": 1536,
+      "sha256": "95ed239008e045352d5f96cd7da6aa8b38e541c7a6db4c77cd97c7375522db22"
+    },
+    {
+      "file": "game/src/perf/profile.ts",
+      "bytes": 12256,
+      "sha256": "63abe6b600deb4571f06ffb2db13f5f652c5cfe580c5a4315aa328bf8a127c76"
+    },
+    {
+      "file": "game/src/perf/quality.ts",
+      "bytes": 3081,
+      "sha256": "913fab76140b1717524b6bbb07bf40ecba7220950db5cae94a25cf6887f482c8"
+    },
+    {
+      "file": "game/src/perf/radiance.ts",
+      "bytes": 6841,
+      "sha256": "fcb7f612e3e8592ef0048b3ec1e7e91d732e6220f3e914fe312751df420c25ce"
+    },
+    {
+      "file": "game/src/perf/residency.ts",
+      "bytes": 7044,
+      "sha256": "b706a75a44d905bee616a2e3b8cc350dcc543a512a99f776d6da3e0a76920e92"
+    },
+    {
+      "file": "game/src/perf/rigidWorld.ts",
+      "bytes": 1690,
+      "sha256": "3374a24518c2a970536f95e5cc2dcf76af55dabe1e833790eab715e869594dfc"
+    },
+    {
+      "file": "game/src/perf/route.ts",
+      "bytes": 6751,
+      "sha256": "e1e75ebd442a2246d9cb76667a97543a46f936dd31455c8fbca999c74ea629b0"
+    },
+    {
+      "file": "game/src/perf/secondarySpans.ts",
+      "bytes": 8588,
+      "sha256": "17dc8904722565a434514f09721ada90aed08d5583c12a930788c0328f66c616"
+    },
+    {
+      "file": "game/src/perf/section-kernel.wasm",
+      "bytes": 6670,
+      "sha256": "c600be1ca1f7649f023d36feff164cd575a1e4a8869fadb52602b70badbaab7c"
+    },
+    {
+      "file": "game/src/perf/sectionBatch.ts",
+      "bytes": 14269,
+      "sha256": "18cd42bd872bbf1331dfdc7202490538fdd9cfc11b59273a7f16030224f21b00"
+    },
+    {
+      "file": "game/src/perf/staticRanges.ts",
+      "bytes": 6097,
+      "sha256": "68209d055aa26bb11895d4861118a66c9edc40d3dd36e60dcda37c24f0115a74"
+    },
+    {
+      "file": "game/src/perf/textureSource.ts",
+      "bytes": 5777,
+      "sha256": "9dd8fff60ee6c79fb7ea47bed652f84c378848d060b75eac513246f934a768c1"
+    },
+    {
+      "file": "game/src/perf/transport.ts",
+      "bytes": 6358,
+      "sha256": "7b6e1e065bb7d5a8ade6d48137461d46fb64f65ebe95d36031bf8cf9eba8624d"
+    },
+    {
+      "file": "game/src/perf/uniformEnvelope.ts",
+      "bytes": 3311,
+      "sha256": "d421291dd72398a4c23527bdbdc13ba17614ec0c742815cfa216be15728cc10e"
+    },
+    {
+      "file": "game/src/perf/uploads.ts",
+      "bytes": 7315,
+      "sha256": "b775caf1434c8efecebedcaebca623ba0b8d108b1fed43a0e034014fecd840d0"
+    },
+    {
+      "file": "game/src/perf/visibility.ts",
+      "bytes": 6576,
+      "sha256": "36c4840a5d14dc001969d850bbe22d58d526e7b9b9fab5d8b210f6fb27a49a70"
+    },
+    {
+      "file": "game/src/perf/workshop.ts",
+      "bytes": 6914,
+      "sha256": "145036b4fea3036418af4fcadb6f0b0afe269694a141dfa3c67c47e8b7217416"
+    },
+    {
+      "file": "game/src/player/blade.ts",
+      "bytes": 15111,
+      "sha256": "9a9eeb8c0705fadb902660dbb0e1d941319df62f3ee48c1820ae3308ee8a2e1e"
+    },
+    {
+      "file": "game/src/player/camera.ts",
+      "bytes": 9257,
+      "sha256": "5a0b71d0d4015737d4f50a4b00e99d6b75a8035b54b9c129d6319b8043c84ca6"
+    },
+    {
+      "file": "game/src/player/capsule.ts",
+      "bytes": 14684,
+      "sha256": "eb073550f668a45a1570568c8ea6cc09c63b5b9e46c832bf8c3cd30c0c29ada2"
+    },
+    {
+      "file": "game/src/player/clearance.ts",
+      "bytes": 10693,
+      "sha256": "bad8c50327581f1baf1c725ca78df8e6128e303f79a0e1f64eee1d3cfc5b66ab"
+    },
+    {
+      "file": "game/src/player/controls.ts",
+      "bytes": 923,
+      "sha256": "e161fd494dc97baf0d8dfdfd15078c24cc489e3fa4dd5c9251e54158979e92a0"
+    },
+    {
+      "file": "game/src/player/index.ts",
+      "bytes": 5445,
+      "sha256": "ae96b048aece35e6aee15f90f64de85b7d3dc022e8df6dfb63bc684d53cc2253"
+    },
+    {
+      "file": "game/src/player/math.ts",
+      "bytes": 3575,
+      "sha256": "d02066086290360ad28064f72e01276e1d3f4cb58a15a2e740830271d9c17914"
+    },
+    {
+      "file": "game/src/player/pilot.ts",
+      "bytes": 17488,
+      "sha256": "e12cc17f74ccffeb6cd22a4f277e279759dddd48106b0d6f650a70cd951c2ef2"
+    },
+    {
+      "file": "game/src/player/response.ts",
+      "bytes": 9388,
+      "sha256": "f350202847691aa6b76e495f28abca1aa04a95ec921b9b1f868e8effbc325015"
+    },
+    {
+      "file": "game/src/player/traffic.ts",
+      "bytes": 4057,
+      "sha256": "9d26b7f140334124a96a58351b0fb28eea217112ed4ed7d0e50b59b453777243"
+    },
+    {
+      "file": "game/src/player/traversal.ts",
+      "bytes": 24336,
+      "sha256": "df6f080f74f5052784e75e64e89eb1763b13fd369a9a7745542d923072f369d6"
+    },
+    {
+      "file": "game/src/player/warning.ts",
+      "bytes": 3260,
+      "sha256": "0251a0fd83b965133b6123237bcccff17115909ea31d4747272e0a440c9183e1"
+    },
+    {
+      "file": "game/src/post/index.ts",
+      "bytes": 20237,
+      "sha256": "3ce6f38d47a5c441c7315550b35d8d31c20720b086baef356de864d6ade4a8e0"
+    },
+    {
+      "file": "game/src/post/signal.ts",
+      "bytes": 6278,
+      "sha256": "975192f4c6c91b360f62a6e59e1bf2978e080f05bda2b1c4c0c723ca9dade8d1"
+    },
+    {
+      "file": "game/src/shared/contracts.ts",
+      "bytes": 15600,
+      "sha256": "ff6af98e97965e16c886ecae5dcd0e93672d7a3a3ba85ccda913b98b05cb645b"
+    },
+    {
+      "file": "game/src/sky/sump.ts",
+      "bytes": 7064,
+      "sha256": "2b52421d2a31d30e64feec79236d6565e1466ee88cd41e33b805594540c65e9a"
+    },
+    {
+      "file": "game/src/ui/controls.ts",
+      "bytes": 16547,
+      "sha256": "45da72905749864f379eace5adc7b40d5e6b8c564c9268aadcbb81828eec44cb"
+    },
+    {
+      "file": "game/src/ui/display.ts",
+      "bytes": 4543,
+      "sha256": "4637979b75ef044753da1800dbccde84a148b3429c03fd034058e88e11e2fb23"
+    },
+    {
+      "file": "game/src/ui/encounters.ts",
+      "bytes": 4688,
+      "sha256": "de5f3a2dbdb5f5a3d6d48e4250c9a509e573130008ec7aebba842f26ca7b8c22"
+    },
+    {
+      "file": "game/src/ui/entry.ts",
+      "bytes": 5738,
+      "sha256": "94e57c12c6db89aea5f37f44719ab34043598f014a0c0f20674e96a9d89dd492"
+    },
+    {
+      "file": "game/src/ui/index.ts",
+      "bytes": 12413,
+      "sha256": "8e95ef6aca2d682c3e2465b1ff52469941064898c1d6f1f2b0ce60166eafc1bc"
+    },
+    {
+      "file": "game/src/ui/loading.ts",
+      "bytes": 3659,
+      "sha256": "179aea397869702fc1ef4b58c10e31dd72dc5737a5193f1bac4f393364114880"
+    },
+    {
+      "file": "game/src/ui/navigation.ts",
+      "bytes": 6721,
+      "sha256": "118af09e6247cfa9c7569ed62198bf46f4a139824b11ea2470deb60691bcd1d1"
+    },
+    {
+      "file": "game/src/ui/recovery.ts",
+      "bytes": 4584,
+      "sha256": "64adae6a3557fc38a8a0ac3e60f2405b50cdc2e06764fbfd78437486bac3bc85"
+    },
+    {
+      "file": "game/src/ui/software.ts",
+      "bytes": 2090,
+      "sha256": "eef4060f55b9e6ef3a0ae0fa7872cfe014f7f3e382998acafa7ea999b3b2e383"
+    },
+    {
+      "file": "game/src/ui/visit.ts",
+      "bytes": 8625,
+      "sha256": "523c88e9cdd8b81129a98d4cdc468acd307458f6c944a959ac90bd84d2647397"
+    },
+    {
+      "file": "game/src/ui/visor.css",
+      "bytes": 20904,
+      "sha256": "6be27acdb1d0e115aaa6279ac4b68d646cbb21d12d97a52f71ba4cb70c84f9f1"
+    },
+    {
+      "file": "game/src/ui/visor.ts",
+      "bytes": 18541,
+      "sha256": "b7970b0d95a57b1cbd3a7f8fbf73e3377d8dc0c0b463a49a39e64d5dba0c1d4c"
+    },
+    {
+      "file": "game/src/vfx/ambient.ts",
+      "bytes": 10854,
+      "sha256": "2d758f8d9c841528530075ca7743100a470e5be900cf31fc1134e135d0e4c380"
+    },
+    {
+      "file": "game/src/vfx/brushes.ts",
+      "bytes": 14876,
+      "sha256": "6d985683409fc4ce28eabfcb51391847b5131804013e9e31c51bcee482736042"
+    },
+    {
+      "file": "game/src/vfx/cues.ts",
+      "bytes": 24540,
+      "sha256": "a1b2bf93fbf73384465cda6c48e913e0bd5f5b7de0d963afc0956168e7a4f9dc"
+    },
+    {
+      "file": "game/src/vfx/dev.ts",
+      "bytes": 3078,
+      "sha256": "a82e0a7d6efaaeb0e4f203db60229b936e449de117653070a8c71b1a9af765a6"
+    },
+    {
+      "file": "game/src/vfx/discharge.ts",
+      "bytes": 15794,
+      "sha256": "6c9efa91bd94da1035e84ccf96f9bf324a89c895273ea9926a6825ed2bb67931"
+    },
+    {
+      "file": "game/src/vfx/index.ts",
+      "bytes": 18469,
+      "sha256": "e0f9bac51ffa58b7deab9ed0d30bea26bf064ce39d800e01f7697cf363594471"
+    },
+    {
+      "file": "game/src/vfx/irradiance.ts",
+      "bytes": 2649,
+      "sha256": "97abd97c0f22e8c71e1a5383437cabae30bb0d98be7d31b260a01be1053e1b9a"
+    },
+    {
+      "file": "game/src/vfx/particles.ts",
+      "bytes": 12168,
+      "sha256": "021cc8e03599e3b67b009b5efe521eed8c077cfc7cd83e68bfcae36ffa583ba3"
+    },
+    {
+      "file": "game/src/vfx/petals.ts",
+      "bytes": 20691,
+      "sha256": "e876bd580fc7043c1f1e5394ad4aba9a9738c1f0bbd62c38bb6e1f83250b36c7"
+    },
+    {
+      "file": "game/src/vfx/receivers.ts",
+      "bytes": 6572,
+      "sha256": "6356bac8b4e556c4d96411eab007f9f34e7b290d73655752acfbded6129a57e4"
+    },
+    {
+      "file": "game/src/vfx/ribbons.ts",
+      "bytes": 5702,
+      "sha256": "f0044918d083f322056e272e56abb5e6e6f97cc05627e205f0165632fc81cefa"
+    },
+    {
+      "file": "game/src/vfx/rupture.ts",
+      "bytes": 7171,
+      "sha256": "e0dad8272c88faedc8fc0a277eb4a7b0a99d482c16d0f43807ec1536ef838548"
+    },
+    {
+      "file": "game/src/vfx/score.ts",
+      "bytes": 20328,
+      "sha256": "32b841a453b79d9e450a25d73041792662498837ad38a1b7afcb25d4d1ccd33e"
+    },
+    {
+      "file": "game/src/vfx/sheets.ts",
+      "bytes": 6486,
+      "sha256": "84f46eeaa78c8683a754ef333aa9901ccf4c588c9f1d42e9ec8f38e1969a9005"
+    },
+    {
+      "file": "game/src/vfx/stand.ts",
+      "bytes": 9564,
+      "sha256": "bd33e7a6d35af5578bd15ddaa9d5c701bd807394d3d1002521ef004afecff9b2"
+    },
+    {
+      "file": "game/src/vfx/transmission.ts",
+      "bytes": 1089,
+      "sha256": "400aa04cd81774e70c95163352d79c7b009a44943689d0a59f6d05e105f10b42"
+    },
+    {
+      "file": "game/src/vfx/wash.ts",
+      "bytes": 26413,
+      "sha256": "392e9f73ea90bf65669b1675942c2209ecf601e257b0fee8f7c0e99aff83b019"
+    },
+    {
+      "file": "game/src/vfx/wet-metal.ts",
+      "bytes": 6392,
+      "sha256": "ae8d8176df046704828e18b6fa0b81c8c1020fb865676f9ced829e9ee8e04603"
+    },
+    {
+      "file": "game/src/viewmodel/dev.ts",
+      "bytes": 4637,
+      "sha256": "ea3c124ceead94f19258b95a59f3a92dc7663784870523d6142e8ac5172b097f"
+    },
+    {
+      "file": "game/src/viewmodel/motion.ts",
+      "bytes": 13200,
+      "sha256": "35f685acb3de0480a2cb2660f0f075978772cecfafb661757dc6b8e33ee73275"
+    },
+    {
+      "file": "game/src/viewmodel/optics.ts",
+      "bytes": 3434,
+      "sha256": "2eb4c443d18002ff5e24231df782c2ba14b3fd0fbbb5897782c5007142cab6ef"
+    },
+    {
+      "file": "game/src/viewmodel/render.ts",
+      "bytes": 7562,
+      "sha256": "ac0d11c49963446b025b370b21a693551bdc815a4d8452dc45abb2514e007816"
+    },
+    {
+      "file": "game/src/viewmodel/rig.ts",
+      "bytes": 24510,
+      "sha256": "e470cc10d29f3690340a1d959cab098fde80915976db0805313850c462ee87ed"
+    },
+    {
+      "file": "game/src/world/airwell.ts",
+      "bytes": 29742,
+      "sha256": "b028828d58966811171f25c388a61751e548b6225e41715b45aaea06987973c2"
+    },
+    {
+      "file": "game/src/world/armature.ts",
+      "bytes": 11413,
+      "sha256": "73706fdd129e5d731c06a3ced2edb581e576dddeb6081468330120a7ccb7fdd8"
+    },
+    {
+      "file": "game/src/world/audit-clock.ts",
+      "bytes": 1734,
+      "sha256": "eba67c2eb2ab5c0b93a26cade85274e55df85b2ed95f776fd6a450cdd68e5420"
+    },
+    {
+      "file": "game/src/world/blossoms.ts",
+      "bytes": 18845,
+      "sha256": "5e1a7b9df63aae9f03eefa0fc54b0b5a3d416cd29ab1b3c8a4c69e24c7cd5fa9"
+    },
+    {
+      "file": "game/src/world/blueprint.ts",
+      "bytes": 11166,
+      "sha256": "2137088d1cd49c8d7cc3c7a85e491b0531b066fa06921afd41efb6224f01d39b"
+    },
+    {
+      "file": "game/src/world/canopy.ts",
+      "bytes": 12299,
+      "sha256": "36894eb0ae2646eca82eae0eb0c7e9680b908b1431df6a4c6190680f26a1e142"
+    },
+    {
+      "file": "game/src/world/circuit-lane.ts",
+      "bytes": 15899,
+      "sha256": "110a627711e7d050839658315463791647dd826cdc5c537821e06e64c531f568"
+    },
+    {
+      "file": "game/src/world/collision.ts",
+      "bytes": 8335,
+      "sha256": "650e79a61af24afc9ab58bdb7cda94aab3dc40cb56b17594619110edb3708794"
+    },
+    {
+      "file": "game/src/world/concourse.ts",
+      "bytes": 25281,
+      "sha256": "20cb18d258df0e4043fcaa2540ce04c12d7e52ae0cc752559165b6b79376ab43"
+    },
+    {
+      "file": "game/src/world/counterweight.ts",
+      "bytes": 25735,
+      "sha256": "150bedc97cfb4f2d5cabd8c61fd7b3e7e481b9513e23582b79600ac92900077e"
+    },
+    {
+      "file": "game/src/world/crown-hoist.ts",
+      "bytes": 6132,
+      "sha256": "c8e1198359238d4fcaafe4b034b82b297e7894d97f237fbfc3d78d38d4b9b5ce"
+    },
+    {
+      "file": "game/src/world/crowns.ts",
+      "bytes": 34794,
+      "sha256": "4beeb7bf4155e175d21f5fc6c6092bf58261de35319f5c54526671139ae76951"
+    },
+    {
+      "file": "game/src/world/dev.ts",
+      "bytes": 10055,
+      "sha256": "029ddc047c86b8a7651fb4453397669eb0d6f8c59d781eb0979e2a18b8c42ebe"
+    },
+    {
+      "file": "game/src/world/district.ts",
+      "bytes": 7222,
+      "sha256": "cda186cd3a5a8fcf6866183671f60653b52bc79a0848acc7d5b393b621e0a921"
+    },
+    {
+      "file": "game/src/world/drainage.ts",
+      "bytes": 873,
+      "sha256": "afdb30bb258d7e07adca58b4e55ea20e68cfca68e72472efd99b5c54b101d40b"
+    },
+    {
+      "file": "game/src/world/dusk.ts",
+      "bytes": 21343,
+      "sha256": "ebc82e051a5d9b5abc318d07cd94e2b5c4f69260bfdc73b6fa63c99c9d7fb8cf"
+    },
+    {
+      "file": "game/src/world/fabricator.ts",
+      "bytes": 22354,
+      "sha256": "718a5dc7bbcc5d1121a891a7835348c3053808a1424a238d4c100498d242e1a0"
+    },
+    {
+      "file": "game/src/world/fixtures.ts",
+      "bytes": 5172,
+      "sha256": "5d2fa178f810be93f8b1a6975a669ffccf18d1894d78612c26a202164102481b"
+    },
+    {
+      "file": "game/src/world/flux-foundry.ts",
+      "bytes": 25172,
+      "sha256": "648bbb68c6d5849445a37e281707c729dcbcfd7dcd00890f757c340e1afa9cd1"
+    },
+    {
+      "file": "game/src/world/frame-meter.ts",
+      "bytes": 8067,
+      "sha256": "206d0694ddf5957105e4843528f36c8baff626390ef3a5f2257f08622a5f5f44"
+    },
+    {
+      "file": "game/src/world/freight.ts",
+      "bytes": 17590,
+      "sha256": "addfc687c7db26ba092bd046f4b49522730f2553747ca24fb8d5aed672dfdf58"
+    },
+    {
+      "file": "game/src/world/gardens.ts",
+      "bytes": 7040,
+      "sha256": "4dcae5d8123419019750af888d061dcf5e869848087fb4fc9250e93e8cba6422"
+    },
+    {
+      "file": "game/src/world/gate-kit.ts",
+      "bytes": 27493,
+      "sha256": "9ef911d39cf233b7f74b5d2388ab2a273735ed85064f4b5758966598e2f8d582"
+    },
+    {
+      "file": "game/src/world/hardware.ts",
+      "bytes": 9594,
+      "sha256": "06bf173864f8e26e1db27c21a18b01ad30b1f336005a5e25371e398b851eaa3d"
+    },
+    {
+      "file": "game/src/world/hoist.ts",
+      "bytes": 16498,
+      "sha256": "7868f818f01d723b7bd3ca9646253be7440602993add0ba4d83dd45acd9ee1f8"
+    },
+    {
+      "file": "game/src/world/index.ts",
+      "bytes": 6385,
+      "sha256": "49ce91da23f8569f37e96e20f74aa11f920e2ea48071d5bfaddc41c9971bedcf"
+    },
+    {
+      "file": "game/src/world/induction.ts",
+      "bytes": 19929,
+      "sha256": "f3af9de394a9b0ac2f88927acb6b92499db37336590ab59163c4b59ed56bad3d"
+    },
+    {
+      "file": "game/src/world/landing.ts",
+      "bytes": 12417,
+      "sha256": "540b3d86734e5e4015a1c48acb3ee32e19168301f14963ba085f135251641f75"
+    },
+    {
+      "file": "game/src/world/lift-stack.ts",
+      "bytes": 18174,
+      "sha256": "78addf4ed21167a823acfbda1efc4945f1cf3734cb91702489b694ea31dfc762"
+    },
+    {
+      "file": "game/src/world/locks.ts",
+      "bytes": 12385,
+      "sha256": "0f24ae93493e16bd1cff6c08389fa5330a52cb1f113686f2e167d85cb58e2387"
+    },
+    {
+      "file": "game/src/world/market.ts",
+      "bytes": 16959,
+      "sha256": "9ee160b32dcecf508c16de53fb3078de3e9baec6ba932f7a813db43e5a04643d"
+    },
+    {
+      "file": "game/src/world/nav.ts",
+      "bytes": 8863,
+      "sha256": "2cdc964cf08c2209d5169e72417ca8b2baaf138e236debc8393753ebba6a4848"
+    },
+    {
+      "file": "game/src/world/outfall.ts",
+      "bytes": 19345,
+      "sha256": "752a6acc799c13a396764a089b8e8ff9ec941ce5b3471113eef07aaafffab159"
+    },
+    {
+      "file": "game/src/world/pass-meter.ts",
+      "bytes": 4991,
+      "sha256": "6889f0ac61adafd17fc3d335964c3ef57b2faf4628bd28305d4f4da72710aa6c"
+    },
+    {
+      "file": "game/src/world/paving.ts",
+      "bytes": 7410,
+      "sha256": "a06b2083fb703cf367506dfb5787a91b9eccd0172ef5063180bd7c6c4b7b600c"
+    },
+    {
+      "file": "game/src/world/presentation.ts",
+      "bytes": 2891,
+      "sha256": "ee30c098eb753a87f71322f9a90d82599b767e9603662361d5d19a986487c455"
+    },
+    {
+      "file": "game/src/world/pressure.ts",
+      "bytes": 18603,
+      "sha256": "dc37d9613df3a1cc740331cda1870acbfbcc7819ff54fc746d5ad45664465857"
+    },
+    {
+      "file": "game/src/world/pumpworks.ts",
+      "bytes": 14621,
+      "sha256": "a8d6dd1318f1ba154f46249afd43034cc3519a2360447a81c6faf78e81e6bd99"
+    },
+    {
+      "file": "game/src/world/railhead.ts",
+      "bytes": 21218,
+      "sha256": "6905f7bfa6ea0f5c2aa65dca07e6ac262a148215149e337c3a4b5eaa4a9efbb7"
+    },
+    {
+      "file": "game/src/world/rain-seams.ts",
+      "bytes": 3493,
+      "sha256": "94f1804fc92e3f0b90f25e22c54dc7e3761ce0c4326509d8f264bace3a22cd21"
+    },
+    {
+      "file": "game/src/world/red-line.ts",
+      "bytes": 20496,
+      "sha256": "edcdfa2b6152211f5f1a7a8ca0f618c6433373ddea9bccfd68d44aebb4f47011"
+    },
+    {
+      "file": "game/src/world/relay-array.ts",
+      "bytes": 12857,
+      "sha256": "1f9d671befd4d49d3db74eb62a4349e39700f284446c66e1abf3b4822013f72a"
+    },
+    {
+      "file": "game/src/world/relay-roofs.ts",
+      "bytes": 16287,
+      "sha256": "81add44337dad7a71c911f7987b8db1e53be570fc59cebe7fddf70a3b37a827c"
+    },
+    {
+      "file": "game/src/world/repair-yard.ts",
+      "bytes": 8849,
+      "sha256": "103333cf31a114824360eeeb1577ddd1c7ff4d59cbc0a962b147f62119c6af71"
+    },
+    {
+      "file": "game/src/world/repertoire.ts",
+      "bytes": 12716,
+      "sha256": "7572dbf74916486ea53c9af32523682554b6610916e886cf72f1e2a1e6b38496"
+    },
+    {
+      "file": "game/src/world/resonator.ts",
+      "bytes": 12025,
+      "sha256": "b4e04a19d744d3346b1a4c7586d7d586dac45d539b5aa1fae8fc2e1ab492c8a3"
+    },
+    {
+      "file": "game/src/world/route.ts",
+      "bytes": 15051,
+      "sha256": "b14a2e8c7e6d0c9e7caff6f7e1ee9701eb3776b8f9c2ee839ab5cdd937c78c3b"
+    },
+    {
+      "file": "game/src/world/saffron-kit.ts",
+      "bytes": 22598,
+      "sha256": "1f2a7f9321f9b73789dc1a56b502dbc9e59456c51131371c63b32d8d14da433b"
+    },
+    {
+      "file": "game/src/world/saffron.ts",
+      "bytes": 18145,
+      "sha256": "956404f981c7f75ca3a4f8cb1d93820a96e0768eb2bf95b654e57ae9e07ab826"
+    },
+    {
+      "file": "game/src/world/salvage.ts",
+      "bytes": 7667,
+      "sha256": "a1ec4687866c57c882a8193867bda374d66f50dbb64905315a05956c5c0cf4c8"
+    },
+    {
+      "file": "game/src/world/service-tunnels.ts",
+      "bytes": 8548,
+      "sha256": "20c7d676b464c4a035a44cb80ba963c7c3262506daf124027e45ea1d5cba8a49"
+    },
+    {
+      "file": "game/src/world/shops.ts",
+      "bytes": 21174,
+      "sha256": "620dbd7d20285aac38aefe2b84c2e8de2f72768a0233c1eb957deb2d2de60f6f"
+    },
+    {
+      "file": "game/src/world/signs.ts",
+      "bytes": 7958,
+      "sha256": "b8f60d6d91127940455f81e136247502f8870e228cda834c2dd70365b25f9b16"
+    },
+    {
+      "file": "game/src/world/skyline.ts",
+      "bytes": 27451,
+      "sha256": "1fb169dc0a90567e58d3162add79faf4887a8525fe9ca52816187d4822710afa"
+    },
+    {
+      "file": "game/src/world/smelter.ts",
+      "bytes": 35012,
+      "sha256": "75c674a1b051d04e009ba52bd46cf99c5fec3b31da41cecda2af9d045bec671e"
+    },
+    {
+      "file": "game/src/world/street-life.ts",
+      "bytes": 10824,
+      "sha256": "b40c4a4259315ca931645aa0b9deda12f91a63ce7842ef96f462e0eea98a1a5d"
+    },
+    {
+      "file": "game/src/world/structure.ts",
+      "bytes": 5712,
+      "sha256": "33a5e774ee0f7552a1b87afb0c9ac7f5bafe4688c5ef4feff24d9e670dd74433"
+    },
+    {
+      "file": "game/src/world/survey.ts",
+      "bytes": 7369,
+      "sha256": "e3d2d01b73038949adb5be92573a9990b567a8fb365ee49d393228cf99363533"
+    },
+    {
+      "file": "game/src/world/suspension.ts",
+      "bytes": 5011,
+      "sha256": "e4f2e8655e5b35376d38a7a0a694c33329e18384d2311394283597fc782cc726"
+    },
+    {
+      "file": "game/src/world/switchboard.ts",
+      "bytes": 16527,
+      "sha256": "3d577c18d08299771ca57596580e61d64c4731e1cc2bc07bdd66dd89a0b5252a"
+    },
+    {
+      "file": "game/src/world/tea-terrace.ts",
+      "bytes": 29910,
+      "sha256": "e3ba3012b48e5b9891a018b3835df9425613aa6a51ebdfb52739ea7d63f8a0fd"
+    },
+    {
+      "file": "game/src/world/tenants.ts",
+      "bytes": 21007,
+      "sha256": "4d7fdec96bca3b209bbc6978dad74bb53214621ceda4a21e26a09fc02761e406"
+    },
+    {
+      "file": "game/src/world/tier-lens.ts",
+      "bytes": 3913,
+      "sha256": "b3a2354c7967a3474613cf946ed3ee86c083995fceaa6a92d794fd41e280070c"
+    },
+    {
+      "file": "game/src/world/trade.ts",
+      "bytes": 11428,
+      "sha256": "810d84ce66a52d832ecb1429b18b3114f3d28648679a35547c718cedeaf4b15b"
+    },
+    {
+      "file": "game/src/world/transfer.ts",
+      "bytes": 14174,
+      "sha256": "1b6bbab341e6051bdcc18401b71b5f21ae52aa8f3d59c90aecd1bb6c5255deb2"
+    },
+    {
+      "file": "game/src/world/validate.ts",
+      "bytes": 12086,
+      "sha256": "66fa8de2d2f15526a040bb2e5bc3f3a708187947f987481a2c31188d889d581e"
+    },
+    {
+      "file": "game/src/world/view.ts",
+      "bytes": 6933,
+      "sha256": "5d57e96e07954f139615605e3804803ed6d2af4867e95ea3a82ded0a537d291d"
+    },
+    {
+      "file": "game/src/world/wall-plant.ts",
+      "bytes": 8528,
+      "sha256": "5f2a185efb5d8101103025d036a10101f1364cc76465a6cc64cce71f903697b9"
+    },
+    {
+      "file": "game/src/world/watch.ts",
+      "bytes": 4952,
+      "sha256": "eac6ba3076a51ef792039aa3c26e7880fdaa6b5dfdd89c9398400885e291aa3e"
+    },
+    {
+      "file": "game/src/world/worklights.ts",
+      "bytes": 28093,
+      "sha256": "4cd8dd7aaf72ff61711b20386a1301f142214e78224b3245884751f0d3784e92"
+    },
+    {
+      "file": "game/test/enemies/director.test.ts",
+      "bytes": 35146,
+      "sha256": "f3cfea37946faca782693e5742bd3263c8e7837c1addbf71ac37a3124319a046"
+    },
+    {
+      "file": "game/test/enemies/fracture.test.ts",
+      "bytes": 5930,
+      "sha256": "e7f554112dd8945defdc11bc78f8e30a37f4e153e09cd393f152c78361214d46"
+    },
+    {
+      "file": "game/test/enemies/kinematics.test.ts",
+      "bytes": 20369,
+      "sha256": "907c1a58bb6debf6db627eecbee8b7b68898a3fa5e313325ec6cab9b1a67f5fa"
+    },
+    {
+      "file": "game/test/enemies/playback.test.ts",
+      "bytes": 7845,
+      "sha256": "01dc1ddeb672eb73d7dd5665766f5a85437fe02c1a665be0b1599a7641751242"
+    },
+    {
+      "file": "game/test/enemies/section.test.ts",
+      "bytes": 5632,
+      "sha256": "e83954641fc469d3b9e1070143c9f7e1e6f50a00e9e1818d41c1fdf81edbe26b"
+    },
+    {
+      "file": "game/test/perf/adapter-retry.test.ts",
+      "bytes": 2843,
+      "sha256": "6f1490b9a32d4418d329d3670fcabc5d591ebb8f112d01d79326c2341b7ca395"
+    },
+    {
+      "file": "game/test/perf/adapter.test.ts",
+      "bytes": 10248,
+      "sha256": "0d016fd3082a38f40a7b12a132e94f50864d1a582bb7d244e42b165e95b2d014"
+    },
+    {
+      "file": "game/test/perf/basisBoot.test.ts",
+      "bytes": 4497,
+      "sha256": "98956173d23d8144460f61ff631af771f971199e47a760f56c70d2f41527398c"
+    },
+    {
+      "file": "game/test/perf/compactSurfaces.test.ts",
+      "bytes": 5971,
+      "sha256": "9e0aa2c5c24a706f364d69f89b2b5a70a9fb1c1a1a01b7bd10009252671607c7"
+    },
+    {
+      "file": "game/test/perf/continuity.test.ts",
+      "bytes": 2843,
+      "sha256": "b627cdc9637b4f7333c8adac3320ea7679e51d8cd842218a58d099e0cb5a8c4a"
+    },
+    {
+      "file": "game/test/perf/cpuPhases.test.ts",
+      "bytes": 1198,
+      "sha256": "9833bbdf53b3349ba6855d167b3f38cf415fe17735985be3a0567211db0ed348"
+    },
+    {
+      "file": "game/test/perf/diagnostics.test.ts",
+      "bytes": 2985,
+      "sha256": "312c05b983848fdf5d1cc05ee42c113809b5e51c2df73f71720d35b0d8697199"
+    },
+    {
+      "file": "game/test/perf/distance.test.ts",
+      "bytes": 5938,
+      "sha256": "d92816c5ccc137c916d3f3e1cfec025c42cbe2f110ac0314b32ec8cdb46b4f84"
+    },
+    {
+      "file": "game/test/perf/districtSubmission.test.ts",
+      "bytes": 13829,
+      "sha256": "73fcaf56c8906a1a906c6103478d647f29d536933f2ab16662a5c5aac5dd45e0"
+    },
+    {
+      "file": "game/test/perf/finishAtlas.test.ts",
+      "bytes": 2419,
+      "sha256": "672c8fec928ef4b0507017c4ce782d81a9fd7f3e0af79aa6a83a8a7b580c382f"
+    },
+    {
+      "file": "game/test/perf/instanceBands.test.ts",
+      "bytes": 5155,
+      "sha256": "91a79c9c9bd962c3c53f86ec4491a00858b84f00f9a24111ef583fd2934bc2bb"
+    },
+    {
+      "file": "game/test/perf/mirrorFootprint.test.ts",
+      "bytes": 2564,
+      "sha256": "ebf193a13a75612f47633c036dbda93ad0971035c68cefd6ef9e728efd154799"
+    },
+    {
+      "file": "game/test/perf/passBounds.test.ts",
+      "bytes": 6780,
+      "sha256": "1079125fa763babff79ad9ec077aeb381240f464f6d5992769da1c21dad7c25d"
+    },
+    {
+      "file": "game/test/perf/pointHandoff.test.ts",
+      "bytes": 1337,
+      "sha256": "96d55cd94abf21c6511cb66f2b8fb74ab6a68f8e092cfb0b121c4cb21d26b442"
+    },
+    {
+      "file": "game/test/perf/quality.test.ts",
+      "bytes": 2424,
+      "sha256": "8b6d26108a684d8b74c1d47816306d92a74fc234b7fe4da478d3c95f339aaaf6"
+    },
+    {
+      "file": "game/test/perf/radiance.test.ts",
+      "bytes": 4579,
+      "sha256": "9cd10357464ef2d51ca3b089fddc3c59b26df6531eb2938a1d00f47b48d52298"
+    },
+    {
+      "file": "game/test/perf/residency.test.ts",
+      "bytes": 1739,
+      "sha256": "9b33235e50a18b2f0959e09b36dbe7477cde15ed26b6d58a54a9b57f4957e2fd"
+    },
+    {
+      "file": "game/test/perf/rigidWorld.test.ts",
+      "bytes": 7189,
+      "sha256": "0b83143e683bc03d752b2df9bed7bf94775aef64e6da7c3b02ffa7119c314737"
+    },
+    {
+      "file": "game/test/perf/route.test.ts",
+      "bytes": 2052,
+      "sha256": "7dbcfc641e1b69271f7b87af4d49b21d8c0ed8af6163dda3db72ff167ede57a9"
+    },
+    {
+      "file": "game/test/perf/secondarySpans.test.ts",
+      "bytes": 4823,
+      "sha256": "c872538a9674056b2de6556b462ba857fa0275178904213a236002000d4557f4"
+    },
+    {
+      "file": "game/test/perf/sectionBatch.test.mjs",
+      "bytes": 7914,
+      "sha256": "a68c5be2dc03494269a157fc397f0a9698cf365692eff347666cad64b80bd66d"
+    },
+    {
+      "file": "game/test/perf/sectionPoses.mjs",
+      "bytes": 4477,
+      "sha256": "dc9de03411ed9a846f6ddd34706708e1038bd8d13b009f06d1e63861026e99d6"
+    },
+    {
+      "file": "game/test/perf/sectionProof.mjs",
+      "bytes": 11812,
+      "sha256": "ce1538168ff345f78d881ffcf37023c8ab82cc36426f0199b0686c1dee2a9f21"
+    },
+    {
+      "file": "game/test/perf/startup.test.ts",
+      "bytes": 7649,
+      "sha256": "cad40b5bbc968dd2adaa18df457198f1c6cabae53ff46e802d5abf3997712fc0"
+    },
+    {
+      "file": "game/test/perf/staticRanges.test.ts",
+      "bytes": 7692,
+      "sha256": "76e37701df43174d3064485178edd7ea0632b933bc27f044e55434e56a8f2e84"
+    },
+    {
+      "file": "game/test/perf/tierProfiles.test.ts",
+      "bytes": 5744,
+      "sha256": "7272e9d6127984b02d88941b48a257997a1844cfb9fc5e7d9ef37accbdc348a0"
+    },
+    {
+      "file": "game/test/perf/transport.test.mjs",
+      "bytes": 6195,
+      "sha256": "da8647f96c1bafecc4fcd4e0ded073b8a7a8030e5d445c828addb8e005d88eab"
+    },
+    {
+      "file": "game/test/perf/uniformEnvelope.test.ts",
+      "bytes": 3164,
+      "sha256": "bb3ecb1254d6bf590c1cee419217faee7b655be7c57fece4666f09011061ea80"
+    },
+    {
+      "file": "game/test/player/atlas.ts",
+      "bytes": 357,
+      "sha256": "13959ea96d61e8934c5ee4f27ab9ca706c01231c7a3395faae3e5cecfa47ea36"
+    },
+    {
+      "file": "game/test/player/bootPolicy.test.ts",
+      "bytes": 6854,
+      "sha256": "0adf4ba42fc7e707f87703db5caa5ff7ad55343a117b52e77eb97f8da8e94dae"
+    },
+    {
+      "file": "game/test/player/entry.test.ts",
+      "bytes": 11046,
+      "sha256": "039bdca60722ab4be49cec8f632133248bfd439d7d4cbac58821468a6f77b4b3"
+    },
+    {
+      "file": "game/test/player/frameLook.test.ts",
+      "bytes": 24178,
+      "sha256": "b039682f2115968c7cab6ddf0373055ad0ff9715246f80dd1c7c6bb3e1721875"
+    },
+    {
+      "file": "game/test/player/input.test.ts",
+      "bytes": 7062,
+      "sha256": "69cda3622739224b00b420dd1467ef57a0764e3301010567c845b75befc6abcf"
+    },
+    {
+      "file": "game/test/player/inspection.test.ts",
+      "bytes": 4413,
+      "sha256": "c902e160275d571a59cf6253c8016474df29eb3a8e8691ec2b3fa4e62742e352"
+    },
+    {
+      "file": "game/test/player/jointSurvey.ts",
+      "bytes": 4671,
+      "sha256": "84ace22a57b8459af2e36257dc8dcdd1ff4e9a92b5e49e03bbc07d35ada3fbda"
+    },
+    {
+      "file": "game/test/player/joints.test.ts",
+      "bytes": 3914,
+      "sha256": "b871db7b5f0f794f2c25d414befa117aa1b371f94fa61f05f68b1c966866f29b"
+    },
+    {
+      "file": "game/test/player/loading.test.ts",
+      "bytes": 12107,
+      "sha256": "d161b541f0731c5a3c57e358f280f445608255b46918c76cd331d20b1185af39"
+    },
+    {
+      "file": "game/test/player/mix.test.ts",
+      "bytes": 13816,
+      "sha256": "af030bb8fb4dbbc8945d15f5029eaa574dd922fb9b93d1396b4bd3964aa4e044"
+    },
+    {
+      "file": "game/test/player/node-fs.d.ts",
+      "bytes": 228,
+      "sha256": "5777fbe484ebfd758288d4962f26ff064dc44a9c612eff7cb4178e3c3fde4ea0"
+    },
+    {
+      "file": "game/test/player/pilot.test.ts",
+      "bytes": 46003,
+      "sha256": "dc736f38ca7b6276ad9c68c1281ce09a9ff7de5c96f25759dbf194dba6213bb6"
+    },
+    {
+      "file": "game/test/player/routes.test.ts",
+      "bytes": 6953,
+      "sha256": "631d370ba608fee00396674839bbd2fe705b0f690408c5ee18bf2b061916fd7e"
+    },
+    {
+      "file": "game/test/player/sound.test.ts",
+      "bytes": 6985,
+      "sha256": "12e92df6f66567ebc02a6be79a8006deba2a71374913e07b062f4ea58277ca2f"
+    },
+    {
+      "file": "game/test/player/traversal.test.ts",
+      "bytes": 13506,
+      "sha256": "85265d3db69b89f182709b5b1767ef0c21e29ca2c8a95e57052ae57e23b501e4"
+    },
+    {
+      "file": "game/test/player/visit.test.ts",
+      "bytes": 10248,
+      "sha256": "8d9f76a736bd4855511b5f627a8646020f009eb725ff28ebe858df2f2cebde7c"
+    },
+    {
+      "file": "game/test/vfx/district.test.ts",
+      "bytes": 15440,
+      "sha256": "3dc78ee7c28754c4512cbad1d671a55fec1f4539f50ae106478db35de6ea4c46"
+    },
+    {
+      "file": "game/test/vfx/effects.test.ts",
+      "bytes": 8939,
+      "sha256": "cdf8537d4b76b5a650ce514bebb77f7c5f7f11f0a1de799fd05f888451847655"
+    },
+    {
+      "file": "game/test/vfx/irradiance.test.ts",
+      "bytes": 1171,
+      "sha256": "19f5c548ef146fd85ef89c9f408076bb1baff88ba3e9ac127547553072d95247"
+    },
+    {
+      "file": "game/test/vfx/probe-parity.ts",
+      "bytes": 4124,
+      "sha256": "8bc43cefb33a722b2fdb217ef6fbd5e2514aac9f4f6604f7c04f3758d5d2f973"
+    },
+    {
+      "file": "game/test/vfx/skirt.test.ts",
+      "bytes": 3966,
+      "sha256": "f94e805ddc13b5b78baf410dedc51519df59c0c8b51f3c1816f66baa269691a5"
+    },
+    {
+      "file": "game/test/world/atmosphere.test.ts",
+      "bytes": 3845,
+      "sha256": "eacbacf866705b859b9a1256384a6f1c6c9f42a6a4317a39cb1f82fe8b967b78"
+    },
+    {
+      "file": "game/test/world/clustered-optics.test.ts",
+      "bytes": 5167,
+      "sha256": "c47b3b687ccdd5ef2f8e4e970a22eaf6be8540817e149b1ce46196692a23890c"
+    },
+    {
+      "file": "game/test/world/coverage.test.ts",
+      "bytes": 1485,
+      "sha256": "be70765222b30d5dc76064da884bae4850dd3beb279c5cad2529fa2c16fa40fe"
+    },
+    {
+      "file": "game/test/world/crowns.test.ts",
+      "bytes": 3807,
+      "sha256": "1c80c8064c5960e62828db2563cff30756078d29da425f1bc12f40010f675936"
+    },
+    {
+      "file": "game/test/world/fixtures.test.ts",
+      "bytes": 11507,
+      "sha256": "e0e6ab5e914f45356db708644951fcbedad3a895c5ab47d296330b6d3d92baa5"
+    },
+    {
+      "file": "game/test/world/interlocks.test.ts",
+      "bytes": 10588,
+      "sha256": "224bb6cb0dfee032261057086430736a5f66c05674d43afde3df3709c966b804"
+    },
+    {
+      "file": "game/test/world/occupancy.test.ts",
+      "bytes": 5137,
+      "sha256": "1a2918d1d906c2e32130ccbdb9ad251e860983fea458b909fb7b2a29aa5ffe03"
+    },
+    {
+      "file": "game/test/world/optics.test.ts",
+      "bytes": 8892,
+      "sha256": "f3a328e8df4757dda8d827f09d5bbcd43847228750e9f6fd4f9715a6988eebd6"
+    },
+    {
+      "file": "game/test/world/physics.test.ts",
+      "bytes": 6265,
+      "sha256": "4be12703f87797b16f78762a99fecd25e2fd88d16baf8374c3eae2d1b034b77d"
+    },
+    {
+      "file": "game/test/world/presentation.test.ts",
+      "bytes": 1661,
+      "sha256": "468ebd8d8d7225b79738c9291d1bb4c23050ef43c3f16ef813977d86ffa06aa7"
+    },
+    {
+      "file": "game/test/world/route.test.ts",
+      "bytes": 2059,
+      "sha256": "a9c3e4d5bfc93a3b84a032c6e02245c4f5881957cb3f7606c98ef195b6ef35c6"
+    },
+    {
+      "file": "game/test/world/structures.test.ts",
+      "bytes": 3252,
+      "sha256": "a004cf8e7209735f970ca17e588b40e86f79194535f14e0ce38888dddf103bb0"
+    },
+    {
+      "file": "game/test/world/weather.test.ts",
+      "bytes": 13232,
+      "sha256": "762c625805ffbb1feeec90b34fbc8c03d46ba7a218d8b48b721cbca350db4c49"
+    },
+    {
+      "file": "game/tsconfig.json",
+      "bytes": 382,
+      "sha256": "9e12999041612dbe0b9ece4135cf332804b51e78e4dfd1245adeae46b165ed2f"
+    },
+    {
+      "file": "game/vendor/kiln-engine-0.2.10.tgz",
+      "bytes": 244176,
+      "sha256": "3f6163abd8d0ee82eb39ba1f44313fe47e83475a8376a5f746eac14e2e8c66e5"
+    },
+    {
+      "file": "game/vendor/kiln-engine-0.2.11.tgz",
+      "bytes": 247225,
+      "sha256": "fc2a338b8feae860ac42619014734115053d43a8654d879a31ad4de051e002bb"
+    },
+    {
+      "file": "game/vendor/kiln-engine-0.2.9.tgz",
+      "bytes": 242705,
+      "sha256": "8e714e69edb018c842d96170db239411cbc7981aad6e5d0ec10377505d52050f"
+    },
+    {
+      "file": "game/vite.config.ts",
+      "bytes": 134,
+      "sha256": "8d37405b4bead41af72ad255e2bed5df5b960b399064320341e3aec75ba3e571"
+    },
+    {
+      "file": "out/staging/rig_animator/route/card.json",
+      "bytes": 21325,
+      "sha256": "341fe650ff9d6dd1c3c0b0536c3ac2e8ee18e73991a196febd3b921c463376a3"
+    },
+    {
+      "file": "out/staging/rig_animator/slates/all.json",
+      "bytes": 340182,
+      "sha256": "37fa7fb5bad5808e5a864dd3098870f777de47d4861fc28808575ca855beb4a1"
+    },
+    {
+      "file": "pipeline/blender/cine_booth.mjs",
+      "bytes": 7440,
+      "sha256": "bc9d64c5dbe57bacc757ca27d583aaaeb4f435173f2cbc777332cd1ec0839e8f"
+    },
+    {
+      "file": "pipeline/blender/cine_build.sh",
+      "bytes": 3002,
+      "sha256": "4884822161d3e09aef29dca5f2854dfde3b007283b17fd28a6c35d5a0e1e0e8a"
+    },
+    {
+      "file": "pipeline/blender/cine_capture.mjs",
+      "bytes": 19799,
+      "sha256": "b7afd274d7e29c9585e60712069493ae223d96a1dfc8cbf1c059ce2ae3d2fb1b"
+    },
+    {
+      "file": "pipeline/blender/cine_copy.mjs",
+      "bytes": 10501,
+      "sha256": "979d5db8f3b167467a3fc8eb23792a41b3de4d047555a742a6f652961ca9ca69"
+    },
+    {
+      "file": "pipeline/blender/cine_delta.mjs",
+      "bytes": 17113,
+      "sha256": "d493fded3a7975ce5bf3b2f10b3d7af7b8898893f16b4e4228e3d77c13b0af3d"
+    },
+    {
+      "file": "pipeline/blender/cine_eyes.mjs",
+      "bytes": 5841,
+      "sha256": "bec3ad539892f3eff26deff6022db4ef147d5a8b1ec781de3143f2e5a7da41d9"
+    },
+    {
+      "file": "pipeline/blender/cine_fit.mjs",
+      "bytes": 8252,
+      "sha256": "92f9cf13673dd2ea8813c9777569828fdee0a16ef0b218867f7e8eac5aed08c5"
+    },
+    {
+      "file": "pipeline/blender/cine_hero.mjs",
+      "bytes": 10698,
+      "sha256": "7568971476823b21140a86178c7691ffd2d10264109cd927492226f356f53990"
+    },
+    {
+      "file": "pipeline/blender/cine_inspect.mjs",
+      "bytes": 14169,
+      "sha256": "66f2a6621c58c14b5587a4ff399889bfefe6fe7a50e1d671a9ceb4761dd935c6"
+    },
+    {
+      "file": "pipeline/blender/cine_lens.mjs",
+      "bytes": 7294,
+      "sha256": "185e96355d0eb32a5bb33edfd63dffc9a16958aae898e34981f0251cf03a550a"
+    },
+    {
+      "file": "pipeline/blender/cine_list.mjs",
+      "bytes": 12162,
+      "sha256": "85a9eefddabffb2b7983051b65e44d9a37fd02993665a9e8ab7fab69ee6717f4"
+    },
+    {
+      "file": "pipeline/blender/cine_match.mjs",
+      "bytes": 7626,
+      "sha256": "7ef3f9f24fcec208a9d630c789f9fe994c7c038357974a254e6dc2991c0baf75"
+    },
+    {
+      "file": "pipeline/blender/cine_mix.mjs",
+      "bytes": 6391,
+      "sha256": "c30db96f9c83e5533c92155c3db73227b19659249ab91e9e4ba8a703380d443c"
+    },
+    {
+      "file": "pipeline/blender/cine_origin.mjs",
+      "bytes": 4305,
+      "sha256": "826f40e03c0412cf359bb85561ca6b7ec6acf98a65813e94d98a7633233144f0"
+    },
+    {
+      "file": "pipeline/blender/cine_plates.mjs",
+      "bytes": 4399,
+      "sha256": "afa1533e19cc3562afa1e3dde01dc61c63c53ea7f5658be63c10515965ecb561"
+    },
+    {
+      "file": "pipeline/blender/cine_press.mjs",
+      "bytes": 19801,
+      "sha256": "087adeee77aab8eb27c35a6994b74b666a8cc9f6b96c3f7a6a0b93601fa06187"
+    },
+    {
+      "file": "pipeline/blender/cine_receive.sh",
+      "bytes": 3927,
+      "sha256": "762f54b8f50c6095dee658d8047a46b44b6758ad046abd36a77f0ae371a53bdc"
+    },
+    {
+      "file": "pipeline/blender/cine_recut.sh",
+      "bytes": 1882,
+      "sha256": "825f9b2aa85dbc248dd90b26828c13cddb318d4a22ee1eb1c46d6d1be18e511b"
+    },
+    {
+      "file": "pipeline/blender/cine_seal.mjs",
+      "bytes": 7118,
+      "sha256": "85a204ddce902fa4d6612a57a1d2f171a66855355550d90b004a7b7f7e5c1641"
+    },
+    {
+      "file": "pipeline/blender/cine_sign.mjs",
+      "bytes": 4352,
+      "sha256": "8f41da0002365867f07a4c3e064a4221358acdd63e03a4942b1884f87c286336"
+    },
+    {
+      "file": "pipeline/blender/cine_snapshot.sh",
+      "bytes": 2056,
+      "sha256": "04ce34404df00acad4641262dad526b374fb357e1dbecf52eb33402b57c2781b"
+    },
+    {
+      "file": "pipeline/blender/cine_stamp.mjs",
+      "bytes": 1466,
+      "sha256": "35c985a9d4df657ac9662d622d7e589d188483a0aedf8c6c6ee26e81952ccc1c"
+    },
+    {
+      "file": "pipeline/blender/cine_tally.mjs",
+      "bytes": 7249,
+      "sha256": "3ff9d84d1ba514caf2c524448d453e1a2a3125d809b23d8e38c2ff275be54287"
+    },
+    {
+      "file": "pipeline/blender/district_browser.mjs",
+      "bytes": 12873,
+      "sha256": "5e9f76be376f20adb973794e17deb0ae656e1e4409e77cd28abc6a0a44807675"
+    },
+    {
+      "file": "pipeline/blender/district_driver.mjs",
+      "bytes": 16662,
+      "sha256": "4ea04ea79f3ccb9e588202905366034b56c12c881baf2429ca94e9a3740951e1"
+    },
+    {
+      "file": "pipeline/blender/district_host.mjs",
+      "bytes": 4185,
+      "sha256": "317313f572eeafab311c0812b0534285b00f417533733e11a1a30bc956f9a603"
+    },
+    {
+      "file": "pipeline/blender/district_input.mjs",
+      "bytes": 9472,
+      "sha256": "edfa91ac88ccde2dd5f58fe44da21489cd37c6bd62ca9badd583a8b8cd74d611"
+    },
+    {
+      "file": "pipeline/blender/district_stock.mjs",
+      "bytes": 15458,
+      "sha256": "8824e97d2b2f50ba5d318ec21fe839b2e55cff7e7b3c159eb4a18840a3b2fe6d"
+    },
+    {
+      "file": "pipeline/blender/door_register.mjs",
+      "bytes": 4289,
+      "sha256": "df96f17d4b7e80ec5feec1c991c2b2b0a62e21804e98ce3943ed4a603b0dda31"
+    },
+    {
+      "file": "pipeline/blender/foley_replay.mjs",
+      "bytes": 14626,
+      "sha256": "0cc490ccc8bf41f3a86bc6c40aed943927487b81a0228790f7e986d1d7cf3d3e"
+    },
+    {
+      "file": "pipeline/blender/frame_boundary.mjs",
+      "bytes": 5285,
+      "sha256": "3b54091a94f1f00d1be18ce524daf8bc499dd5b9ff371b19ca4a2dd29b48303d"
+    },
+    {
+      "file": "pipeline/blender/frame_reel.mjs",
+      "bytes": 13878,
+      "sha256": "1d58acd914a7c03b164b5aa00208f9c34ee6761c63338b7c0852408363d84cf2"
+    },
+    {
+      "file": "pipeline/blender/graph_recorder.mjs",
+      "bytes": 3704,
+      "sha256": "612ae1bd4f2ad5d13d90e7a13b7e77c99c979777405c523de51d06cdd56b5788"
+    },
+    {
+      "file": "pipeline/blender/inspect_cadence.mjs",
+      "bytes": 4536,
+      "sha256": "5660b8bcecf4bbd734ddc4c0cef9a5dd28149f1446bf828c4fa2068fb22afd53"
+    },
+    {
+      "file": "pipeline/blender/live_input.mjs",
+      "bytes": 42572,
+      "sha256": "70c5303ae996dc2d8b90376b340ef064712740c26c3f02790a309356b65b8a9a"
+    },
+    {
+      "file": "pipeline/blender/package-lock.json",
+      "bytes": 44712,
+      "sha256": "7836e3fc8c1b0d9a234dd0aeb76e8851282d616f2ae6a17ff1d72c12e4c2b935"
+    },
+    {
+      "file": "pipeline/blender/package.json",
+      "bytes": 433,
+      "sha256": "61892e4f52156d855cc0a56e4da9afdcf51a57ff7a253a1f7c24473d3b733964"
+    },
+    {
+      "file": "pipeline/blender/private_gate.sh",
+      "bytes": 2653,
+      "sha256": "6447a9b9ee3cd2a9fd774386e781aea6c55245b0b94160582bd39f16873d73e5"
+    },
+    {
+      "file": "pipeline/blender/run_district.mjs",
+      "bytes": 29496,
+      "sha256": "b41665de512432e5bb0c55c40c2ba37723a192cefe47d0bb89023799e4200b4a"
+    },
+    {
+      "file": "pipeline/perf/content.mjs",
+      "bytes": 3779,
+      "sha256": "78ecc06f82e958061918e847a5b52f5701205c3a7be4322f8185e8da139856bb"
+    },
+    {
+      "file": "pipeline/perf/pack.mjs",
+      "bytes": 12874,
+      "sha256": "3e67d5173a2f6f7dd70bae76c4d09f19844001097bcb642b139ca7ee716b284a"
+    },
+    {
+      "file": "pipeline/perf/wire.mjs",
+      "bytes": 8621,
+      "sha256": "1af4c2291fdeb050861c496dc518cb546289e145146c5d3bd96abeb79849ced7"
+    },
+    {
+      "file": "pipeline/perf/worker-audit.mjs",
+      "bytes": 4734,
+      "sha256": "66b9763e9b3c131f9bcf3837809ef097bb52f3c4892f47bbeec925dd8585db79"
+    },
+    {
+      "file": "refs/kiln/cli/kiln.mjs",
+      "bytes": 30355,
+      "sha256": "6ea8985842fd001d3acf3c6c91a22cf08f4b4bedd8a8693bf32c9412b6e19e50"
+    },
+    {
+      "file": "refs/kiln/cli/lib/args.mjs",
+      "bytes": 1637,
+      "sha256": "2b3e461414b7239974c5a12432f4180bcbddaf8c9fecea91f0afbdce1871979a"
+    },
+    {
+      "file": "refs/kiln/cli/lib/audit.mjs",
+      "bytes": 9377,
+      "sha256": "cd1795deb282ff3229ee242f18e10aa0776b1ba4e7dedfcf498aab3911d4e7a7"
+    },
+    {
+      "file": "refs/kiln/cli/lib/browser.mjs",
+      "bytes": 5483,
+      "sha256": "46b1b2ef485c538b1d9afd7a18be843115ac6ebf89c4d2f4dca0140883fe841e"
+    },
+    {
+      "file": "refs/kiln/cli/lib/doctor.mjs",
+      "bytes": 3452,
+      "sha256": "389b7635215fc82f19f9b0f2cdb3cc9c4b287a5f998f0c3558ad51fedf3496f5"
+    },
+    {
+      "file": "refs/kiln/cli/lib/files.mjs",
+      "bytes": 2255,
+      "sha256": "0a9ff96d174c93add1dcae74b48931ba04b448c80d258deab153bd628c29c15b"
+    },
+    {
+      "file": "refs/kiln/cli/lib/out.mjs",
+      "bytes": 1203,
+      "sha256": "13fd660583f7e5d4e8e984c9e65399c76a465574a5c95753636f1942f7619d40"
+    },
+    {
+      "file": "refs/kiln/cli/lib/png.mjs",
+      "bytes": 13407,
+      "sha256": "dd590c8316687004bca323830dc4648deb60bf530b9f3a7a70b4b5d16c14c735"
+    },
+    {
+      "file": "refs/kiln/cli/lib/pod.mjs",
+      "bytes": 5096,
+      "sha256": "223099895c1f58f2da9945ba10ed6ca01d24827ea9bd60d9822c9d77aaa5438f"
+    },
+    {
+      "file": "refs/kiln/cli/lib/scaffold.mjs",
+      "bytes": 5507,
+      "sha256": "2ba6421e6841b988c5ff9760beb4a53e1dcd0e820541895efa260d5d3a283a21"
+    },
+    {
+      "file": "refs/kiln/cli/lib/secrets.mjs",
+      "bytes": 5823,
+      "sha256": "fad634865fd82385c2a90391b9525e3840d1d04a69d7f836c6bac9e80ae3c42a"
+    },
+    {
+      "file": "refs/kiln/cli/lib/serve.mjs",
+      "bytes": 4924,
+      "sha256": "9840a96b733d9c4196a871e66e3dc6ec0a4e9d237133b8efcad2594fd21b907c"
+    },
+    {
+      "file": "refs/kiln/cli/lib/sheet.mjs",
+      "bytes": 10938,
+      "sha256": "805c99674cc5b39491c41b4220bde80c5f58a79d150573d1361a108977861691"
+    },
+    {
+      "file": "refs/kiln/cli/lib/shots.mjs",
+      "bytes": 19886,
+      "sha256": "c774b4d67b27f1d41780b080e2d8e5d79998897d5a9242f9617d893b5e005df4"
+    },
+    {
+      "file": "refs/kiln/cli/lib/slots.mjs",
+      "bytes": 4463,
+      "sha256": "91be0eacaec6874068758d8a14203a4ca275e90f36e3f94864b1b8d45a59f22e"
+    },
+    {
+      "file": "refs/kiln/cli/lib/split.mjs",
+      "bytes": 5931,
+      "sha256": "bd27d257f4459eb70887ea5abc2532e5619d5b7422ed39c42e9fb5d1d6942d97"
+    }
+  ]
+}

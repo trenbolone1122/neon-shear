@@ -1,0 +1,30 @@
+{
+  "width": 1152, "height": 648, "query": "?manual&seed=sluice&nohud&mute&quality=high&scale=1",
+  "require": {"backend":"webgpu","maxErrors":0,"state":{"modules.inspection.laminates":4096}},
+  "shots": [
+    {"name":"site00","calls":[["inspection.position",0,-1,0]],"advance":330,"snap":5},
+    {"name":"site01","calls":[["inspection.position",-3.28,-5,0.32]],"advance":330,"snap":5},
+    {"name":"site02","calls":[["inspection.position",4,-12.65,-0.22]],"advance":330,"snap":5},
+    {"name":"site03","calls":[["inspection.position",3.7,-18.04,0.24]],"advance":330,"snap":5},
+    {"name":"site04","calls":[["inspection.position",2.1,-19.07,2.99]],"advance":330,"snap":5},
+    {"name":"site05","calls":[["inspection.position",-2.67,-21.6,2.92]],"advance":330,"snap":5},
+    {"name":"site06","calls":[["inspection.position",1.1,-27.14,3.3]],"advance":330,"snap":5},
+    {"name":"site07","calls":[["inspection.position",-5.67,-24.96,-0.42]],"advance":330,"snap":5},
+    {"name":"site08","calls":[["inspection.position",-5.29,-10.88,2.79]],"advance":330,"snap":5},
+    {"name":"site09","calls":[["inspection.position",4.77,-9.14,3.28]],"advance":330,"snap":5},
+    {"name":"site10","calls":[["inspection.position",-2,-4,1.27]],"advance":330,"snap":5},
+    {"name":"site11","calls":[["inspection.position",1.94,-46,0]],"advance":330,"snap":5},
+    {"name":"site12","calls":[["inspection.position",-1.78,-50.03,-0.047]],"advance":330,"snap":5},
+    {"name":"site13","calls":[["inspection.position",-3,-53.15,0.155]],"advance":330,"snap":5},
+    {"name":"site14","calls":[["inspection.position",-1,-54.76,2.97]],"advance":330,"snap":5},
+    {"name":"site15","calls":[["inspection.position",1.72,-58.68,0.04]],"advance":330,"snap":5},
+    {"name":"site16","calls":[["inspection.position",3.1,-61.34,-0.33]],"advance":330,"snap":5},
+    {"name":"site17","calls":[["inspection.position",0.12,-61.7,-0.1]],"advance":330,"snap":5},
+    {"name":"site18","calls":[["inspection.position",-2.61,-63.02,0.13]],"advance":330,"snap":5},
+    {"name":"site19","calls":[["inspection.position",-3.6,-66.21,2.866]],"advance":330,"snap":5},
+    {"name":"site20","calls":[["inspection.position",0.85,-67.25,3.29]],"advance":330,"snap":5},
+    {"name":"site21","calls":[["inspection.position",-4.1,-69.84,2.97]],"advance":330,"snap":5},
+    {"name":"site22","calls":[["inspection.position",-6.725,-71.8,1.79]],"advance":330,"snap":5},
+    {"name":"site23","calls":[["inspection.position",4.18,-73.58,2.91]],"advance":330,"snap":5}
+  ]
+}

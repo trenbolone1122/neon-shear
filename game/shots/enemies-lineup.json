@@ -1,0 +1,28 @@
+{
+  "width":2560,"height":1440,
+  "query":"?manual&seed=sluice&nohud&mute&quality=high&scale=1&role=lineup",
+  "require":{"backend":"webgpu","maxErrors":0,"state":{
+    "modules.inspection.detail":0,"modules.inspection.laminates":4096,
+    "modules.inspection.lineup.visible":true,"modules.inspection.fields":1,
+    "modules.inspection.lineup.faces":7639987,
+    "modules.inspection.lineup.measurements.0.role":"blade",
+    "modules.inspection.lineup.measurements.1.role":"shield",
+    "modules.inspection.lineup.measurements.2.role":"brute",
+    "modules.inspection.lineup.measurements.1.height":[">",2.4],
+    "modules.inspection.lineup.measurements.2.height":[">",2.4],
+    "modules.inspection.lineup.measurements.1.shoulders":[">",1.1],
+    "modules.inspection.lineup.measurements.2.shoulders":[">",1.25]
+  }},
+  "shots":[
+    {"name":"rated","calls":[["inspection.position",-1.95,-69.84,2.97],["inspection.lineup",0.13,true,5.97]],"advance":600,"snap":4,
+      "expect":{"modules.inspection.lineup.ruler":1.8,"modules.inspection.lineup.measurements.0.height":["near",1.717,0.002],
+      "modules.inspection.lineup.measurements.1.height":["near",2.505,0.002],"modules.inspection.lineup.measurements.2.height":["near",2.577,0.002]}},
+    {"name":"combat","calls":[["inspection.lineup",0.981,true,5.97]],"advance":266,"snap":4},
+    {"name":"clean","calls":[["inspection.lineup",0.13,false,5.97]],"advance":266,"snap":4},
+    {"name":"rated-near","calls":[["inspection.lineup",0.13,true,5.97]],"advance":266,"snap":4},
+    {"name":"overpass","calls":[["inspection.position",0,-4,0],["inspection.lineup",0.13,true,8.32]],"advance":500,"snap":4},
+    {"name":"overpass-clean","calls":[["inspection.lineup",0.13,false,8.32]],"advance":266,"snap":4},
+    {"name":"market","calls":[["inspection.position",0,-55.3,0],["inspection.lineup",0.13,true,8.32]],"advance":500,"snap":4},
+    {"name":"market-clean","calls":[["inspection.lineup",0.13,false,8.32]],"advance":266,"snap":4}
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "query": "?manual&seed=sluice&nohud&mute&quality=high&scale=1&districtVfx",
+  "require": {
+    "maxErrors": 0,
+    "state": {
+      "modules.world.validation.valid": true,
+      "modules.world.validation.maxSpacing": [
+        "<=",
+        60
+      ],
+      "modules.world.validation.banks": 16,
+      "modules.world.spawnCount": 69,
+      "modules.world.vertexBufferIssues": 0,
+      "modules.vfx.dropped": 0
+    }
+  },
+  "shots": [
+    {
+      "name": "d09-porcelain-terrace",
+      "calls": [["scout.cut"],["world.aim",81,-7.39,1.62,1.46,-11.83,3.38,12.89,63]],
+      "advance": 497,
+      "snap": 8
+    },
+    {
+      "name": "p02-incline",
+      "calls": [["scout.cut"],["world.aim",78,-0.477,2.50465,3.342,0.471,10.629,30.297,69]],
+      "advance": 506,
+      "snap": 8
+    },
+    {
+      "name": "p03-district",
+      "calls": [["scout.cut"],["world.aim",79,0.382,1.62,0.974,-0.681,3.793,24.221,72]],
+      "advance": 515,
+      "snap": 8
+    },
+    {
+      "name": "p04-close",
+      "calls": [["scout.cut"],["world.aim",79,-4.87,1.62,17.32,-6.17,2.77,18.96,69]],
+      "advance": 524,
+      "snap": 8
+    },
+    {
+      "name": "p05-gate",
+      "calls": [["scout.cut"],["world.aim",80,-0.912,1.62,-3.187,-1.278,4.763,24.473,70]],
+      "advance": 533,
+      "snap": 8
+    },
+    {
+      "name": "p06-west",
+      "calls": [["scout.cut"],["world.aim",80,-18.336,1.62,-4.983,-17.073,2.314,12.738,70]],
+      "advance": 542,
+      "snap": 8
+    },
+    {
+      "name": "p07-street",
+      "calls": [["scout.cut"],["world.aim",81,-0.276,1.62,0.853,0.671,4.172,32.661,69]],
+      "advance": 551,
+      "snap": 8
+    },
+    {
+      "name": "p08-east",
+      "calls": [["scout.cut"],["world.aim",81,9.61,1.62,13.86,12.77,3.06,20.27,66]],
+      "advance": 560,
+      "snap": 8
+    },
+    {
+      "name": "p09-eaves",
+      "calls": [["scout.cut"],["world.aim",81,-8.761,1.62,10.424,-16.842,4.141,14.864,66]],
+      "advance": 569,
+      "snap": 8
+    },
+    {
+      "name": "p10-return",
+      "calls": [["scout.cut"],["world.aim",81,2.488,1.62,36.682,-4.397,5.381,11.328,73]],
+      "advance": 578,
+      "snap": 8
+    },
+    {
+      "name": "p11-board",
+      "calls": [["scout.cut"],["world.aim",82,-0.718,1.62,-1.947,-1.197,3.311,15.863,74]],
+      "advance": 587,
+      "snap": 8
+    },
+    {
+      "name": "p12-well",
+      "calls": [["scout.cut"],["world.aim",83,0.921,1.62,2.741,-0.321,3.441,23.433,70]],
+      "advance": 596,
+      "snap": 8
+    },
+    {
+      "name": "p13-dash",
+      "calls": [["scout.cut"],["world.aim",84,0.871,1.62,-1.834,1.324,2.276,22.923,70]],
+      "advance": 605,
+      "snap": 8
+    },
+    {
+      "name": "p14-bridge",
+      "calls": [["scout.cut"],["world.aim",84,13.586,1.62,-5.09,12.718,1.896,17.812,71]],
+      "advance": 614,
+      "snap": 8
+    },
+    {
+      "name": "p15-arc",
+      "calls": [["scout.cut"],["world.aim",85,-0.173,1.62,1.819,-0.027,3.173,25.832,68]],
+      "advance": 623,
+      "snap": 8
+    },
+    {
+      "name": "p16-water",
+      "calls": [["scout.cut"],["world.aim",81,-4.865,1.62,4.183,-7.273,3.596,26.338,67]],
+      "advance": 632,
+      "snap": 8
+    },
+    {
+      "name": "p17-porcelain",
+      "calls": [["scout.cut"],["world.aim",81,3.171,1.62,5.196,4.361,3.63,29.776,66]],
+      "advance": 641,
+      "snap": 8
+    },
+    {
+      "name": "p18-heaters",
+      "calls": [["scout.cut"],["world.aim",80,-17.715,1.62,0.459,-22.331,1.117,3.423,69]],
+      "advance": 650,
+      "snap": 8
+    },
+    {
+      "name": "p19-return",
+      "calls": [["scout.cut"],["world.aim",84,13.614,1.62,14.658,14.512,2.513,0.687,74]],
+      "advance": 659,
+      "snap": 8
+    },
+    {
+      "name": "f23-leap",
+      "calls": [["scout.cut"],["world.aim",61,0.983,1.62,-0.14,0.271,6.829,34.488,68]],
+      "advance": 710,
+      "snap": 8
+    },
+    {
+      "name": "f22-casting",
+      "calls": [["scout.cut"],["world.aim",61,-0.691,1.62,1.661,-0.077,5.818,33.219,72]],
+      "advance": 701,
+      "snap": 8
+    },
+    {
+      "name": "f10-trough",
+      "calls": [["scout.cut"],["world.aim",61,-0.328,1.62,16.271,0.423,13.527,34.661,73]],
+      "advance": 593,
+      "snap": 8
+    },
+    {
+      "name": "f11-ladle",
+      "calls": [["scout.cut"],["world.aim",61,-4.614,1.62,27.469,-9.571,5.476,35.817,71]],
+      "advance": 602,
+      "snap": 8
+    },
+    {
+      "name": "f13-return",
+      "calls": [["scout.cut"],["world.aim",61,-2.973,1.62,39.281,3.371,6.128,13.111,73]],
+      "advance": 620,
+      "snap": 8
+    },
+    {
+      "name": "f03-bearing",
+      "calls": [["scout.cut"],["world.aim",57,2.441,1.62,0.14,5.617,2.131,3.937,63]],
+      "advance": 530,
+      "snap": 8
+    }
+  ]
+}

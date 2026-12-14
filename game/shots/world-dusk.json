@@ -1,0 +1,127 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "query": "?manual&seed=sluice&nohud&mute&quality=high&scale=1&districtVfx",
+  "require": {
+    "maxErrors": 0,
+    "state": {
+      "modules.world.validation.valid": true,
+      "modules.world.validation.maxSpacing": [
+        "<=",
+        60
+      ],
+      "modules.world.validation.banks": 16,
+      "modules.world.spawnCount": 69,
+      "modules.world.vertexBufferIssues": 0,
+      "modules.vfx.dropped": 0
+    }
+  },
+  "shots": [
+    {
+      "name": "d10-dusk-array",
+      "calls": [["scout.cut"],["world.survey"],["world.aim",88,-2.156,1.62,2.796,-0.317,6.128,27.89,69]],
+      "advance": 493,
+      "snap": 8,
+      "expect": {
+        "modules.world.survey.misses": 0,
+        "modules.world.survey.grappleChecks": 84
+      }
+    },
+    {
+      "name": "a02-lobby",
+      "calls": [["scout.cut"],["world.aim",86,-0.338,1.62,1.341,-0.073,3.243,23.561,70]],
+      "advance": 510,
+      "snap": 8
+    },
+    {
+      "name": "a03-driver",
+      "calls": [["scout.cut"],["world.aim",86,-0.623,1.62,5.741,-5.318,2.371,7.446,66]],
+      "advance": 527,
+      "snap": 8
+    },
+    {
+      "name": "a04-crouch",
+      "calls": [["scout.cut"],["world.aim",87,-0.236,1.62,3.742,0.762,1.129,23.664,70]],
+      "advance": 544,
+      "snap": 8
+    },
+    {
+      "name": "a05-pulse",
+      "calls": [["scout.cut"],["world.aim",88,4.261,1.62,9.376,-0.271,12.417,29.977,70]],
+      "advance": 504,
+      "snap": 8
+    },
+    {
+      "name": "a06-service",
+      "calls": [["scout.cut"],["world.aim",88,-4.972,1.62,3.024,-10.439,2.917,10.256,68]],
+      "advance": 521,
+      "snap": 8
+    },
+    {
+      "name": "a07-reverse",
+      "calls": [["scout.cut"],["world.aim",88,-2.714,1.62,29.223,1.146,5.916,9.431,69]],
+      "advance": 538,
+      "snap": 8
+    },
+    {
+      "name": "a08-chute",
+      "calls": [["scout.cut"],["world.aim",89,1.3,1.62,-2,0,-7.6,24,73]],
+      "advance": 473,
+      "snap": 8
+    },
+    {
+      "name": "a09-filter",
+      "calls": [["scout.cut"],["world.aim",90,-0.211,1.62,3.122,-3.276,-2.121,21.961,70]],
+      "advance": 515,
+      "snap": 8
+    },
+    {
+      "name": "a10-violet",
+      "calls": [["scout.cut"],["world.aim",92,0.291,1.62,1.731,4.483,5.974,19.296,70]],
+      "advance": 532,
+      "snap": 8
+    },
+    {
+      "name": "a11-left",
+      "calls": [["scout.cut"],["world.aim",93,-1.163,1.62,-2.971,2.486,1.415,15.892,69]],
+      "advance": 549,
+      "snap": 8
+    },
+    {
+      "name": "a12-resonance",
+      "calls": [["scout.cut"],["world.aim",94,0.763,1.62,2.714,-2.391,5.116,18.178,69]],
+      "advance": 509,
+      "snap": 8
+    },
+    {
+      "name": "a13-right",
+      "calls": [["scout.cut"],["world.aim",95,1.101,1.62,-2.613,-3.148,2.619,17.713,72]],
+      "advance": 526,
+      "snap": 8
+    },
+    {
+      "name": "a14-turnaround",
+      "calls": [["scout.cut"],["world.aim",96,-1.84,1.62,4.832,-5.871,6.736,20.876,69]],
+      "advance": 543,
+      "snap": 8
+    },
+    {
+      "name": "a15-head",
+      "calls": [["scout.cut"],["world.aim",97,1.387,1.62,-3.482,-0.636,9.878,19.831,70]],
+      "advance": 503,
+      "snap": 8
+    },
+    {
+      "name": "a16-pit",
+      "calls": [["scout.cut"],["world.aim",97,-2.631,1.62,-1.213,-7.773,3.333,8.871,67]],
+      "advance": 520,
+      "snap": 8
+    },
+    {
+      "name": "a17-harmonic",
+      "calls": [["scout.cut"],["world.aim",88,-0.711,1.62,0.173,-0.117,5.186,31.722,74]],
+      "advance": 493,
+      "snap": 8
+    }
+  ]
+}

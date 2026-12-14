@@ -1,0 +1,89 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "query": "?manual&seed=sluice&nohud&mute&quality=high&scale=1&districtVfx",
+  "require": {
+    "maxErrors": 0,
+    "state": {
+      "modules.world.validation.valid": true,
+      "modules.world.validation.maxSpacing": [
+        "<=",
+        60
+      ],
+      "modules.world.validation.banks": 16,
+      "modules.world.spawnCount": 69,
+      "modules.world.vertexBufferIssues": 0,
+      "modules.vfx.dropped": 0
+    }
+  },
+  "shots": [
+    {
+      "name": "d11-last-dynamo",
+      "calls": [
+        ["scout.cut"],
+        ["world.survey"],
+        ["world.aim",103,-3.2,1.62,4,0,3.32,33,70]
+      ],
+      "advance": 523,
+      "snap": 8,
+      "expect": {
+        "modules.world.survey.misses": 0,
+        "modules.world.survey.grappleChecks": 84
+      }
+    },
+    {
+      "name": "c20-inlet",
+      "calls": [
+        ["scout.cut"],
+        ["world.aim",103,0.583,1.62,30.753,-0.748,4.912,0.026,69]
+      ],
+      "advance": 523,
+      "snap": 8
+    },
+    {
+      "name": "c08-return",
+      "calls": [
+        ["scout.cut"],
+        ["world.aim",102,-1.887,1.62,4.312,1.263,1.938,37.143,69]
+      ],
+      "advance": 498,
+      "snap": 8
+    },
+    {
+      "name": "c10-circuit-breaker",
+      "calls": [
+        ["scout.cut"],
+        ["world.aim",103,6.697,1.62,15.941,-0.941,8.757,41.47,67]
+      ],
+      "advance": 521,
+      "snap": 8
+    },
+    {
+      "name": "c11-counter-rotation",
+      "calls": [
+        ["scout.cut"],
+        ["world.aim",103,-8.173,1.62,34.166,0.416,16.717,53.584,67]
+      ],
+      "advance": 498,
+      "snap": 8
+    },
+    {
+      "name": "c17-apron",
+      "calls": [
+        ["scout.cut"],
+        ["world.aim",103,-0.774,1.62,6.348,1.228,13.364,48.487,71]
+      ],
+      "advance": 567,
+      "snap": 8
+    },
+    {
+      "name": "c19-dynamo-meters",
+      "calls": [
+        ["scout.cut"],
+        ["world.aim",103,-5.182,1.62,2.291,-10.628,2.829,10.443,68]
+      ],
+      "advance": 573,
+      "snap": 8
+    }
+  ]
+}

@@ -1,0 +1,695 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "query": "?seed=70317&manual&nohud",
+  "require": {
+    "maxErrors": 0,
+    "backend": "webgpu"
+  },
+  "shots": [
+    {
+      "name": "01_draw",
+      "calls": [
+        ["viewmodel.seek", "draw", 0.416]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "draw",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.416,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "02_run",
+      "calls": [
+        ["viewmodel.seek", "run", 0.215]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "run",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.215,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "03_skate",
+      "calls": [
+        ["viewmodel.seek", "skate", 0.328]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "skate",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.328,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "04_jump",
+      "calls": [
+        ["viewmodel.seek", "jump", 0.15]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "jump",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.15,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "05_fall",
+      "calls": [
+        ["viewmodel.seek", "fall", 0.37]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "fall",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.37,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "06_landHard",
+      "calls": [
+        ["viewmodel.seek", "landHard", 0.089]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "landHard",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.089,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "07_wallL",
+      "calls": [
+        ["viewmodel.seek", "wallL", 0.21]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "wallL",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.21,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "08_wallR",
+      "calls": [
+        ["viewmodel.seek", "wallR", 0.27]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "wallR",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.27,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "09_surfL",
+      "calls": [
+        ["viewmodel.seek", "surfL", 0.4]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "surfL",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.4,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "10_surfR",
+      "calls": [
+        ["viewmodel.seek", "surfR", 0.53]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "surfR",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.53,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "11_slide",
+      "calls": [
+        ["viewmodel.seek", "slide", 0.2]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "slide",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.2,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "12_grappleThrow",
+      "calls": [
+        ["viewmodel.seek", "grappleThrow", 0.157]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "grappleThrow",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.157,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "13_grappleReel",
+      "calls": [
+        ["viewmodel.seek", "grappleReel", 0.198]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "grappleReel",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.198,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "14_dashHold",
+      "calls": [
+        ["viewmodel.seek", "dashHold", 0.247]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "dashHold",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.247,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "15_dashRelease",
+      "calls": [
+        ["viewmodel.seek", "dashRelease", 0.136]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "dashRelease",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.136,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "16_deflect",
+      "calls": [
+        ["viewmodel.seek", "deflect", 0.105]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "deflect",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.105,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "17_death",
+      "calls": [
+        ["viewmodel.seek", "death", 0.138]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "death",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.138,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "18_respawn",
+      "calls": [
+        ["viewmodel.seek", "respawn", 0.149]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "respawn",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.149,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "19_slashL",
+      "calls": [
+        ["viewmodel.seek", "slashL", 0.108]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "slashL",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.108,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "20_slashL",
+      "calls": [
+        ["viewmodel.seek", "slashL", 0.183]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "slashL",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.183,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "21_slashL",
+      "calls": [
+        ["viewmodel.seek", "slashL", 0.227]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "slashL",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.227,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "22_slashR",
+      "calls": [
+        ["viewmodel.seek", "slashR", 0.225]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "slashR",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.225,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "23_crossDownL",
+      "calls": [
+        ["viewmodel.seek", "crossDownL", 0.139]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "crossDownL",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.139,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "24_crossDownR",
+      "calls": [
+        ["viewmodel.seek", "crossDownR", 0.259]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "crossDownR",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.259,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "25_crossUpL",
+      "calls": [
+        ["viewmodel.seek", "crossUpL", 0.226]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "crossUpL",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.226,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "26_crossUpR",
+      "calls": [
+        ["viewmodel.seek", "crossUpR", 0.205]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "crossUpR",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.205,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "27_rising",
+      "calls": [
+        ["viewmodel.seek", "rising", 0.202]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "rising",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.202,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "28_overhead",
+      "calls": [
+        ["viewmodel.seek", "overhead", 0.187]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "overhead",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.187,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "29_thrust",
+      "calls": [
+        ["viewmodel.seek", "thrust", 0.1667]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "thrust",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.1667,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "30_slideCut",
+      "calls": [
+        ["viewmodel.seek", "slideCut", 0.267]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "slideCut",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.267,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "31_plunge",
+      "calls": [
+        ["viewmodel.seek", "plunge", 0.261]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "plunge",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.261,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "32_dashCut",
+      "calls": [
+        ["viewmodel.seek", "dashCut", 0.165]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "dashCut",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.165,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "33_chainOne",
+      "calls": [
+        ["viewmodel.seek", "chainOne", 0.256]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "chainOne",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.256,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "34_chainTwo",
+      "calls": [
+        ["viewmodel.seek", "chainTwo", 0.611]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "chainTwo",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.611,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "35_chainThree",
+      "calls": [
+        ["viewmodel.seek", "chainThree", 0.864]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "chainThree",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.864,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    },
+    {
+      "name": "36_spin",
+      "calls": [
+        ["viewmodel.seek", "spin", 0.633]
+      ],
+      "snap": 1,
+      "expect": {
+        "modules.viewmodel.pose": "spin",
+        "modules.viewmodel.motion.seconds": [
+          "near",
+          0.633,
+          0.001
+        ],
+        "modules.viewmodel.bindError": ["<", 0.00002],
+        "modules.viewmodel.sampledGripError": ["<", 0.0003],
+        "modules.viewmodel.nearCorrection": 0
+      }
+    }
+  ],
+  "clips": [
+    {
+      "name": "veil_chain",
+      "calls": [
+        [
+          "viewmodel.play",
+          "chainOne",
+          0
+        ]
+      ],
+      "frames": 33
+    },
+    {
+      "name": "break_chain",
+      "calls": [
+        [
+          "viewmodel.play",
+          "chainTwo",
+          0
+        ]
+      ],
+      "frames": 36
+    },
+    {
+      "name": "rose_spin",
+      "calls": [
+        [
+          "viewmodel.play",
+          "spin",
+          0
+        ]
+      ],
+      "frames": 27
+    }
+  ]
+}

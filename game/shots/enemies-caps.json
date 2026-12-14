@@ -1,0 +1,16 @@
+{
+  "width":1920,
+  "height":1080,
+  "query":"?manual&seed=sluice&nohud&mute&quality=high&scale=1",
+  "require":{"backend":"webgpu","maxErrors":0,"state":{
+    "modules.inspection.laminates":4096,"modules.inspection.wreck.overflow":0,
+    "modules.inspection.wreck.openBands":0,"modules.inspection.wreck.contours":[">",100]}},
+  "shots":[
+    {"name":"origin","calls":[["inspection.position",0,-4,0],["inspection.camera","section"],["inspection.cut","waist",[0,0.188,0.025],[0.156,0.996,0.172],35,419,false]],"advance":100,"snap":3},
+    {"name":"marrow","calls":[["world.fly",0.167,1.641,-3.624,0.124,1.179,-4.061,25.35]],"advance":0,"snap":4},
+    {"name":"bundles","calls":[["world.fly",0.197,1.641,-3.397,0.123,1.166,-4.052,18.1]],"advance":0,"snap":4},
+    {"name":"upper","calls":[["world.fly",0.312,1.484,-3.382,0.145,1.182,-4.012,22.67]],"advance":0,"snap":4},
+    {"name":"ferrules","calls":[["world.fly",0.253,1.668,-3.811,0.125,1.189,-4.063,27.5]],"advance":0,"snap":4},
+    {"name":"rear","calls":[["world.fly",0.031,1.523,-3.823,0.127,1.186,-4.077,32.4]],"advance":0,"snap":4}
+  ]
+}

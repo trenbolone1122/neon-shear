@@ -1,0 +1,21 @@
+{
+  "query":"?manual&seed=sluice&nohud&mute&quality=high&scale=1&districtVfx",
+  "width":1920,"height":1080,
+  "require":{
+    "maxErrors":0,
+    "state":{
+      "modules.world.validation.valid":true,
+      "modules.world.spawnCount":69,
+      "modules.world.vertexBufferIssues":0,
+      "modules.vfx.dropped":0,
+      "render.gpuErrors":0,
+      "render.width":1920,
+      "render.height":1080,
+      "render.pixelRatio":1,
+      "render.renderScale":1
+    }
+  },
+  "shots":[
+    {"name":"first","snap":1}
+  ]
+}

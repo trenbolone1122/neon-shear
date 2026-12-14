@@ -1,0 +1,193 @@
+[
+  {
+    "file": "game/public/assets/enemies/blade.0.glb",
+    "bytes": 49212176,
+    "sha256": "6d342539e433c3e6d20bcbb2c0c22c5ee19e7db304d2a82c5032d1fb908f1135",
+    "parts": [
+      {
+        "file": "game/public/assets/enemies/blade.0.glb.part00",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/enemies/blade.0.glb.part01",
+        "bytes": 24046352
+      }
+    ]
+  },
+  {
+    "file": "game/public/assets/enemies/brute.0.glb",
+    "bytes": 64260560,
+    "sha256": "73e53e2eee8be2bcae1a4ec709abe23eae5a9eb760aa92eef840779f8ec35d5c",
+    "parts": [
+      {
+        "file": "game/public/assets/enemies/brute.0.glb.part00",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/enemies/brute.0.glb.part01",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/enemies/brute.0.glb.part02",
+        "bytes": 13928912
+      }
+    ]
+  },
+  {
+    "file": "game/public/assets/enemies/gunner.0.glb",
+    "bytes": 53225644,
+    "sha256": "366c10b643e00dca842cfa24888e6051a49974dfd066a61c1897f33b78a712f1",
+    "parts": [
+      {
+        "file": "game/public/assets/enemies/gunner.0.glb.part00",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/enemies/gunner.0.glb.part01",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/enemies/gunner.0.glb.part02",
+        "bytes": 2893996
+      }
+    ]
+  },
+  {
+    "file": "game/public/assets/enemies/leaper.0.glb",
+    "bytes": 53550608,
+    "sha256": "8d50c6aa46ac4620a597bc187a351095da01cbb68f15ff72bd704534caa9cd73",
+    "parts": [
+      {
+        "file": "game/public/assets/enemies/leaper.0.glb.part00",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/enemies/leaper.0.glb.part01",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/enemies/leaper.0.glb.part02",
+        "bytes": 3218960
+      }
+    ]
+  },
+  {
+    "file": "game/public/assets/enemies/shield.0.glb",
+    "bytes": 65732888,
+    "sha256": "448697253871f449d8b7e11e921aa296ee3c4c29aaabebe67329c53e1920eec3",
+    "parts": [
+      {
+        "file": "game/public/assets/enemies/shield.0.glb.part00",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/enemies/shield.0.glb.part01",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/enemies/shield.0.glb.part02",
+        "bytes": 15401240
+      }
+    ]
+  },
+  {
+    "file": "game/public/assets/enemies/sniper.0.glb",
+    "bytes": 53191376,
+    "sha256": "4e1c6a0d5f04dc60e7f2264efa5228561706caa22a3cefa1ef50a1939afae925",
+    "parts": [
+      {
+        "file": "game/public/assets/enemies/sniper.0.glb.part00",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/enemies/sniper.0.glb.part01",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/enemies/sniper.0.glb.part02",
+        "bytes": 2859728
+      }
+    ]
+  },
+  {
+    "file": "game/public/assets/viewmodel/arms.glb",
+    "bytes": 140190556,
+    "sha256": "2e6f87e8fc458a1fb124c75ba71529fe79b57dcd97a60cad9dfe306bb023f322",
+    "parts": [
+      {
+        "file": "game/public/assets/viewmodel/arms.glb.part00",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/viewmodel/arms.glb.part01",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/viewmodel/arms.glb.part02",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/viewmodel/arms.glb.part03",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/viewmodel/arms.glb.part04",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/viewmodel/arms.glb.part05",
+        "bytes": 14361436
+      }
+    ]
+  },
+  {
+    "file": "game/public/assets/viewmodel/atelier.glb",
+    "bytes": 32983268,
+    "sha256": "57b95c01f0df7634d2b241fcd28534c8e6f17d852748dc44d4f68c783ead92a4",
+    "parts": [
+      {
+        "file": "game/public/assets/viewmodel/atelier.glb.part00",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/viewmodel/atelier.glb.part01",
+        "bytes": 7817444
+      }
+    ]
+  },
+  {
+    "file": "game/public/assets/viewmodel/nightglass.glb",
+    "bytes": 152077044,
+    "sha256": "fda5f8fcf8fe4acbbc47c71f7aa6878aa163b618489e1fabf4c947c32489ffc9",
+    "parts": [
+      {
+        "file": "game/public/assets/viewmodel/nightglass.glb.part00",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/viewmodel/nightglass.glb.part01",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/viewmodel/nightglass.glb.part02",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/viewmodel/nightglass.glb.part03",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/viewmodel/nightglass.glb.part04",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/viewmodel/nightglass.glb.part05",
+        "bytes": 25165824
+      },
+      {
+        "file": "game/public/assets/viewmodel/nightglass.glb.part06",
+        "bytes": 1082100
+      }
+    ]
+  }
+]

@@ -1,0 +1,328 @@
+{
+  "kind": "source",
+  "files": 64,
+  "bytes": 1029425106,
+  "digest": "81d9e885b12aaefc870aebbe40b7b73574270403f1876f9de301acc41c543204",
+  "items": [
+    {
+      "file": "assets/enemies/blade.0.glb",
+      "bytes": 49212176,
+      "sha256": "6d342539e433c3e6d20bcbb2c0c22c5ee19e7db304d2a82c5032d1fb908f1135"
+    },
+    {
+      "file": "assets/enemies/blade.1.glb",
+      "bytes": 8100952,
+      "sha256": "0e2e63840d0e9a074aa728d09ae4f44b2923b44c04871a8dc9d88056aff4aedf"
+    },
+    {
+      "file": "assets/enemies/blade.2.glb",
+      "bytes": 1977220,
+      "sha256": "a6f1bda0f3549f52f61d733d0dedbb6c8c72aecb1a12180d177267d7029e414a"
+    },
+    {
+      "file": "assets/enemies/blade.far.bin",
+      "bytes": 86521,
+      "sha256": "64e731b921517cd544cd91b63c61604b89be502c5d039395caabf072c1c39767"
+    },
+    {
+      "file": "assets/enemies/blade.json",
+      "bytes": 9079,
+      "sha256": "04f36c5e3fd6894200303b53cd15c0d470b560450e7d46bb641478a8e13bab6a"
+    },
+    {
+      "file": "assets/enemies/blade.motion.bin",
+      "bytes": 559488,
+      "sha256": "0abaa9a3b717fda3563946b358ab568a62ead2467cc679ff4f8c5309e498a49e"
+    },
+    {
+      "file": "assets/enemies/blade.motion.json",
+      "bytes": 6506,
+      "sha256": "569e800d210641bb311488a27a59429b3f3d1b4ad9f48657c06e446134bfed44"
+    },
+    {
+      "file": "assets/enemies/brute.0.glb",
+      "bytes": 64260560,
+      "sha256": "73e53e2eee8be2bcae1a4ec709abe23eae5a9eb760aa92eef840779f8ec35d5c"
+    },
+    {
+      "file": "assets/enemies/brute.1.glb",
+      "bytes": 10916708,
+      "sha256": "2e464c4988cbecee65a6caee52f97733d4fb9956b999caf0bed3d7bbbfb8084c"
+    },
+    {
+      "file": "assets/enemies/brute.2.glb",
+      "bytes": 2849244,
+      "sha256": "81cddbde2b2e73faf87e3014d4cece531931e349d0be1ccd518caf1ddc216e20"
+    },
+    {
+      "file": "assets/enemies/brute.far.bin",
+      "bytes": 128672,
+      "sha256": "0ac8542eaf427a0527b19ed50b094c8a49d43d9ce840bfd4b1b710de3c3182b4"
+    },
+    {
+      "file": "assets/enemies/brute.json",
+      "bytes": 9725,
+      "sha256": "4f78403698e3a9d79aa5f9e1645bc675e66a0cd81b5cb260371bb5606e6e8eb5"
+    },
+    {
+      "file": "assets/enemies/brute.motion.bin",
+      "bytes": 1163880,
+      "sha256": "f497fc3912d1c2f47adb3c7346550e27fb6668e65df8e8a8a0b64702c32c9a29"
+    },
+    {
+      "file": "assets/enemies/brute.motion.json",
+      "bytes": 8194,
+      "sha256": "f7d4f73e5a903124708e4d9c0f8acfd7f428d480b849a9212c996234b894d09d"
+    },
+    {
+      "file": "assets/enemies/etch.png",
+      "bytes": 3084210,
+      "sha256": "aba3c3f3c2e7ece3ae5bc7c8e7a1f68a2e3908bbc3741318ff1688942ca5877f"
+    },
+    {
+      "file": "assets/enemies/gunner.0.glb",
+      "bytes": 53225644,
+      "sha256": "366c10b643e00dca842cfa24888e6051a49974dfd066a61c1897f33b78a712f1"
+    },
+    {
+      "file": "assets/enemies/gunner.1.glb",
+      "bytes": 8909376,
+      "sha256": "79dad375244e0bfca7955371492e241fac29f9d6431532dc6ed7935b48aefc37"
+    },
+    {
+      "file": "assets/enemies/gunner.2.glb",
+      "bytes": 2159932,
+      "sha256": "b9556d6fd996e8a33eaf272aceca83d72d4e20cf4be6443ac179dbb052b9b1d9"
+    },
+    {
+      "file": "assets/enemies/gunner.far.bin",
+      "bytes": 96514,
+      "sha256": "a82fb66575afa0711804caa667d1d5e65bde35229ba589262db27755248ff6bd"
+    },
+    {
+      "file": "assets/enemies/gunner.json",
+      "bytes": 9540,
+      "sha256": "fc23031ed4abd42599dad5c71add6d66f1180e23494afffd105993e7ab64f1c5"
+    },
+    {
+      "file": "assets/enemies/gunner.motion.bin",
+      "bytes": 891480,
+      "sha256": "a4363430aedfb8f2e8d28aa2c8053b88b4c6243d5c41e421ad615bfcd4f07b76"
+    },
+    {
+      "file": "assets/enemies/gunner.motion.json",
+      "bytes": 7268,
+      "sha256": "56f521e4c73bd9ea8b91be673ea342483595b9258d5bfe2efe87d5b72a1cf7c4"
+    },
+    {
+      "file": "assets/enemies/hero/alloy.base.png",
+      "bytes": 16529812,
+      "sha256": "91897e70222f0b5d305a67479df15f61eaac2c2a414d2e7fd13eba034389584d"
+    },
+    {
+      "file": "assets/enemies/hero/alloy.normal.png",
+      "bytes": 21722584,
+      "sha256": "eef7b9cc19bdfc10c129d96a99e8d7538349a30d3652e97b8386b1c0223d1bfa"
+    },
+    {
+      "file": "assets/enemies/hero/alloy.orm.png",
+      "bytes": 25003554,
+      "sha256": "5c578acb2de09f45f8534c05839d4172477ab4d9d338e1887a7e78253a693bcf"
+    },
+    {
+      "file": "assets/enemies/hero/alloy.wear.png",
+      "bytes": 28257958,
+      "sha256": "b9d05074f3716fbbe00ffa27ecbfb3d57f916ab4c9db2edc4737a329797727a7"
+    },
+    {
+      "file": "assets/enemies/hero/carbon.base.png",
+      "bytes": 28338831,
+      "sha256": "c6ba9e55aa3b2e823211a1173dd1771521d7fd8796f0ba77ecb88c97d64c93ea"
+    },
+    {
+      "file": "assets/enemies/hero/carbon.normal.png",
+      "bytes": 20662906,
+      "sha256": "95fa58b383fee659f26a5ac2d3d80378a51d1d404282eea8e5c4837d7ce2ff65"
+    },
+    {
+      "file": "assets/enemies/hero/carbon.orm.png",
+      "bytes": 30288616,
+      "sha256": "e2ddbbdb1e263ae1b36f4dfec946eec0dec5e9cdee2dd098a7383328a6289c74"
+    },
+    {
+      "file": "assets/enemies/hero/carbon.wear.png",
+      "bytes": 24875984,
+      "sha256": "bb57eff1fb390641734d3c5f9581b1012c03f4c86d2c485b30ecd2f26b8b54b6"
+    },
+    {
+      "file": "assets/enemies/hero/ceramic.base.png",
+      "bytes": 13166403,
+      "sha256": "7be12a4c3c8081c9006dd5ef48d57b4177c3524c4a33d8f71e62b9f1852077bc"
+    },
+    {
+      "file": "assets/enemies/hero/ceramic.normal.png",
+      "bytes": 19458583,
+      "sha256": "5fbbe2d7251e6749fc1b7e4c58b9945c28677b761c56f73055556fdb69cfba18"
+    },
+    {
+      "file": "assets/enemies/hero/ceramic.orm.png",
+      "bytes": 19200316,
+      "sha256": "dd0d754cb52d908aeb7b80a447ad8c34b08d4b156d57b9b41b6d485e64c95c2f"
+    },
+    {
+      "file": "assets/enemies/hero/ceramic.wear.png",
+      "bytes": 28332803,
+      "sha256": "9f59a588bc10375e11ac0f8a4ab2fa7d02b99cd080b5e091739e10b6aee9331f"
+    },
+    {
+      "file": "assets/enemies/leaper.0.glb",
+      "bytes": 53550608,
+      "sha256": "8d50c6aa46ac4620a597bc187a351095da01cbb68f15ff72bd704534caa9cd73"
+    },
+    {
+      "file": "assets/enemies/leaper.1.glb",
+      "bytes": 8947444,
+      "sha256": "3ce5cc991d1ad0e62fc7454895cffaf33c79a88f3c9b7b79eea1f6b2889158c7"
+    },
+    {
+      "file": "assets/enemies/leaper.2.glb",
+      "bytes": 2255680,
+      "sha256": "d054f10487c2ca8a3ff4c2ce64b63069d7d986d118783a1f7b35bc49908d71d4"
+    },
+    {
+      "file": "assets/enemies/leaper.far.bin",
+      "bytes": 119117,
+      "sha256": "1848af9a9324a4b34b0d6a2f4c89831423af0c31e463619dca7674b8a50b76fa"
+    },
+    {
+      "file": "assets/enemies/leaper.json",
+      "bytes": 9968,
+      "sha256": "23a7b63d03ece98af16170b9e5929e19a604b2ed2fa8e708c81e90faac8bac86"
+    },
+    {
+      "file": "assets/enemies/leaper.motion.bin",
+      "bytes": 1028280,
+      "sha256": "c472be92b890151bbd90a7e991e7236098f9947de731b263cc3bc69d51779138"
+    },
+    {
+      "file": "assets/enemies/leaper.motion.json",
+      "bytes": 7894,
+      "sha256": "75412f307bff78b44a7bd57c44ec5d7d05d5e28559cfd8d47fcde7939c8ef020"
+    },
+    {
+      "file": "assets/enemies/shield.0.glb",
+      "bytes": 65732888,
+      "sha256": "448697253871f449d8b7e11e921aa296ee3c4c29aaabebe67329c53e1920eec3"
+    },
+    {
+      "file": "assets/enemies/shield.1.glb",
+      "bytes": 11174408,
+      "sha256": "bd3c2dc62b81d1055f4819b5dd49994b457a9c9397a7788713188ed0803b229b"
+    },
+    {
+      "file": "assets/enemies/shield.2.glb",
+      "bytes": 2922004,
+      "sha256": "2043cbf47a1d0eaa90cc8fae07119f10ffcd88359696fc81a5c9a54bf9347071"
+    },
+    {
+      "file": "assets/enemies/shield.far.bin",
+      "bytes": 132351,
+      "sha256": "3db76699e44af5a4dd034241feea3386c0d6c1d554907d6522eb8afdc652b30e"
+    },
+    {
+      "file": "assets/enemies/shield.json",
+      "bytes": 9731,
+      "sha256": "00d0b4d4b1106c43db312139cebdbb974add72688216b5e75c7482083d531954"
+    },
+    {
+      "file": "assets/enemies/shield.motion.bin",
+      "bytes": 945944,
+      "sha256": "cabc6b67f11f7139f3d500a6d350bea596a283832f95aae42b8797d1d0899cd3"
+    },
+    {
+      "file": "assets/enemies/shield.motion.json",
+      "bytes": 7467,
+      "sha256": "7e2cc1795a32fbf4060db11724207e23aaff9ee77b3736ae20f99c2a544f89e7"
+    },
+    {
+      "file": "assets/enemies/sniper.0.glb",
+      "bytes": 53191376,
+      "sha256": "4e1c6a0d5f04dc60e7f2264efa5228561706caa22a3cefa1ef50a1939afae925"
+    },
+    {
+      "file": "assets/enemies/sniper.1.glb",
+      "bytes": 8848700,
+      "sha256": "9643b092a2b272dff9d07b2a62d5f06b5612695098c0adbe6b80ce8b6dede8cd"
+    },
+    {
+      "file": "assets/enemies/sniper.2.glb",
+      "bytes": 2148948,
+      "sha256": "0be6f8efbafad79857276f7ae085ec8f73c40e34b2be2342632eec7eba0e621a"
+    },
+    {
+      "file": "assets/enemies/sniper.far.bin",
+      "bytes": 94855,
+      "sha256": "f752e7aa454c24ae16c3bf785b49f30f19563178df956d5a9297aaeb9c385d8c"
+    },
+    {
+      "file": "assets/enemies/sniper.json",
+      "bytes": 9331,
+      "sha256": "9f84546fe8e046ac7c091907580602b048be8507400eecb130a4c1e2a63920ce"
+    },
+    {
+      "file": "assets/enemies/sniper.motion.bin",
+      "bytes": 877688,
+      "sha256": "de1adb7fafd4339214dc8a4a7ac099440961037d8683dca0f962ad2177fdd3c1"
+    },
+    {
+      "file": "assets/enemies/sniper.motion.json",
+      "bytes": 7031,
+      "sha256": "b27585f60db0a397338261e0977bbcb14a7e47037dfd12f7ceade83bf7468c3a"
+    },
+    {
+      "file": "assets/viewmodel/alignment.json",
+      "bytes": 12378,
+      "sha256": "4db491b1c0bbda2426f5fa6a1b9866cdafb1908111e28d3affbb844091f05c6f"
+    },
+    {
+      "file": "assets/viewmodel/arms.glb",
+      "bytes": 140190556,
+      "sha256": "2e6f87e8fc458a1fb124c75ba71529fe79b57dcd97a60cad9dfe306bb023f322"
+    },
+    {
+      "file": "assets/viewmodel/atelier.glb",
+      "bytes": 32983268,
+      "sha256": "57b95c01f0df7634d2b241fcd28534c8e6f17d852748dc44d4f68c783ead92a4"
+    },
+    {
+      "file": "assets/viewmodel/atelier.hdr",
+      "bytes": 2050137,
+      "sha256": "3d8e1337fd0fbf12d2d4d2cac4f941a29502993880a9cd5f48f92d6ac81b379e"
+    },
+    {
+      "file": "assets/viewmodel/motion.bin",
+      "bytes": 5144832,
+      "sha256": "c0c10382e007f7152bde02c5a0fd240ab82ca7d2a1059d10f0d81d1017008f4f"
+    },
+    {
+      "file": "assets/viewmodel/motion.json",
+      "bytes": 37138,
+      "sha256": "0284430accf4fb7699665b6458ed2007b8f503b1892933f01bea9b315113285a"
+    },
+    {
+      "file": "assets/viewmodel/nightglass.glb",
+      "bytes": 152077044,
+      "sha256": "fda5f8fcf8fe4acbbc47c71f7aa6878aa163b618489e1fabf4c947c32489ffc9"
+    },
+    {
+      "file": "assets/viewmodel/shell-wear.png",
+      "bytes": 1396545,
+      "sha256": "31ef26f3c8a62c1352c328fb197f7f477020031c2707ce6dc6d6c0d463f07e37"
+    },
+    {
+      "file": "mark.svg",
+      "bytes": 256,
+      "sha256": "491fd1f5c0f627fe696407c39f6efffb44e25728b242d3d0c26743f459453ace"
+    }
+  ]
+}

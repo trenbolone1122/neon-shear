@@ -1,0 +1,6 @@
+{
+  "outDir": "dist",
+  "limits": { "totalBytes": 1610612736 },
+  "shots": "shots/smoke.json",
+  "pod": { "host": "", "dir": "~/kiln-work", "slots": 2 }
+}

@@ -1,0 +1,118 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "query": "?manual&seed=sluice&nohud&mute&quality=high&scale=1&districtVfx",
+  "require": {
+    "maxErrors": 0,
+    "state": {
+      "modules.world.validation.valid": true,
+      "modules.world.validation.maxSpacing": ["<=",60],
+      "modules.world.validation.banks": 16,
+      "modules.world.spawnCount": 69,
+      "modules.world.vertexBufferIssues": 0,
+      "modules.vfx.dropped": 0
+    }
+  },
+  "shots": [
+    {
+      "name": "00-ion-wharf",
+      "calls": [
+        ["scout.cut"],["world.survey"],
+        ["world.aim",0,0,1.62,9,0,6.37,36,63]
+      ],
+      "advance": 620,
+      "snap": 12,
+      "expect": {
+        "modules.world.survey.misses": 0,
+        "modules.world.survey.throughCasts": [">",5100],
+        "modules.world.survey.grappleChecks": 84
+      }
+    },
+    {
+      "name": "20-customs-square",
+      "calls": [
+        ["scout.cut"],
+        ["world.aim",2,-1.36,1.62,5.3,0.51,3.327,23.2,69]
+      ],
+      "advance": 720,
+      "snap": 14
+    },
+    {
+      "name": "49-forecourt",
+      "calls": [
+        ["scout.cut"],
+        ["world.aim",2,-0.747,1.62,4.99,0.251,-0.742,12.246,62]
+      ],
+      "advance": 706,
+      "snap": 14
+    },
+    {
+      "name": "49b-forecourt",
+      "advance": 50
+    },
+    {
+      "name": "49c-forecourt",
+      "advance": 50
+    },
+    {
+      "name": "49d-forecourt",
+      "advance": 50
+    },
+    {
+      "name": "38-shopfront",
+      "calls": [
+        ["scout.cut"],["world.aim",0,-5.733,1.62,26.593,-8.412,1.896,26.694,60.21]
+      ],
+      "advance": 690,
+      "snap": 11
+    },
+    {
+      "name": "42-district-sky",
+      "calls": [
+        ["scout.cut"],["world.aim",4,3.418,1.62,20.783,22.313,26.112,32.691,71.23]
+      ],
+      "advance": 920,
+      "snap": 13
+    },
+    {
+      "name": "47-runoff-window",
+      "calls": [
+        ["scout.cut"],["world.aim",5,0.627,1.748,16.115,-16.785,3.287,7.51,65.39]
+      ],
+      "advance": 850,
+      "snap": 10
+    },
+    {
+      "name": "50-roof",
+      "calls": [
+        ["scout.cut"],["world.aim",31,1.2,1.62,1,0.4,-1.186,18,73]
+      ],
+      "advance": 434,
+      "snap": 18
+    },
+    {
+      "name": "51-track",
+      "calls": [
+        ["scout.cut"],["world.aim",3,-1.122,1.656,6.499,2.231,-3.725,19.517,73]
+      ],
+      "advance": 622,
+      "snap": 15
+    },
+    {
+      "name": "52-deck",
+      "calls": [
+        ["scout.cut"],["world.aim",36,-1.14,1.62,3.721,2.764,-2.144,21.275,67]
+      ],
+      "advance": 582,
+      "snap": 14
+    },
+    {
+      "name": "53-landing",
+      "calls": [
+        ["scout.cut"],["world.aim",32,-0.224,1.62,1.44,3.146,-1.61,14.24,66]
+      ],
+      "advance": 426,
+      "snap": 13
+    }
+  ]
+}

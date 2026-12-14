@@ -1,0 +1,265 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "query": "?manual&seed=sluice&quality=high&mute",
+  "require": {
+    "maxErrors": 0,
+    "state": {
+      "modules.world.validation.valid": true,
+      "modules.player.fixed": ["near", 0.008333333333333333, 1e-9],
+      "modules.player.viewmodel.bones": 64,
+      "modules.player.viewmodel.bindError": ["<", 0.00001],
+      "modules.player.viewmodel.visible": true,
+      "modules.ui.screen": "run"
+    }
+  },
+  "shots": [
+    {
+      "name": "01-opening",
+      "calls": [["ui.title"]],
+      "advance": 100,
+      "expect": {"screens.0":"title","paused":true,"modules.ui.visible":false,"modules.player.motion.clip":"idle"}
+    },
+    {
+      "name": "02-setup",
+      "calls": [["ui.preferences"]],
+      "expect": {"screens.1":"options","modules.ui.settings":"tune","paused":true}
+    },
+    {
+      "name": "03-rebind",
+      "calls": [["ui.preferences","keys"],["player.bindInspect","KeyV"]],
+      "expect": {"modules.ui.settings":"keys","modules.input.bindings.inspect.bindings.0":"KeyV"}
+    },
+    {
+      "name": "04-wake",
+      "calls": [["ui.back"],["ui.play"]],
+      "advance": 1117,
+      "expect":{"modules.ui.screen":"run","modules.ui.prompt":"V","modules.player.grounded":true,"paused":false}
+    },
+    {
+      "name": "05-suspend",
+      "calls": [["ui.pause"]],
+      "input":{"forward":1},
+      "advance":500,
+      "expect":{"screens.0":"pause","modules.player.time":["near",1.1166666667,0.001],"modules.player.speed":["<",0.01],"paused":true}
+    },
+    {
+      "name":"06-default",
+      "calls":[["ui.resume"],["input.resetBindings"]],
+      "advance":150,
+      "expect":{"modules.ui.prompt":"F","modules.ui.visible":true,"modules.input.bindings.inspect.bindings.1":"Pad3"}
+    },
+    {
+      "name":"07-etch",
+      "input":{"inspect":1},
+      "advance":1850,
+      "expect":{"modules.ui.clean":true,"modules.player.motion.clip":"inspectStudy","modules.player.viewmodel.focus":[">",0.8]}
+    },
+    {
+      "name":"08-interrupt",
+      "input":{"attack":1},
+      "advance":175,
+      "expect":{"modules.player.inspect.reason":"attack","modules.player.blade.active":true,"modules.vfx.trailSamples":[">",3]}
+    },
+    {
+      "name":"09-approach",
+      "input":{"forward":1},
+      "advance":1725,
+      "expect":{"modules.player.motion.clip":"skate","modules.ui.route.action":"jump","modules.player.speed":["near",15,0.01]}
+    },
+    {
+      "name":"10-gap",
+      "calls":[["player.place",0,0,-33.48,0,-0.082,0,0,-15]],
+      "input":{"jump":1,"forward":1},
+      "advance":325,
+      "expect":{"modules.player.state":"air","modules.player.movement.foot":["near",1.45,0.01]}
+    },
+    {
+      "name":"11-land",
+      "input":{"forward":1},
+      "advance":417,
+      "expect":{"modules.player.grounded":true,"modules.player.position.z":["<",-40.4],"modules.player.motion.clip":"land"}
+    },
+    {
+      "name":"12-left",
+      "calls":[["ui.hud",false],["player.place",-1.455,0,-76.556,0,-0.11,0,0,-15]],
+      "input":{"jump":1,"forward":1},
+      "advance":520,
+      "expect":{"modules.player.state":"wallrun","modules.player.motion.clip":"wallL","modules.player.movement.wall.side":-1,"modules.vfx.calls.wallRunSparks":[">",0]}
+    },
+    {
+      "name":"13-lean",
+      "input":{"forward":1},
+      "advance":300,
+      "expect":{"modules.player.state":"wallrun","modules.player.movement.wall.elapsed":[">",0.72]}
+    },
+    {
+      "name":"14-kick",
+      "input":{"forward":1,"jump":1},
+      "advance":142,
+      "expect":{"modules.player.movement.kicks":1,"modules.player.state":"air","modules.player.velocity.x":[">",5]}
+    },
+    {
+      "name":"15-right",
+      "calls":[["player.place",1.455,0,-120.556,0,-0.073,0,0,-15]],
+      "input":{"jump":1,"forward":1},
+      "advance":575,
+      "expect":{"modules.player.state":"wallrun","modules.player.motion.clip":"wallR","modules.player.movement.wall.side":1}
+    },
+    {
+      "name":"16-under",
+      "calls":[["player.place",0,0,-191.68,0,0,0,0,-15]],
+      "input":{"crouch":1,"forward":1},
+      "advance":375,
+      "expect":{"modules.player.motion.clip":"slide","modules.player.state":"slide","modules.player.movement.height":1}
+    },
+    {
+      "name":"17-clearance",
+      "input":{"forward":1},
+      "advance":17,
+      "expect":{"modules.player.movement.crouched":true,"modules.player.movement.blockedHead":true}
+    },
+    {
+      "name":"18-rise",
+      "input":{"forward":1},
+      "advance":433,
+      "expect":{"modules.player.movement.crouched":false,"modules.player.movement.height":1.8}
+    },
+    {
+      "name":"19-vector",
+      "calls":[["player.place",0,0,-268.25,0,0.038,0,0,-15]],
+      "script":[{"action":"jump","at":0,"value":1,"hold":0.08}],
+      "input":{"forward":1},
+      "advance":117,
+      "expect":{"modules.player.state":"air"}
+    },
+    {
+      "name":"20-hold",
+      "input":{"forward":1,"dash":1},
+      "advance":125,
+      "expect":{"modules.player.slowMo":["<",0.3],"modules.post.screen.slowMoTint":[">",0.2]}
+    },
+    {
+      "name":"21-burst",
+      "input":{"forward":1,"attack":1},
+      "advance":125,
+      "expect":{"modules.player.motion.clip":"dashCut","modules.player.blade.active":true,"modules.player.state":"dash"}
+    },
+    {
+      "name":"22-dash-distance",
+      "input":{"forward":1},
+      "advance":675,
+      "expect":{"modules.player.movement.dash.last":["near",12,0.001],"modules.player.grounded":true}
+    },
+    {
+      "name":"23-surf-right",
+      "calls":[["player.place",3,-3.8832663061,-358.95,0,-0.21,0,-1.4,-22]],
+      "input":{"strafe":1},
+      "advance":225,
+      "expect":{"modules.player.state":"surf","modules.player.motion.clip":"surfR","modules.player.speed":[">",20],"modules.vfx.calls.surfSpray":[">",0]}
+    },
+    {
+      "name":"24-surf-left",
+      "calls":[["player.place",-3,-3.8832663061,-358.95,0,-0.16,0,-1.4,-22]],
+      "input":{"strafe":-1},
+      "advance":242,
+      "expect":{"modules.player.state":"surf","modules.player.motion.clip":"surfL","modules.player.speed":[">",20]}
+    },
+    {
+      "name":"25-target",
+      "calls":[["player.place",0,-24.8,-573.1,0,0.26,0,0,-15],["ui.hud",true]],
+      "input":{"forward":1},
+      "advance":100,
+      "expect":{"modules.player.movement.hook.nearest":0,"modules.ui.marker":[">",20],"modules.ui.route.action":"grapple"}
+    },
+    {
+      "name":"26-line",
+      "input":{"grapple":1,"forward":1},
+      "advance":175,
+      "expect":{"modules.player.state":"grapple","modules.player.camera.beam":true,"modules.vfx.calls.grappleBeam":[">",0],"modules.player.motion.clip":"grappleThrow"}
+    },
+    {
+      "name":"27-reel",
+      "calls":[["ui.hud",false]],
+      "input":{"grapple":1,"forward":1},
+      "advance":234,
+      "expect":{"modules.player.state":"grapple","modules.player.motion.clip":"grappleReel","modules.player.speed":[">",20]}
+    },
+    {
+      "name":"28-flight",
+      "input":{"grapple":1,"forward":1},
+      "advance":325,
+      "expect":{"modules.player.position.z":["<",-594],"modules.player.position.y":[">",-19.8]}
+    },
+    {
+      "name":"29-railhead",
+      "calls":[["world.teleport",30]],
+      "advance":1092,
+      "expect":{"modules.player.checkpoint":30,"modules.ui.route.district":"Railhead"}
+    },
+    {
+      "name":"30-porcelain",
+      "calls":[["world.teleport",100]],
+      "advance":1025,
+      "expect":{"modules.player.checkpoint":100,"modules.ui.route.district":"Porcelain Terrace"}
+    },
+    {
+      "name":"31-orbit",
+      "calls":[["player.inspect","orbit"]],
+      "advance":5233,
+      "expect":{"modules.player.motion.clip":"inspectOrbit","modules.player.motion.detached":true,"modules.player.viewmodel.freeDistance":[">",0.11]}
+    },
+    {
+      "name":"32-regrip",
+      "advance":442,
+      "expect":{"modules.player.motion.clip":"inspectOrbit","modules.player.motion.detached":false,"modules.player.viewmodel.bindError":["<",0.00001]}
+    },
+    {
+      "name":"33-return",
+      "calls":[["world.teleport",0]],
+      "advance":800,
+      "expect":{"modules.player.inspect.reason":"reset","modules.player.checkpoint":0}
+    },
+    {
+      "name":"34-case",
+      "calls":[["player.place",-4.476,0,-23.845,0,-0.402]],
+      "advance":250,
+      "expect":{"modules.world.broken":0,"modules.player.grounded":true}
+    },
+    {
+      "name":"35-crack",
+      "calls":[["player.attack","overhead"]],
+      "advance":250,
+      "expect":{"modules.player.blade.active":true,"modules.player.blade.attack":"overhead"}
+    },
+    {
+      "name":"36-break",
+      "advance":133,
+      "expect":{"modules.world.broken":1,"modules.player.blade.propCuts":1}
+    },
+    {
+      "name":"37-restart",
+      "calls":[["ui.hud",true],["ui.restart"]],
+      "advance":925,
+      "expect":{"modules.world.broken":0,"modules.player.attacks":0,"modules.player.checkpoint":0,"modules.ui.screen":"run"}
+    }
+  ],
+  "clips":[
+    {
+      "name":"wall-left","frames":67,"fps":30,
+      "calls":[["ui.hud",false],["player.place",-1.455,0,-75,0,-0.089,0,0,-15]],
+      "script":[{"at":0,"action":"forward","value":1,"hold":1.9833333333333334},{"at":0.08333333333333333,"action":"jump","value":1,"hold":0.09},{"at":0.9133333333333333,"action":"jump","value":1,"hold":0.09}]
+    },
+    {
+      "name":"surf-lane","frames":92,"fps":30,
+      "calls":[["ui.hud",false],["player.place",3,0,-344.5,0,-0.22,0,0,-15]],
+      "script":[{"at":0,"action":"forward","value":1,"hold":2.88},{"at":1.02,"action":"strafe","value":1,"hold":1.35}]
+    },
+    {
+      "name":"gantry","frames":76,"fps":30,
+      "calls":[["ui.hud",false],["player.place",0,-24.8,-563,0,0.23,0,0,-15]],
+      "script":[{"at":0,"action":"forward","value":1,"hold":2.29},{"at":0.74,"action":"grapple","value":1,"hold":0.76},{"at":1.52,"action":"pitch","value":0.29,"hold":0.43}]
+    }
+  ]
+}

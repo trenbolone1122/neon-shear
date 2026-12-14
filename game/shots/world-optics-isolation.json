@@ -1,0 +1,38 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "query": "?manual&seed=sluice&nohud&mute&quality=high",
+  "require": {
+    "maxErrors": 0,
+    "state": {
+      "modules.world.validation.valid": true,
+      "modules.world.validation.maxSpacing": [
+        "<=",
+        60
+      ],
+      "modules.world.validation.banks": 16,
+      "modules.world.spawnCount": 69,
+      "modules.world.vertexBufferIssues": 0
+    }
+  },
+  "shots": [
+
+    {"name": "48-control","calls": [["world.aim",46,3.858643242759827,-3.448595267828411,9.60245469355372,2.7826744505329026,-6.1466197066719275,23.602454693553717,76.9250058559576]],"advance": 6233,"snap": 40},
+
+    {"name": "iso-p70","calls": [["scout.meter","p70"]],"advance": 0,"snap": 3},
+
+    {"name": "iso-p71","calls": [["scout.meter","p71"]],"advance": 0,"snap": 3},
+
+    {"name": "iso-p72","calls": [["scout.meter","p72"]],"advance": 0,"snap": 3},
+
+    {"name": "iso-p486","calls": [["scout.meter","p486"]],"advance": 0,"snap": 3},
+
+    {"name": "iso-s10","calls": [["scout.meter","s10"]],"advance": 0,"snap": 3},
+
+    {"name": "iso-p571","calls": [["scout.meter","p571"]],"advance": 0,"snap": 3},
+
+    {"name": "iso-direct","calls": [["scout.meter","direct"]],"advance": 0,"snap": 3},
+
+    {"name": "iso-none","calls": [["scout.meter","none"]],"advance": 0,"snap": 3}
+  ]
+}
