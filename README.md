@@ -6,18 +6,19 @@ One linear run through 104 streamed sections and 14 arenas with 69 enemies of si
 
 ## Status: release candidate 3, optimised
 
-This is the optimised build. It replaces release candidate 2, which was published here as not performance optimised. The picture is unchanged by the optimisation work: the optimised renderer was compared against the unoptimised one on 19 fixed cameras at High and at Ultra and every pixel matched (0 of 39,398,400 changed at each preset) when both draw the full arms mesh. The shipped build additionally swaps the arms and katana to a lighter mesh during play; that swap was reviewed in stills and in motion but is not pixel identical.
+This is the optimised build. It replaces release candidate 2, which was published here as not performance optimised. The picture is unchanged by the optimisation work: the optimised renderer was compared against the unoptimised one on 19 fixed cameras at High and at Ultra and every pixel matched (0 of 39,398,400 changed at each preset) when both draw the full arms mesh. At Ultra the shipped build is pixel identical. At High and Medium the shipped build swaps the arms and katana to a lighter mesh during play; that swap was reviewed in stills and in motion and changes 1.58 percent of the pixels on the same cameras at High, on and around the arms.
 
 Measured at 1920x1080 on an NVIDIA RTX A4500 (20 GB) with an AMD EPYC 7352, Chrome 156, WebGPU, real-time run over the same 23-leg route. GPU time comes from GPU timestamp queries and CPU time from the main thread clock; these are not measurements at a physical display.
 
 | Build and preset | GPU time per frame | CPU time per frame | Peak GPU memory |
 |---|---|---|---|
 | Candidate 2, High | 30.1 ms | 25.5 ms | 5,167 MiB |
-| Candidate 3 stack, High (see note) | 17.2 ms | 19.9 ms | 4,632 MiB |
+| Candidate 3, High | 17.3 ms | 19.5 ms | 4,431 MiB |
+| Candidate 3, Medium | 12.6 ms | 18.0 ms | 4,085 MiB |
 
-Note: the candidate 3 row was measured on the same optimisation stack immediately before the rebuilt cherry trees were merged. Timing of this exact build, including the Medium preset and presented frame intervals, is being re-measured and this section will be updated. Medium measured 12.4 ms of GPU time on the stack before the CPU upload work.
+Frames presented by the game in those instrumented, headless runs: High averaged 35.1 frames per second (frame interval median 33.3 ms, 95th percentile 33.4 ms, 99th percentile 50.0 ms, worst 66.7 ms). Medium averaged 40.4 frames per second (median 16.7 ms, 95th percentile 33.4 ms, 99th percentile 50.0 ms, worst 66.8 ms). A frame that takes longer than 16.7 ms waits for the next 60 Hz refresh, which is why the median at High sits at 33.3 ms. The unmodified release without any profiling, started as early as the title screen allows, presented 35.3 frames per second at High, 34.4 at Ultra and 43.9 at Medium over the same route.
 
-The server CPU used for these runs is slow per core, so CPU time, not GPU time, limits the frame rate on that machine. Laptop GPUs will be slower than the A4500. A GPU with at least 6 GB of memory is needed for High.
+On that machine CPU time per frame is higher than GPU time per frame at both presets, so the CPU sets the pace there. Laptop GPUs will be slower than the A4500. A GPU with at least 6 GB of memory is needed.
 
 What changed since candidate 2:
 
@@ -30,9 +31,12 @@ What changed since candidate 2:
 
 Known issues:
 
-- Final timing and smoothness acceptance of this exact build is still in progress.
-- Occasional long frames occur. The worst frame interval in an instrumented High run was 267 ms.
-- Intermittent stalls can occur in the first minute after loading, inside the browser GPU process. The cause has not been identified. Candidate 2 showed the same behaviour.
+- No frame rate is guaranteed. On the test machine the game presented about 35 frames per second at High and Ultra and 40 to 44 at Medium. No laptop and no physical display were tested.
+- Loading is long. On the test machine the title screen appeared after about 60 seconds, Start became available after about 66 to 69 seconds, and the last enemy meshes finished uploading after about 93 to 96 seconds.
+- Around the moment Start is pressed there are frame gaps of up to about 158 ms.
+- After the first second of play, the High and Ultra test runs had no frame gap of 100 ms or more (worst 78 ms). One Medium run had a single hitch during the first fight (gaps of 167 ms and 133 ms on two adjoining frames).
+- Outside Ultra, the lighter arms and katana mesh used during play is not pixel identical to the full mesh.
+- The WebGL2 fallback renderer, running embedded inside another page, and the dedicated input, audio and preferences tests were checked on candidate 2 but were not re-run on this build.
 
 ## Play the prebuilt game
 
@@ -42,7 +46,7 @@ Known issues:
 python3 -m http.server --directory dist 8080
 ```
 
-Then open http://localhost:8080/. The first load downloads several hundred megabytes, depending on the preset.
+Then open http://localhost:8080/. The first load downloads about 725 MB at Medium, about 801 MB at Ultra and about 876 MB at High.
 
 ## Repository layout
 
